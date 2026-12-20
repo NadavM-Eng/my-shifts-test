@@ -99,7 +99,9 @@ body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
 .hand .k{color:var(--ink2)}
 .hand .h{color:var(--ink2);font-size:var(--t-sm)}
 .hand .nm{text-align:right;justify-self:start}
-.next .acts{display:flex;justify-content:flex-end}
+.next .acts{display:flex;justify-content:space-between}
+.tlink svg{width:17px;height:17px;flex:none}
+.rep-btn{align-self:center;flex:none;font-size:var(--t-xs);gap:4px}
 
 .status-line{display:flex;align-items:center;gap:6px;margin:0 -16px;padding:9px 16px;font-size:var(--t-sm);border-bottom:1px solid var(--line);width:calc(100% + 32px)}
 .status-line.ok{color:var(--ok)}
@@ -269,7 +271,7 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
 /* ================= SHEET / TOAST / SETUP ================= */
 .sheet{position:fixed;inset:0;z-index:70;background:transparent;transition:background .2s;display:flex;align-items:flex-end;justify-content:center}
 .sheet.on{background:var(--scrim)}
-.sheet-in{position:relative;width:100%;max-width:520px;background:var(--bg);border-radius:18px 18px 0 0;padding:8px 16px calc(18px + var(--sb));transform:translateY(100%);transition:transform .22s ease;box-shadow:var(--shadow)}
+.sheet-in{position:relative;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:18px 18px 0 0;padding:8px 16px calc(18px + var(--sb));transform:translateY(100%);transition:transform .22s ease;box-shadow:var(--shadow)}
 .sheet.on .sheet-in{transform:none}
 @media(min-width:700px){.sheet{align-items:center}.sheet-in{border-radius:16px;transform:translateY(16px);opacity:0;transition:.2s}.sheet.on .sheet-in{opacity:1;transform:none}}
 .grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
@@ -282,6 +284,16 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
 .sh-acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .sh-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;font-weight:600;color:#fff}
 .sh-btn svg{width:18px;height:18px}
+.rep-share{margin-top:12px}
+.rep-cap{font-size:var(--t-xs);color:var(--ink2);padding:12px 0 4px}
+.rep-sec{border-top:1px solid var(--line);margin-top:4px;padding-top:14px}
+.rep-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.rep-row .who{flex:1}
+.rep-row .who b{font-weight:600}
+.rep-row .who small{display:block;font-size:var(--t-xs);color:var(--ink2);line-height:1.4}
+.ra{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--ok-soft);color:var(--ok);flex:none}
+.ra svg{width:19px;height:19px}
+.rep-foot{font-size:var(--t-xs);color:var(--ink3);padding:10px 0 0;border-top:1px solid var(--line)}
 .b-call{background:var(--ok-solid)}.b-wa{background:#128c4a}.b-waze{background:#33ccff;color:#06283d}.b-map{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav) + var(--sb) + 14px);transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:var(--t-sm);font-weight:500;z-index:80;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -419,6 +431,8 @@ const I = {
   sun:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>`,
   cal:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3M12 12.5v5M9.5 15h5"/></svg>`,
   phone:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>`,
+  swap:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h13M17 20l4-4-4-4M21 16H8"/></svg>`,
+  wa:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/></svg>`,
   nav:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>`,
 };
 
@@ -569,7 +583,8 @@ $$("#tabs button").forEach(b => b.onclick = () => go(b.dataset.v));
 document.addEventListener("click", e => {
   const p = e.target.closest("[data-pi]"); if (p){ openPerson(PEOPLE[+p.dataset.pi]); return; }
   const d = e.target.closest("[data-day]"); if (d){ openDay(d.dataset.day); return; }
-  const g = e.target.closest("[data-go]"); if (g){ go(g.dataset.go); }
+  const g = e.target.closest("[data-go]"); if (g){ go(g.dataset.go); return; }
+  const rp = e.target.closest("[data-rep]"); if (rp){ openReplace(MYUP[+rp.dataset.rep]); }
 });
 
 /* ================= HOME ================= */
@@ -587,9 +602,11 @@ function handover(s){
   return {prev, next};
 }
 const nameBtn = u => `<button class="nm" data-pi="${reg(personFromShift(u))}">${esc(trim(u.employee_name))}</button>`;
+let MYUP = [];
 function renderHome(){
   const now = new Date(), all = myShifts();
   const up = all.filter(s => s.b > now), past = all.filter(s => s.b <= now).reverse(), n = up[0];
+  MYUP = up;
   if (n){
     const live = n.a <= now, rd = relDay(n.date), ho = handover(n);
     const hl = (k, u) => `<span class="k">${k}</span>${u ? `${nameBtn(u)}<span class="h ltr">${esc(u.start_time)}–${esc(u.end_time)}</span>` : `<span class="muted">לא ידוע</span><span></span>`}`;
@@ -598,16 +615,17 @@ function renderHome(){
       <div class="l2"><span>${DN[n.a.getDay()]} ${dm(n.date)}</span><span class="ltr">${esc(n.start_time)}–${esc(n.end_time)}</span></div>
       <div class="l3">${esc(trim(n.shift_name))} · ${PER[n.per]} · ${n.h} שעות</div>
       ${ho.prev || ho.next ? `<div class="hand">${hl("לפניך", ho.prev)}${hl("אחריך", ho.next)}</div>` : ""}
-      <div class="acts"><button class="tlink" data-day="${n.date}">מי עוד במשמרת ‹</button></div></section>`;
+      <div class="acts">${live ? "<span></span>" : `<button class="tlink" data-rep="0">${I.swap}מחפש מחליף</button>`}<button class="tlink" data-day="${n.date}">מי עוד במשמרת ‹</button></div></section>`;
   } else {
     $("#nextBox").innerHTML = `<section class="next"><div class="l1"><span>אין משמרות קרובות</span></div><div class="l3" style="padding-bottom:8px">כשהסידור הבא יפורסם, המשמרות יופיעו כאן.</div></section>`;
   }
   const row = s => {
-    const isPast = s.b <= now, ho = isPast ? {} : handover(s);
+    const isPast = s.b <= now, ho = isPast ? {} : handover(s), ui = up.indexOf(s);
     return `<div class="srow ${isPast ? "past" : ""}"><div class="dt"><b>${pd(s.date).getDate()}</b><span>${DN[s.a.getDay()]}</span></div>
       <div class="mn"><div class="tm"><span class="ltr">${esc(s.start_time)}–${esc(s.end_time)}</span><span class="tag"><span class="dot ${s.per}"></span>${PER[s.per]}</span></div>
       <div class="un">${esc(trim(s.shift_name))}</div>
-      ${ho.prev || ho.next ? `<div class="hv">${ho.prev ? "לפניך: " + nameBtn(ho.prev) : ""}${ho.prev && ho.next ? " · " : ""}${ho.next ? "אחריך: " + nameBtn(ho.next) : ""}</div>` : ""}</div></div>`;
+      ${ho.prev || ho.next ? `<div class="hv">${ho.prev ? "לפניך: " + nameBtn(ho.prev) : ""}${ho.prev && ho.next ? " · " : ""}${ho.next ? "אחריך: " + nameBtn(ho.next) : ""}</div>` : ""}</div>
+      ${!isPast && ui >= 0 && s.a > now ? `<button class="tlink rep-btn" data-rep="${ui}" aria-label="מחפש מחליף">${I.swap}מחליף</button>` : ""}</div>`;
   };
   const rest = up.slice(1);
   $("#upcoming").innerHTML = (rest.length ? rest.map(row).join("") : `<div class="empty">${n ? "אין עוד משמרות בסידור שפורסם" : "—"}</div>`) +
@@ -782,8 +800,62 @@ function openPerson(p){
     ${ph ? `<div class="sh-acts"><a class="sh-btn b-call" href="tel:${esc(ph.replace(/[^\d+]/g,""))}">${I.phone}התקשרות</a><a class="sh-btn b-wa" href="https://wa.me/${esc(intlPhone(ph))}" target="_blank" rel="noopener">וואטסאפ</a></div>` : ""}
     <div class="sh-row"><div class="sh-k">כתובת</div><div class="sh-v">${ad ? esc(ad) : `<span class="muted">לא רשומה</span>`}</div></div>
     ${ad ? `<div class="sh-acts"><a class="sh-btn b-waze" href="https://waze.com/ul?q=${encodeURIComponent(ad)}&navigate=yes" target="_blank" rel="noopener">${I.nav}Waze</a><a class="sh-btn b-map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ad)}" target="_blank" rel="noopener">Google Maps</a></div>` : ""}`;
-  const s = $("#sheet"); s.hidden = false; requestAnimationFrame(() => s.classList.add("on"));
+  showSheet();
+}
+function showSheet(){
+  const s = $("#sheet"); s.hidden = false; $(".sheet-in").scrollTop = 0; requestAnimationFrame(() => s.classList.add("on"));
   if (!sheetOpen){ sheetOpen = true; history.pushState({tab: view === "home" ? null : view, sheet:1}, "", location.hash); }
+}
+
+/* ================= FIND A REPLACEMENT =================
+   Behind the scenes: only people who are free and get at least REST_H hours of rest before AND after.
+   Then sorted by a simple score: half rest (8h = 0 … 24h+ = full), half load (0 shifts this week = full … 6+ = 0). */
+const REST_H = 8, REST_FULL = 24, LOAD_FULL = 6;
+function findReplacements(s){
+  const U = unitShifts(), byName = new Map();
+  U.forEach(u => { if (u.is_me) return; const k = trim(u.employee_name); if (!k) return; if (!byName.has(k)) byName.set(k, []); byName.get(k).push(u); });
+  const lastDate = U.reduce((m, u) => u.date > m ? u.date : m, "");
+  const horizon = lastDate ? pd(addDays(sunday(pd(lastDate)), 7)) : s.b;
+  const wk = sunday(pd(s.date)), H = 36e5;
+  let hidden = 0; const out = [];
+  byName.forEach((list, name) => {
+    let before = Infinity, after = Infinity, clash = false;
+    list.forEach(u => {
+      const [a, b] = span(u.date, u.start_time, u.end_time);
+      if (a < s.b && b > s.a) clash = true;
+      else if (b <= s.a) before = Math.min(before, (s.a - b) / H);
+      else after = Math.min(after, (a - s.b) / H);
+    });
+    if (clash || before < REST_H || after < REST_H){ hidden++; return; }
+    const afterUnknown = after === Infinity && +s.b + REST_H * H > +horizon;
+    const rest = Math.min(before, after), load = list.filter(u => (u.week_start || sunday(pd(u.date))) === wk).length;
+    const score = 0.5 * (Math.min(rest, REST_FULL) - REST_H) / (REST_FULL - REST_H) + 0.5 * (LOAD_FULL - Math.min(load, LOAD_FULL)) / LOAD_FULL;
+    const skills = [...new Set(list.flatMap(u => u.skills || []))].filter(k => /סייר/.test(k));
+    out.push({name, phone:(list.find(u => u.phone) || {}).phone, rest, load, score, skills, afterUnknown});
+  });
+  out.sort((x, y) => y.score - x.score || x.name.localeCompare(y.name, "he"));
+  return {list: out, hidden};
+}
+function openReplace(s){
+  if (!s) return;
+  const {list, hidden} = findReplacements(s);
+  const when = `${DN[s.a.getDay()]} ${dm(s.date)}`, hrs = `${s.start_time}–${s.end_time}`, unit = trim(s.shift_name);
+  const msg = first => `היי${first ? " " + first : ""}, אני מחפש מחליף ל${when} ${hrs} (${unit}). רלוונטי לך?`;
+  const restTxt = r => r >= REST_FULL ? "24+ ש׳" : `${Math.floor(r)} ש׳`;
+  // People with no shift at all this week (vacation, sick leave, left the job…) go to a separate group at the bottom.
+  const active = list.filter(c => c.load > 0), away = list.filter(c => c.load === 0);
+  const row = c => { const ph = String(c.phone || "").trim(), first = c.name.split(/\s+/)[0];
+      return `<div class="rep-row"><div class="who"><b>${esc(c.name)}</b>
+        <small>${c.load ? `מנוחה ${restTxt(c.rest)} · ${c.load === 1 ? "משמרת אחת" : c.load + " משמרות"} השבוע` : "אין משמרות השבוע"}${c.skills.length ? " · " + esc(c.skills.join(", ")) : ""}${c.afterUnknown ? " · השבוע הבא לא פורסם" : ""}</small></div>
+        ${ph ? `<a class="ra" href="tel:${esc(ph.replace(/[^\d+]/g,""))}" aria-label="התקשרות ל${esc(c.name)}">${I.phone}</a><a class="ra" href="https://wa.me/${esc(intlPhone(ph))}?text=${encodeURIComponent(msg(first))}" target="_blank" rel="noopener" aria-label="וואטסאפ ל${esc(c.name)}">${I.wa}</a>` : ""}</div>`; };
+  $("#sheetBody").innerHTML = `<div class="sh-name">מחפש מחליף</div>
+    <div class="sh-sub">${when} · <span class="ltr">${esc(hrs)}</span> · ${esc(unit)}</div>
+    <a class="sh-btn b-wa rep-share" href="https://wa.me/?text=${encodeURIComponent(msg(""))}" target="_blank" rel="noopener">${I.wa}שליחה לקבוצה בוואטסאפ</a>
+    <div class="rep-cap">${active.length ? `${active.length} מתאימים · הכי מתאימים למעלה` : "אין מתאימים מבין מי שעובד השבוע"}</div>
+    ${active.map(row).join("")}
+    ${away.length ? `<div class="rep-cap rep-sec">לא עובדים השבוע בכלל (${away.length}) · אולי בחופשה, מחלה או שכבר לא עובדים</div>${away.map(row).join("")}` : ""}
+    ${hidden ? `<div class="rep-foot">${hidden} עובדים לא מוצגים: עובדים באותן שעות או בלי 8 שעות מנוחה</div>` : ""}`;
+  showSheet();
 }
 function closeSheetNow(){ sheetOpen = false; const s = $("#sheet"); s.classList.remove("on"); setTimeout(() => { if (!sheetOpen) s.hidden = true; }, 220); }
 function closeSheet(){ if (sheetOpen) history.back(); }
