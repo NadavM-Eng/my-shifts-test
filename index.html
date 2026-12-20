@@ -63,6 +63,7 @@ button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 .ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.dr{white-space:nowrap;font-variant-numeric:tabular-nums}
 .muted{color:var(--ink2)}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px calc(var(--nav) + var(--sb) + 16px)}
 body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
@@ -329,7 +330,7 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
       <div class="ctl">
         <div class="wk">
           <button class="nb" id="wPrev" aria-label="שבוע קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
-          <div class="t ltr" id="wTitle"></div>
+          <div class="t" id="wTitle"></div>
           <button class="nb" id="wNext" aria-label="שבוע הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
         </div>
         <div class="seg" role="group" aria-label="תצוגה">
@@ -350,7 +351,7 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
       <div class="ctl">
         <div class="wk">
           <button class="nb" id="aPrev" aria-label="שבוע קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
-          <div class="t ltr" id="aTitle"></div>
+          <div class="t" id="aTitle"></div>
           <button class="nb" id="aNext" aria-label="שבוע הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
         </div>
         <div class="seg" role="group" aria-label="תצוגה">
@@ -428,6 +429,9 @@ const addDays = (s,n) => { const d = pd(s); d.setDate(d.getDate()+n); return ymd
 const sunday = d => { const x = new Date(d); x.setDate(x.getDate()-x.getDay()); return ymd(x); };
 const dm = s => { const d = pd(s); return `${d.getDate()}/${d.getMonth()+1}`; };
 const weekDates = ws => Array.from({length:7}, (_,i) => addDays(ws,i));
+/* Every date range in the app goes through here: start date on the right, as Hebrew reads.
+   Each date is its own left-to-right island, so "20/12" itself never flips. */
+const dRange = (a, b) => `<span class="dr"><span dir="ltr">${dm(a)}</span>${b && b !== a ? ` – <span dir="ltr">${dm(b)}</span>` : ""}</span>`;
 const trim = s => String(s ?? "").trim();
 const hhmm = t => `${pad(new Date(t).getHours())}:${pad(new Date(t).getMinutes())}`;
 function span(date, st, en){ const a = new Date(`${date}T${st}:00`), b = new Date(`${date}T${en}:00`); if (b <= a) b.setDate(b.getDate()+1); return [a,b]; }
@@ -708,7 +712,7 @@ function buildWeek(){
 function renderSched(){
   if (!D) return;
   const {dates, groups} = buildWeek(), today = ymd(new Date());
-  $("#wTitle").textContent = `${dm(dates[0])} – ${dm(dates[6])}`;
+  $("#wTitle").innerHTML = dRange(dates[0], dates[6]);
   const wi = weeks.indexOf(sWeek); $("#wPrev").disabled = wi <= 0; $("#wNext").disabled = wi >= weeks.length-1;
   const mine = new Set(); groups.forEach(g => g.rows.forEach(r => r.cells.forEach((c,i) => c.people.some(p => p.me) && mine.add(i))));
   $("#days").hidden = sMode !== "day";
@@ -792,7 +796,7 @@ $("#aNext").onclick = () => loadAvail(addDays(aWeek, 7));
 $$("#v-avail .seg button").forEach(b => b.onclick = () => { aView = b.dataset.av; store.set(K.aview, aView); if (A) renderAvail(); });
 async function loadAvail(ws, silent){
   aWeek = ws; aBusy = false; noteOpen = false;
-  const ds = weekDates(ws); $("#aTitle").textContent = `${dm(ds[0])} – ${dm(ds[6])}`;
+  const ds = weekDates(ws); $("#aTitle").innerHTML = dRange(ds[0], ds[6]);
   const i = Math.round((pd(ws) - pd(nextWeekStart()))/6048e5);
   $("#aPrev").disabled = i <= 0; $("#aNext").disabled = i >= 8;
   if (!silent){ A = null; $("#aBody").innerHTML = `<div class="loader" style="margin:60px auto"></div>`; $("#aStatus").innerHTML = ""; }
@@ -812,11 +816,11 @@ async function loadAvail(ws, silent){
 }
 function homeAvailLine(){
   const submitted = (A.slots || []).some(s => s.submitted), open = !!A.submission_open, ds = weekDates(aWeek);
-  const range = `${dm(ds[0])}–${dm(ds[6])}`;
+  const range = dRange(ds[0], ds[6]);
   $("#availPip").hidden = !(open && !submitted);
   $("#availLine").innerHTML = !open ? "" : submitted
-    ? `<div class="status-line ok">✓ הזמינות לשבוע <span class="ltr">${range}</span> הוגשה</div>`
-    : `<button class="status-line warn" data-go="avail">עדיין לא הוגשה זמינות לשבוע <span class="ltr">${range}</span><span class="go">להגשה ‹</span></button>`;
+    ? `<div class="status-line ok">✓ הזמינות לשבוע ${range} הוגשה</div>`
+    : `<button class="status-line warn" data-go="avail">עדיין לא הוגשה זמינות לשבוע ${range}<span class="go">להגשה ‹</span></button>`;
 }
 function availRows(){
   const tp = A.templates || [], patrol = !!A.is_patrol_unit;
@@ -900,7 +904,7 @@ function renderLeave(){
   $("#types").innerHTML = Object.entries(LEAVE).map(([k,v]) => `<button data-t="${k}" aria-pressed="${k === lType}">${v}</button>`).join("");
   $$("#types button").forEach(b => b.onclick = () => { lType = b.dataset.t; $$("#types button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
   const list = (D.leave_requests || []).slice().sort((a,b) => String(b.start_date).localeCompare(String(a.start_date)));
-  $("#reqs").innerHTML = list.length ? list.map(r => `<div class="req"><div class="m"><b>${esc(LEAVE[r.type] || r.type)} · <span class="ltr">${dm(r.start_date)}${r.end_date && r.end_date !== r.start_date ? "–" + dm(r.end_date) : ""}</span></b>
+  $("#reqs").innerHTML = list.length ? list.map(r => `<div class="req"><div class="m"><b>${esc(LEAVE[r.type] || r.type)} · ${dRange(r.start_date, r.end_date)}</b>
       <span>${esc(r.reason || "")}${r.reviewer_note ? ` · מנהל: ${esc(r.reviewer_note)}` : ""}</span></div><span class="badge ${esc(r.status)}">${esc(LSTAT[r.status] || r.status)}</span></div>`).join("")
     : `<div class="empty">עוד לא נשלחו בקשות</div>`;
   $("#from").min = ymd(new Date());
