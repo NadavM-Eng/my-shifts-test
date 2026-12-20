@@ -116,7 +116,10 @@ body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
 .rowbtn{display:flex;align-items:center;gap:10px;margin:0 -16px;padding:12px 16px;width:calc(100% + 32px);color:var(--pri-ink);font-weight:500;border-bottom:1px solid var(--line)}
 .rowbtn svg{width:19px;height:19px;flex:none}
 .rowbtn small{color:var(--ink3);font-weight:400;font-size:var(--t-xs)}
-.mhead{display:flex;align-items:center;justify-content:space-between;margin:0 -16px;padding:8px 10px 4px 16px;font-size:var(--t-sm);font-weight:600;color:var(--ink2)}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -16px;padding:12px 10px 4px 16px}
+.mhead .mt{display:flex;flex-direction:column;line-height:1.3}
+.mhead .mt b{font-size:var(--t-sm);font-weight:600;color:var(--ink2)}
+.mhead .mt span{font-size:var(--t-xs);color:var(--ink3)}
 .mnav{display:flex;align-items:center;gap:2px;color:var(--ink);font-weight:600}
 .mnav span{min-width:84px;text-align:center}
 .mnav .nb{width:32px;height:32px}
@@ -125,8 +128,6 @@ body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
 .stats div+div{border-right:1px solid var(--line)}
 .stats b{display:block;font-size:var(--t-xl);font-weight:600;line-height:1.2}
 .stats span{font-size:var(--t-xs);color:var(--ink2)}
-.mnote{margin:0 -16px;padding:8px 16px;font-size:var(--t-xs);color:var(--ink2);border-bottom:1px solid var(--line);line-height:1.6}
-.mnote b{font-weight:600;color:var(--ink)}
 .empty{padding:20px 0;text-align:center;color:var(--ink2);font-size:var(--t-sm)}
 
 /* ================= CONTROLS ================= */
@@ -622,17 +623,14 @@ function renderMonth(){
   const i = months.indexOf(mMonth), [y,m] = mMonth.split("-").map(Number), now = new Date();
   const list = all.filter(s => s.date.slice(0,7) === mMonth);
   const sum = a => a.reduce((t,s) => t + s.h, 0);
-  const done = list.filter(s => s.b <= now), left = list.filter(s => s.b > now);
   const nights = list.filter(s => s.per === "night").length, wknd = list.filter(s => s.a.getDay() >= 5).length;
   const first = weeks[0];
   const partial = first && first > `${mMonth}-01`;
-  box.innerHTML = `<div class="sh" style="border-bottom:0;padding-bottom:0">סיכום חודשי</div>
-    <div class="mhead"><span class="muted" style="font-weight:400">לפי הסידור</span><div class="mnav">
+  box.innerHTML = `<div class="mhead"><div class="mt"><b>סיכום חודשי</b><span>לפי הסידור, לא לפי שעון הנוכחות${partial ? ` · הסידור זמין מ-${dm(first)}` : ""}</span></div><div class="mnav">
       <button class="nb" id="mPrev" aria-label="חודש קודם" ${i <= 0 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
       <span>${MONTHS[m-1]} ${y}</span>
       <button class="nb" id="mNext" aria-label="חודש הבא" ${i >= months.length-1 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div></div>
-    <div class="stats"><div><b>${list.length}</b><span>משמרות</span></div><div><b>${fmtH(sum(list))}</b><span>שעות</span></div><div><b>${nights}</b><span>לילות</span></div><div><b>${wknd}</b><span>שישי-שבת</span></div></div>
-    <div class="mnote">${done.length && left.length ? `עברו <b>${fmtH(sum(done))}</b> ש׳ · נשארו <b>${fmtH(sum(left))}</b> ש׳ · ` : ""}שעות מתוכננות לפי הסידור, לא לפי שעון הנוכחות.${partial ? ` הסידור זמין רק מ-${dm(first)}, לכן החודש חלקי.` : ""}</div>`;
+    <div class="stats"><div><b>${list.length}</b><span>משמרות</span></div><div><b>${fmtH(sum(list))}</b><span>שעות</span></div><div><b>${nights}</b><span>לילות</span></div><div><b>${wknd}</b><span>שישי-שבת</span></div></div>`;
   $("#mPrev").onclick = () => { mMonth = months[i-1]; renderMonth(); };
   $("#mNext").onclick = () => { mMonth = months[i+1]; renderMonth(); };
 }
