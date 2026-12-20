@@ -840,7 +840,8 @@ function openReplace(s){
   if (!s) return;
   const {list, hidden} = findReplacements(s);
   const when = `${DN[s.a.getDay()]} ${dm(s.date)}`, hrs = `${s.start_time}–${s.end_time}`, unit = trim(s.shift_name);
-  const msg = first => `היי${first ? " " + first : ""}, אני מחפש מחליף ל${when} ${hrs} (${unit}). רלוונטי לך?`;
+  // One line per detail. Personal message adds the name and a question; the group message doesn't.
+  const msg = first => [first ? `היי ${first},` : "היי,", "אני מחפש מחליף למשמרת:", when, `${PER[s.per]} · ${hrs}`, unit, ...(first ? ["רלוונטי לך?"] : [])].join("\n");
   const restTxt = r => r >= REST_FULL ? "24+ ש׳" : `${Math.floor(r)} ש׳`;
   // People with no shift at all this week (vacation, sick leave, left the job…) go to a separate group at the bottom.
   const active = list.filter(c => c.load > 0), away = list.filter(c => c.load === 0);
