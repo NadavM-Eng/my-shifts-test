@@ -26,7 +26,7 @@ var m=document.getElementById("tc");if(m)m.content=t==="dark"?"#1c1f25":"#ffffff
 /* ================= DESIGN TOKENS =================
    Surfaces: bg (page, header, nav) · soft (section headers, inputs) · line (dividers)
    Text: ink (primary) · ink2 (secondary) · ink3 (hints, disabled)
-   Accent: pri (actions, selection, today) · ok (can / me / submitted) · bad (can't / errors) · warn (unstaffed, weekend)
+   Accent: pri (actions, selection, today) · ok (can / me / submitted) · bad (can't / errors) · warn (weekend, offline)
    Shift periods: m morning · a afternoon · n night
    Type: 12 / 13.5 / 15 / 17 / 20 · Radius: 8 / 10 / 12 · Spacing: 4 / 8 / 12 / 16 */
 :root{
@@ -159,7 +159,6 @@ body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
 .units{margin:10px -16px 0}
 .unit{border-top:1px solid var(--line)}
 .unit h3{margin:0;padding:7px 16px;background:var(--soft);font-size:var(--t-sm);font-weight:600;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
-.gapn{margin-inline-start:auto;font-size:var(--t-xs);font-weight:500;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:0 8px;line-height:20px}
 .slot{display:flex;align-items:center;gap:10px;width:100%;padding:8px 16px;min-height:46px;border-bottom:1px solid var(--line)}
 .unit .slot:last-child{border-bottom:0}
 .slot .pr{width:62px;flex:none;display:flex;align-items:center;gap:6px;font-size:var(--t-sm);color:var(--ink2)}
@@ -170,7 +169,7 @@ body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
 .slot.me{background:var(--me)}
 .slot.me .nm{color:var(--me-ink);font-weight:600;text-decoration:none}
 .slot.hit{background:var(--warn-soft)}
-.slot .gap{color:var(--warn);font-weight:500}
+.slot .na{color:var(--ink3)}
 button.slot:active{background:var(--soft)}
 
 /* week grid */
@@ -197,7 +196,6 @@ table.g{border-collapse:separate;border-spacing:0;width:100%;min-width:700px;fon
 .g .p.me{background:var(--me);color:var(--me-ink);box-shadow:inset 0 0 0 1.5px var(--me-line)}
 .g .p.me .nm{text-decoration:none;font-weight:600}
 .g .p.hit{background:var(--warn-soft)}
-.g .gap{display:block;border:1.5px dashed var(--warn);color:var(--warn);border-radius:6px;text-align:center;font-size:var(--t-xs);padding:1px}
 .g .na{color:var(--ink3);text-align:center}
 
 /* ================= AVAILABILITY ================= */
@@ -724,10 +722,9 @@ function renderSched(){
       if (g.handover) rows = rows.filter(r => r.cells[sDay].people.length);
       if (q && !g.name.includes(q)) rows = rows.filter(r => r.cells[sDay].people.some(qm));
       if (!rows.length) return "";
-      const gaps = g.handover ? 0 : rows.filter(r => !r.cells[sDay].people.length).length;
-      return `<div class="unit"><h3>${esc(g.name)}${gaps ? `<span class="gapn">${gaps} לא מאויש</span>` : ""}</h3>` + rows.map(r => {
+      return `<div class="unit"><h3>${esc(g.name)}</h3>` + rows.map(r => {
         const ppl = r.cells[sDay].people, pr = `<span class="pr"><span class="dot ${r.per}"></span>${PER[r.per]}</span>`;
-        if (!ppl.length) return `<div class="slot">${pr}<div class="who"><span class="gap">לא מאויש</span></div><span class="hr ltr">${esc(r.start)}-${esc(r.end)}</span><span class="chev"></span></div>`;
+        if (!ppl.length) return `<div class="slot">${pr}<div class="who"><span class="na">—</span></div><span class="hr ltr">${esc(r.start)}-${esc(r.end)}</span><span class="chev"></span></div>`;
         return ppl.map(p => `<button class="slot ${p.me ? "me" : ""} ${!p.me && qm(p) && !g.name.includes(q) ? "hit" : ""}" data-pi="${reg(p)}">${pr}
           <div class="who"><span class="nm">${esc(p.name)}</span>${p.me ? " (אני)" : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</div>
           <span class="hr ltr">${esc(p.custom || r.start + "-" + r.end)}</span><span class="chev">‹</span></button>`).join("");
@@ -747,8 +744,8 @@ function renderSched(){
         h += `<tr><td class="side"><span class="pn"><span class="dot ${r.per}"></span>${PER[r.per]}</span><span class="ph ltr">${esc(r.start)}-${esc(r.end)}</span></td>` +
           r.cells.map((c,i) => {
             const cls = `c ${mine.has(i) ? "mine" : ""}`;
-            if (!c.open) return `<td class="${cls}"><div class="na">·</div></td>`;
-            if (!c.people.length) return `<td class="${cls}">${g.handover ? `<div class="na">·</div>` : `<span class="gap">לא מאויש</span>`}</td>`;
+            if (!c.open) return `<td class="${cls}"></td>`;
+            if (!c.people.length) return `<td class="${cls}"><div class="na">—</div></td>`;
             return `<td class="${cls}">` + c.people.map(p => `<button class="p ${p.me ? "me" : ""} ${!p.me && qm(p) ? "hit" : ""}" data-pi="${reg(p)}"><span class="nm">${esc(p.name)}</span>${p.custom ? `<small class="ltr">${esc(p.custom)}</small>` : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</button>`).join("") + `</td>`;
           }).join("") + `</tr>`;
       });
