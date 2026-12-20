@@ -17,7 +17,9 @@
 (function(){var t=null,p=location.pathname.indexOf("/my-shifts/")===0?"ss_":"sst_";try{t=localStorage.getItem(p+"theme")}catch(e){}
 if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
 document.documentElement.setAttribute("data-theme",t);
-var m=document.getElementById("tc");if(m)m.content=t==="dark"?"#1c1f25":"#ffffff";})();
+var m=document.getElementById("tc");if(m)m.content=t==="dark"?"#1c1f25":"#ffffff";
+var l=null;try{l=localStorage.getItem(p+"lang")}catch(e){}if(l!=="he"&&l!=="ru"&&l!=="ar"){l=(navigator.language||"").slice(0,2);if(l!=="ru"&&l!=="ar")l="he"}
+document.documentElement.lang=l;document.documentElement.dir=l==="ru"?"ltr":"rtl";})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +74,7 @@ body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
 .nm{font-weight:500;text-decoration:underline dotted var(--ink3);text-decoration-thickness:1.5px;text-underline-offset:4px}
 
 /* ================= HEADER ================= */
-.top{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -16px;padding:var(--st) 16px 0 6px;height:calc(var(--top) + var(--st));display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -16px;padding:var(--st) 0 0;padding-inline:16px 6px;height:calc(var(--top) + var(--st));display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--line)}
 .me-line{flex:1;display:flex;flex-direction:column;line-height:1.3}
 .me-line .l1{font-size:var(--t-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .me-line .l2{font-size:var(--t-xs);color:var(--ink2)}
@@ -98,7 +100,7 @@ body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
 .hand{margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;font-size:var(--t-md);align-items:center}
 .hand .k{color:var(--ink2)}
 .hand .h{color:var(--ink2);font-size:var(--t-sm)}
-.hand .nm{text-align:right;justify-self:start}
+.hand .nm{text-align:start;justify-self:start}
 .next .acts{display:flex;justify-content:space-between}
 .tlink svg{width:17px;height:17px;flex:none}
 .rep-btn{align-self:center;flex:none;font-size:var(--t-xs);gap:4px}
@@ -121,16 +123,16 @@ body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
 .rowbtn{display:flex;align-items:center;gap:10px;margin:0 -16px;padding:12px 16px;width:calc(100% + 32px);color:var(--pri-ink);font-weight:500;border-bottom:1px solid var(--line)}
 .rowbtn svg{width:19px;height:19px;flex:none}
 .rowbtn small{color:var(--ink3);font-weight:400;font-size:var(--t-xs)}
-.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -16px;padding:8px 16px 8px 9px;border-bottom:1px solid var(--line)}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -16px;padding:8px 0;padding-inline:16px 9px;border-bottom:1px solid var(--line)}
 .mhead .mt{display:flex;flex-direction:column;line-height:1.3}
 .mhead .mt b{font-size:var(--t-sm);font-weight:600;color:var(--ink2)}
 .mhead .mt span{font-size:var(--t-xs);color:var(--ink3)}
 .mnav{display:flex;align-items:center;gap:2px;color:var(--ink);font-weight:600}
-.mnav span{min-width:84px;text-align:center}
+.mnav span{min-width:84px;text-align:center;white-space:nowrap}
 .mnav .nb{width:32px;height:32px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 -16px;border-bottom:1px solid var(--line)}
 .stats div{padding:12px 2px 8px;text-align:center}
-.stats div+div{border-right:1px solid var(--line)}
+.stats div+div{border-inline-start:1px solid var(--line)}
 .stats b{display:block;font-size:var(--t-xl);font-weight:600;line-height:1.2}
 .stats span{font-size:var(--t-xs);color:var(--ink2)}
 .empty{padding:20px 0;text-align:center;color:var(--ink2);font-size:var(--t-sm)}
@@ -142,6 +144,7 @@ body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
 .nb{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--ink)}
 .nb:disabled{color:var(--ink3);opacity:.45}
 .nb svg{width:18px;height:18px}
+[dir=ltr] .nb svg,[dir=ltr] .rep-btn svg{transform:scaleX(-1)}
 .seg{margin-inline-start:auto;display:flex;border:1px solid var(--line);border-radius:10px;padding:2px;gap:2px}
 .seg button{min-height:32px;padding:0 12px;border-radius:8px;font-size:var(--t-sm);font-weight:500;color:var(--ink2);display:flex;align-items:center;gap:6px}
 .seg button svg{width:17px;height:17px}
@@ -153,12 +156,12 @@ body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
 .days button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .days button[aria-pressed=true] span{color:inherit;opacity:.75}
 .days button.today:not([aria-pressed=true]) b{color:var(--pri)}
-.days i{position:absolute;top:4px;left:4px;width:7px;height:7px;border-radius:50%;background:var(--me-line)}
+.days i{position:absolute;top:4px;inset-inline-end:4px;width:7px;height:7px;border-radius:50%;background:var(--me-line)}
 .search{position:relative;margin-top:8px}
 .search input{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--soft);padding:0 36px;font-size:16px}
 .search input::placeholder{color:var(--ink3)}
-.search svg{position:absolute;right:10px;top:10px;width:19px;height:19px;color:var(--ink3);pointer-events:none}
-.search .x{position:absolute;left:2px;top:2px;width:36px;height:36px;color:var(--ink3);font-size:18px;text-align:center}
+.search svg{position:absolute;inset-inline-start:10px;top:10px;width:19px;height:19px;color:var(--ink3);pointer-events:none}
+.search .x{position:absolute;inset-inline-end:2px;top:2px;width:36px;height:36px;color:var(--ink3);font-size:18px;text-align:center}
 
 /* day view */
 .units{margin:10px -16px 0}
@@ -180,22 +183,23 @@ button.slot:active{background:var(--soft)}
 /* week grid */
 .gridbox{margin:8px -16px 0;overflow:auto;border-top:1px solid var(--line);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 table.g{border-collapse:separate;border-spacing:0;width:100%;min-width:700px;font-size:var(--t-sm)}
-.g th,.g td{border-bottom:1px solid var(--line);border-left:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:right;background:var(--bg)}
+.g th,.g td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:start;background:var(--bg)}
 .g thead th{position:sticky;top:0;z-index:6;height:46px;text-align:center;font-weight:400;font-size:var(--t-xs);color:var(--ink2);vertical-align:middle;line-height:1.2;padding:2px}
 .g thead th b{display:block;font-size:var(--t-md);color:var(--ink);font-weight:600}
 .g thead th.today b{color:var(--pri)}
 .g thead th.mine{background:var(--me);box-shadow:inset 0 -3px 0 var(--me-line)}
 .g thead th.mine b{color:var(--me-ink)}
 .g thead th.mine span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--me-line);margin-inline-end:4px;vertical-align:middle}
-.g .side{position:sticky;right:0;z-index:3;width:86px;min-width:86px;padding-inline:16px 6px;box-shadow:-6px 0 8px -8px rgba(0,0,0,.35)}
+.g .side{position:sticky;inset-inline-start:0;z-index:3;width:86px;min-width:86px;padding-inline:16px 6px;box-shadow:-6px 0 8px -8px rgba(0,0,0,.35)}
+[dir=ltr] .g .side{box-shadow:6px 0 8px -8px rgba(0,0,0,.35)}
 .g thead .side{z-index:8}
-.g tr.uh td{position:sticky;top:46px;z-index:5;background:var(--soft);padding:0;border-left:0}
-.g tr.uh span{position:sticky;right:0;display:inline-block;padding:5px 16px;font-weight:600;font-size:var(--t-sm)}
+.g tr.uh td{position:sticky;top:46px;z-index:5;background:var(--soft);padding:0;border-inline-end:0}
+.g tr.uh span{position:sticky;inset-inline-start:0;display:inline-block;padding:5px 16px;font-weight:600;font-size:var(--t-sm)}
 .g .side .pn{display:flex;align-items:center;gap:5px;font-weight:500}
 .g .side .ph{display:block;font-size:10.5px;color:var(--ink3);white-space:nowrap;letter-spacing:-.2px}
 .g td.c{min-width:88px}
 .g td.mine{background:color-mix(in srgb,var(--me) 40%,var(--bg))}
-.g .p{display:block;width:100%;border-radius:6px;padding:2px 4px;line-height:1.3;text-align:right}
+.g .p{display:block;width:100%;border-radius:6px;padding:2px 4px;line-height:1.3;text-align:start}
 .g .p+.p{margin-top:3px}
 .g .p small{display:block;font-size:11px;color:var(--ink2)}
 .g .p.me{background:var(--me);color:var(--me-ink);box-shadow:inset 0 0 0 1.5px var(--me-line)}
@@ -266,7 +270,8 @@ nav.tabs .ic{display:grid;place-items:center;width:54px;height:28px;border-radiu
 nav.tabs svg{width:21px;height:21px}
 nav.tabs button[aria-current=page]{color:var(--ink);font-weight:600}
 nav.tabs button[aria-current=page] .ic{background:var(--pri-soft);color:var(--pri-ink)}
-nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;border-radius:50%;background:var(--bad-solid);box-shadow:0 0 0 2px var(--bg)}
+nav.tabs .ic{position:relative}
+nav.tabs .pip{position:absolute;top:0;inset-inline-end:10px;width:8px;height:8px;border-radius:50%;background:var(--bad-solid);box-shadow:0 0 0 2px var(--bg)}
 
 /* ================= SHEET / TOAST / SETUP ================= */
 .sheet{position:fixed;inset:0;z-index:70;background:transparent;transition:background .2s;display:flex;align-items:flex-end;justify-content:center}
@@ -275,7 +280,7 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
 .sheet.on .sheet-in{transform:none}
 @media(min-width:700px){.sheet{align-items:center}.sheet-in{border-radius:16px;transform:translateY(16px);opacity:0;transition:.2s}.sheet.on .sheet-in{opacity:1;transform:none}}
 .grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
-.sh-x{position:absolute;top:6px;left:6px}
+.sh-x{position:absolute;top:6px;inset-inline-end:6px}
 .sh-name{font-size:var(--t-xl);font-weight:600;margin-top:2px}
 .sh-sub{color:var(--ink2);font-size:var(--t-sm)}
 .sh-row{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);margin-top:12px}
@@ -291,6 +296,7 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
 .rep-row .who{flex:1}
 .rep-row .who b{font-weight:600}
 .rep-row .who small{display:block;font-size:var(--t-xs);color:var(--ink2);line-height:1.4}
+.rep-row .who small bdi{display:inline-block}
 .ra{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--ok-soft);color:var(--ok);flex:none}
 .ra svg{width:19px;height:19px}
 .rep-foot{font-size:var(--t-xs);color:var(--ink3);padding:10px 0 0;border-top:1px solid var(--line)}
@@ -305,6 +311,17 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
 .err{color:var(--bad);font-size:var(--t-sm);margin-top:12px}
 .setup .unofficial{font-size:var(--t-xs);color:var(--ink2);margin:-10px 0 18px}
 .loader{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--pri);animation:rot .8s linear infinite;margin:30vh auto 0}
+html[lang=ru] body{font-family:"Noto Sans",Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+html[lang=ar] body{font-family:"Noto Sans Arabic",Heebo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+/* settings + language picker */
+.set-k{font-size:var(--t-sm);font-weight:500;color:var(--ink2);margin:16px 0 8px}
+.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.langs button{min-height:46px;border-radius:10px;border:1.5px solid var(--line);font-weight:500;text-align:center}
+.langs button[aria-pressed=true]{border-color:var(--pri);background:var(--pri-soft);color:var(--pri-ink);font-weight:600}
+.set-logout{margin-top:20px;width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);color:var(--bad);font-weight:600;text-align:center}
+.langrow{display:flex;justify-content:center;gap:16px;margin-top:22px}
+.langrow button{color:var(--pri-ink);font-weight:500;min-height:40px;padding:0 4px}
+.langrow button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:5px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -312,23 +329,24 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
 
 <div id="setup" class="setup" hidden>
   <div class="logo"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3M9 15l2 2 4-4"/></svg></div>
-  <h1>המשמרות שלי</h1>
-  <p>יש להדביק כאן את הקישור האישי מ-SmartShift. הקישור נשמר רק במכשיר הזה.</p>
-  <p class="unofficial">לא אפליקציה רשמית</p>
+  <h1 data-t="app_title">המשמרות שלי</h1>
+  <p data-t="setup_text">יש להדביק כאן את הקישור האישי מ-SmartShift. הקישור נשמר רק במכשיר הזה.</p>
+  <p class="unofficial" data-t="unofficial">לא אפליקציה רשמית</p>
   <form id="setupForm">
     <input id="linkIn" type="url" inputmode="url" placeholder="https://g1-smartshift.base44.app/s/..." autocomplete="off" required>
-    <button class="btn" type="submit">כניסה</button>
+    <button class="btn" type="submit" data-t="login">כניסה</button>
   </form>
   <div class="err" id="setupErr"></div>
+  <div class="langrow" id="setupLangs"></div>
 </div>
 <div id="loading" class="loader" hidden></div>
 
 <div class="wrap" id="app" hidden>
   <header class="top">
     <div class="me-line" id="meLine"></div>
-    <button class="ib" id="themeBtn" aria-label="החלפת מצב תצוגה"></button>
-    <button class="ib" id="refresh" aria-label="רענון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg></button>
-    <button class="ib" id="logout" aria-label="יציאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button>
+    <button class="ib" id="themeBtn"></button>
+    <button class="ib" id="refresh" data-t-aria="refresh" aria-label="רענון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg></button>
+    <button class="ib" id="settingsBtn" data-t-aria="settings" aria-label="הגדרות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
   </header>
   <div class="offline" id="offline" hidden></div>
 
@@ -336,7 +354,7 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
     <section id="v-home">
       <div id="nextBox"></div>
       <div id="availLine"></div>
-      <div class="sh">המשמרות הבאות</div>
+      <div class="sh" data-t="upcoming">המשמרות הבאות</div>
       <div id="upcoming"></div>
       <div id="monthBox"></div>
       <div id="pastWrap"></div>
@@ -345,20 +363,20 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
     <section id="v-sched" hidden>
       <div class="ctl">
         <div class="wk">
-          <button class="nb" id="wPrev" aria-label="שבוע קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="nb" id="wPrev" data-t-aria="prev_week" aria-label="שבוע קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="t" id="wTitle"></div>
-          <button class="nb" id="wNext" aria-label="שבוע הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="nb" id="wNext" data-t-aria="next_week" aria-label="שבוע הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
         </div>
-        <div class="seg" role="group" aria-label="תצוגה">
-          <button data-mode="day" aria-pressed="true">יום</button>
-          <button data-mode="week" aria-pressed="false">שבוע</button>
+        <div class="seg" role="group" data-t-aria="view" aria-label="תצוגה">
+          <button data-mode="day" aria-pressed="true" data-t="day">יום</button>
+          <button data-mode="week" aria-pressed="false" data-t="week">שבוע</button>
         </div>
       </div>
       <div class="days" id="days"></div>
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="חיפוש עובד או ניידת" autocomplete="off" enterkeyhint="search">
-        <button class="x" id="qx" aria-label="ניקוי חיפוש" hidden>✕</button>
+        <input id="q" type="search" data-t-ph="search_ph" placeholder="חיפוש עובד או ניידת" autocomplete="off" enterkeyhint="search">
+        <button class="x" id="qx" data-t-aria="clear_search" aria-label="ניקוי חיפוש" hidden>✕</button>
       </div>
       <div id="schedOut"></div>
     </section>
@@ -366,13 +384,13 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
     <section id="v-avail" hidden>
       <div class="ctl">
         <div class="wk">
-          <button class="nb" id="aPrev" aria-label="שבוע קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="nb" id="aPrev" data-t-aria="prev_week" aria-label="שבוע קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="t" id="aTitle"></div>
-          <button class="nb" id="aNext" aria-label="שבוע הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="nb" id="aNext" data-t-aria="next_week" aria-label="שבוע הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
         </div>
-        <div class="seg" role="group" aria-label="תצוגה">
-          <button data-av="grid" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17M3.5 15h17M9.5 3.5v17M15 3.5v17"/></svg>טבלה</button>
-          <button data-av="list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>רשימה</button>
+        <div class="seg" role="group" data-t-aria="view" aria-label="תצוגה">
+          <button data-av="grid" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17M3.5 15h17M9.5 3.5v17M15 3.5v17"/></svg><span data-t="table">טבלה</span></button>
+          <button data-av="list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span data-t="list">רשימה</span></button>
         </div>
       </div>
       <div id="aStatus"></div>
@@ -380,32 +398,32 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
     </section>
 
     <section id="v-leave" hidden>
-      <div class="sh">בקשה חדשה</div>
+      <div class="sh" data-t="new_request">בקשה חדשה</div>
       <div class="types" id="types"></div>
       <div class="two">
-        <div><label class="l" for="from">מתאריך</label><input type="date" id="from"></div>
-        <div><label class="l" for="to">עד תאריך</label><input type="date" id="to"></div>
+        <div><label class="l" for="from" data-t="from_date">מתאריך</label><input type="date" id="from"></div>
+        <div><label class="l" for="to" data-t="to_date">עד תאריך</label><input type="date" id="to"></div>
       </div>
       <div class="cnt" id="cnt"></div>
-      <label class="l" for="reason">הערה (לא חובה)</label>
-      <textarea id="reason" placeholder="פרטים למנהל"></textarea>
+      <label class="l" for="reason" data-t="note_optional">הערה (לא חובה)</label>
+      <textarea id="reason" data-t-ph="details_ph" placeholder="פרטים למנהל"></textarea>
       <div style="margin-top:12px"><button class="btn" id="lSend" disabled>שליחת בקשה</button></div>
-      <div class="sh" style="margin-top:16px">הבקשות שלי</div>
+      <div class="sh" style="margin-top:16px" data-t="my_requests">הבקשות שלי</div>
       <div id="reqs"></div>
     </section>
   </main>
 </div>
 
 <nav class="tabs" id="tabs" hidden><div>
-  <button data-v="home" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3M9 15l2 2 4-4"/></svg></span>שלי</button>
-  <button data-v="sched"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0111 0M16 5.3a3.2 3.2 0 010 5.4M17.5 14a5.5 5.5 0 013 5"/></svg></span>סידור</button>
-  <button data-v="avail"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2.5v3M16 2.5v3M8.5 12.5l2.2 2.2 4.8-4.8"/></svg></span>זמינות<span class="pip" id="availPip" hidden></span></button>
-  <button data-v="leave"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12V21M4 11a8 8 0 0116 0c-1.6-1.1-3.4-1.1-5.3 0-1-1.1-1.9-1.6-2.7-1.6S10.3 9.9 9.3 11C7.4 9.9 5.6 9.9 4 11z"/></svg></span>חופשה</button>
+  <button data-v="home" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3M9 15l2 2 4-4"/></svg></span><span data-t="nav_home">שלי</span></button>
+  <button data-v="sched"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0111 0M16 5.3a3.2 3.2 0 010 5.4M17.5 14a5.5 5.5 0 013 5"/></svg></span><span data-t="nav_sched">סידור</span></button>
+  <button data-v="avail"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2.5v3M16 2.5v3M8.5 12.5l2.2 2.2 4.8-4.8"/></svg><span class="pip" id="availPip" hidden></span></span><span data-t="nav_avail">זמינות</span></button>
+  <button data-v="leave"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12V21M4 11a8 8 0 0116 0c-1.6-1.1-3.4-1.1-5.3 0-1-1.1-1.9-1.6-2.7-1.6S10.3 9.9 9.3 11C7.4 9.9 5.6 9.9 4 11z"/></svg></span><span data-t="nav_leave">חופשה</span></button>
 </div></nav>
 
-<div class="sheet" id="sheet" hidden><div class="sheet-in" role="dialog" aria-modal="true" aria-label="פרטי עובד">
+<div class="sheet" id="sheet" hidden><div class="sheet-in" role="dialog" aria-modal="true">
   <div class="grab"></div>
-  <button class="ib sh-x" id="sheetClose" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="ib sh-x" id="sheetClose" data-t-aria="close" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div id="sheetBody"></div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -418,13 +436,8 @@ const API = "https://g1-smartshift.base44.app/api/apps/6aa314da3d5aafbe1d0a4f0b/
    it keeps its own settings and cache, and only borrows the production link so testers needn't paste it again. */
 const TEST = location.pathname.indexOf("/my-shifts/") !== 0;
 const KP = TEST ? "sst_" : "ss_";
-const K = {tok:KP+"link_token", cache:KP+"cache", theme:KP+"theme", smode:KP+"smode", aview:KP+"aview", tip:KP+"tip_names"};
-const DN = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
-const DL = ["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"];
-const PER = {morning:"בוקר", mid:"ביניים", afternoon:"צהריים", night:"לילה"};
+const K = {tok:KP+"link_token", cache:KP+"cache", theme:KP+"theme", smode:KP+"smode", aview:KP+"aview", tip:KP+"tip_names", lang:KP+"lang"};
 const PER_ORDER = ["morning","mid","afternoon","night"];
-const LEAVE = {vacation:"חופשה", sick:"מחלה", reserve_duty:"מילואים", day_off:"יום חופש", training:"הכשרה", study_day:"יום לימודים", bereavement:"אבל", other:"אחר"};
-const LSTAT = {pending:"בבדיקה", approved:"אושרה", rejected:"נדחתה"};
 const BAR = {light:"#ffffff", dark:"#1c1f25"};
 const I = {
   moon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>`,
@@ -447,7 +460,7 @@ const addDays = (s,n) => { const d = pd(s); d.setDate(d.getDate()+n); return ymd
 const sunday = d => { const x = new Date(d); x.setDate(x.getDate()-x.getDay()); return ymd(x); };
 const dm = s => { const d = pd(s); return `${d.getDate()}/${d.getMonth()+1}`; };
 const weekDates = ws => Array.from({length:7}, (_,i) => addDays(ws,i));
-/* Every date range in the app goes through here: start date on the right, as Hebrew reads.
+/* Every date range in the app goes through here: start date first in reading order (on the right in Hebrew/Arabic).
    Each date is its own left-to-right island, so "20/12" itself never flips. */
 const dRange = (a, b) => `<span class="dr"><span dir="ltr">${dm(a)}</span>${b && b !== a ? ` – <span dir="ltr">${dm(b)}</span>` : ""}</span>`;
 const trim = s => String(s ?? "").trim();
@@ -459,13 +472,217 @@ function shiftPeriod(s){ const h = parseInt((s.start_time||"0").split(":")[0],10
 function activeOn(t, date){ return t.active !== false && (!(t.weekdays && t.weekdays.length) || t.weekdays.includes(pd(date).getDay())); }
 const isHandover = name => String(name||"").includes("חפיפה");
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2600); }
-function relDay(date){ const n = Math.round((pd(date) - pd(ymd(new Date())))/864e5); return n === 0 ? "היום" : n === 1 ? "מחר" : n === 2 ? "מחרתיים" : null; }
+function relDay(date){ const n = Math.round((pd(date) - pd(ymd(new Date())))/864e5); return n === 0 ? tx("today") : n === 1 ? tx("tomorrow") : n === 2 ? tx("day_after") : null; }
 function until(ms){
-  const m = Math.max(1, Math.round(ms/6e4)); if (m < 60) return `${m} דק׳`;
-  const h = Math.floor(m/60), d = Math.floor(h/24), hh = h % 24;
-  const dd = d === 1 ? "יום" : d === 2 ? "יומיים" : `${d} ימים`, hs = hh === 1 ? "שעה" : hh === 2 ? "שעתיים" : `${hh} שעות`;
-  if (d >= 1) return hh ? `${dd} ו-${hs}` : dd;
-  return m % 60 && h < 5 ? `${hs} ו-${m%60} דק׳` : hs;
+  const m = Math.max(1, Math.round(ms/6e4)); if (m < 60) return pl(m, "d_min");
+  const h = Math.floor(m/60), d = Math.floor(h/24), hh = h % 24, and = tx("and_");
+  if (d >= 1) return hh ? pl(d, "d_day") + and + pl(hh, "d_hour") : pl(d, "d_day");
+  return m % 60 && h < 5 ? pl(h, "d_hour") + and + pl(m % 60, "d_min") : pl(h, "d_hour");
+}
+
+/* ================= LANGUAGES =================
+   Hebrew is the source; Russian reads left-to-right, Arabic right-to-left.
+   Data from SmartShift (names, units, skills) and outgoing WhatsApp messages always stay in Hebrew.
+   Plural forms follow the browser's own CLDR rules (Intl.PluralRules), so Russian gets смена/смены/смен
+   and Arabic gets singular/dual/3–10/11+ forms without hand-written rules. */
+const LANGS = {he:{dir:"rtl", name:"עברית"}, ru:{dir:"ltr", name:"Русский"}, ar:{dir:"rtl", name:"العربية"}};
+const STR = {
+he: {
+  app_title:"המשמרות שלי", shifts:"משמרות", test:"בדיקה",
+  setup_text:"יש להדביק כאן את הקישור האישי מ-SmartShift. הקישור נשמר רק במכשיר הזה.",
+  unofficial:"לא אפליקציה רשמית", login:"כניסה",
+  link_bad:"זה לא נראה כמו הקישור האישי. הוא מסתיים ב-/s/ ואחריו קוד ארוך.",
+  load_fail:"לא הצלחתי לטעון את הסידור ({e}). כדאי לבדוק שהקישור נכון.",
+  offline:"אין חיבור – מוצג מידע שמור מ-{t}", hello:"שלום {name}",
+  to_light:"מעבר למצב בהיר", to_dark:"מעבר למצב כהה", refresh:"רענון", settings:"הגדרות", language:"שפה",
+  logout:"יציאה מהמכשיר הזה", logout_confirm:"להתנתק מהמכשיר הזה? יהיה צריך להדביק שוב את הקישור.",
+  updated:"עודכן", err_status:"שגיאה ({s})",
+  upcoming:"המשמרות הבאות", prev_week:"שבוע קודם", next_week:"שבוע הבא", view:"תצוגה", day:"יום", week:"שבוע",
+  search_ph:"חיפוש עובד או ניידת", clear_search:"ניקוי חיפוש", table:"טבלה", list:"רשימה",
+  new_request:"בקשה חדשה", from_date:"מתאריך", to_date:"עד תאריך", note_optional:"הערה (לא חובה)", details_ph:"פרטים למנהל",
+  send_request:"שליחת בקשה", my_requests:"הבקשות שלי",
+  nav_home:"שלי", nav_sched:"סידור", nav_avail:"זמינות", nav_leave:"חופשה", close:"סגירה",
+  days:["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"], daysShort:["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"],
+  per:{morning:"בוקר", mid:"ביניים", afternoon:"צהריים", night:"לילה"},
+  months:["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"],
+  leave:{vacation:"חופשה", sick:"מחלה", reserve_duty:"מילואים", day_off:"יום חופש", training:"הכשרה", study_day:"יום לימודים", bereavement:"אבל", other:"אחר"},
+  lstat:{pending:"בבדיקה", approved:"אושרה", rejected:"נדחתה"},
+  today:"היום", tomorrow:"מחר", day_after:"מחרתיים",
+  d_day:{one:"יום", two:"יומיים", other:"{n} ימים"}, d_hour:{one:"שעה", two:"שעתיים", other:"{n} שעות"}, d_min:{other:"{n} דק׳"}, and_:" ו-",
+  in_x:"בעוד {x}", ends_in:"נגמרת בעוד {x}", on_shift_now:"במשמרת עכשיו", next_shift:"המשמרת הבאה",
+  hours_n:{one:"שעה", two:"שעתיים", other:"{n} שעות"},
+  before:"לפניך", after:"אחריך", unknown:"לא ידוע", need_rep:"צריך מחליף?", who_else:"מי עוד במשמרת ‹",
+  no_upcoming:"אין משמרות קרובות", no_upcoming_sub:"כשהסידור הבא יפורסם, המשמרות יופיעו כאן.",
+  no_more:"אין עוד משמרות בסידור שפורסם", ics_all:"הוספת כל המשמרות ליומן", past_n:"משמרות קודמות ({n})",
+  m_title:"סיכום חודשי", m_sub:"לפי הסידור, לא לפי שעון הנוכחות", m_from:" · הסידור זמין מ-{d}",
+  prev_month:"חודש קודם", next_month:"חודש הבא", st_shifts:"משמרות", st_hours:"שעות", st_nights:"לילות", st_wknd:"שישי-שבת",
+  ics_title:"משמרת – {u}", ics_alarm:"משמרת בעוד שעה וחצי", ics_saved:"נשמר קובץ יומן – פתיחה שלו תוסיף את המשמרות",
+  other:"אחר", you_have_shift:" – יש לך משמרת", me_tag:" (אני)", no_results:"לא נמצאו תוצאות", no_shifts_day:"אין משמרות ביום הזה",
+  tip_names:"טיפ: הקשה על שם מציגה טלפון וכתובת",
+  phone:"טלפון", not_listed:"לא רשום", call:"התקשרות", whatsapp:"וואטסאפ", address:"כתובת", chev:"‹",
+  rep_title:"מחפש מחליף", rep_group:"שליחה לקבוצה בוואטסאפ", rep_cap:"{n} מתאימים · הכי מתאימים למעלה",
+  rep_none:"אין מתאימים מבין מי שעובד השבוע", rep_away:"לא עובדים השבוע בכלל ({n}) · אולי בחופשה, מחלה או שכבר לא עובדים",
+  rep_hidden:"{n} עובדים לא מוצגים: עובדים באותן שעות או בלי 8 שעות מנוחה",
+  rest:"מנוחה {r}", rest_h:"{n} ש׳", rest_max:"24+ ש׳",
+  week_load:{one:"משמרת אחת השבוע", other:"{n} משמרות השבוע"}, no_shifts_week:"אין משמרות השבוע", next_unpub:" · השבוע הבא לא פורסם",
+  call_to:"התקשרות ל{n}", wa_to:"וואטסאפ ל{n}",
+  load_fail_short:"לא הצלחתי לטעון: {e}",
+  av_sent_line:"✓ הזמינות לשבוע {r} הוגשה", av_missing:"עדיין לא הוגשה זמינות לשבוע {r}", av_go:"להגשה ‹",
+  can:"יכול", cannot:"לא יכול", av_min_err:"צריך לסמן \"יכול\" לפחות ב-{n} ימים שונים",
+  av_ok:"✓ הוגש · אפשר לעדכן עד סגירת ההגשה", av_open:"ההגשה לשבוע הזה פתוחה", av_closed:"ההגשה לשבוע הזה סגורה",
+  av_window:"אפשר להגיש זמינות עד חודשיים מראש", av_none:"אין משמרות להגשה בשבוע הזה",
+  av_hint:"הקשה על משבצת: ✓ יכול / ✕ לא יכול. הקשה על יום או משמרת משנה את כל השורה.",
+  all_day:"כל יום {d}", day_hdr:"יום {d}", weekend:"סופ״ש",
+  note_mgr:"הערה למנהל", note_ph:"לדוגמה: ביום חמישי צריך לסיים עד 18:00", note_add:"+ הוספת הערה למנהל",
+  av_update:"עדכון ההגשה", av_send:"שליחת זמינות", av_days_ok:"✓ {n} ימים עם \"יכול\"",
+  sending:"שולח…", av_sent:"הזמינות נשלחה ✓", send_fail:"השליחה נכשלה: {e}",
+  mgr_note:" · מנהל: {n}", no_requests:"עוד לא נשלחו בקשות", end_before:"תאריך הסיום לפני תאריך ההתחלה",
+  leave_days:{one:"יום אחד", other:"{n} ימים"}, req_sent:"הבקשה נשלחה למנהל ✓"
+},
+ru: {
+  app_title:"Мои смены", shifts:"Смены", test:"Тест",
+  setup_text:"Вставьте сюда свою личную ссылку из SmartShift. Ссылка сохраняется только на этом устройстве.",
+  unofficial:"Неофициальное приложение", login:"Войти",
+  link_bad:"Это не похоже на личную ссылку. Она заканчивается на /s/ и длинным кодом.",
+  load_fail:"Не удалось загрузить график ({e}). Проверьте, что ссылка верная.",
+  offline:"Нет соединения — показаны сохранённые данные от {t}", hello:"Привет, {name}",
+  to_light:"Светлая тема", to_dark:"Тёмная тема", refresh:"Обновить", settings:"Настройки", language:"Язык",
+  logout:"Выйти на этом устройстве", logout_confirm:"Выйти на этом устройстве? Ссылку придётся вставить заново.",
+  updated:"Обновлено", err_status:"Ошибка ({s})",
+  upcoming:"Ближайшие смены", prev_week:"Предыдущая неделя", next_week:"Следующая неделя", view:"Вид", day:"День", week:"Неделя",
+  search_ph:"Поиск сотрудника или экипажа", clear_search:"Очистить поиск", table:"Таблица", list:"Список",
+  new_request:"Новая заявка", from_date:"С", to_date:"По", note_optional:"Комментарий (необязательно)", details_ph:"Подробности для руководителя",
+  send_request:"Отправить заявку", my_requests:"Мои заявки",
+  nav_home:"Мои смены", nav_sched:"График", nav_avail:"Доступность", nav_leave:"Отпуск", close:"Закрыть",
+  days:["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"], daysShort:["Вс","Пн","Вт","Ср","Чт","Пт","Сб"],
+  per:{morning:"Утро", mid:"День", afternoon:"Вечер", night:"Ночь"},
+  months:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
+  leave:{vacation:"Отпуск", sick:"Больничный", reserve_duty:"Милуим", day_off:"Выходной", training:"Обучение", study_day:"Учебный день", bereavement:"Траур", other:"Другое"},
+  lstat:{pending:"На рассмотрении", approved:"Одобрена", rejected:"Отклонена"},
+  today:"Сегодня", tomorrow:"Завтра", day_after:"Послезавтра",
+  d_day:{one:"{n} день", few:"{n} дня", many:"{n} дней", other:"{n} дня"},
+  d_hour:{one:"{n} час", few:"{n} часа", many:"{n} часов", other:"{n} часа"},
+  d_min:{other:"{n} мин"}, and_:" и ",
+  in_x:"через {x}", ends_in:"закончится через {x}", on_shift_now:"Сейчас на смене", next_shift:"Следующая смена",
+  hours_n:{one:"{n} час", few:"{n} часа", many:"{n} часов", other:"{n} часа"},
+  before:"До вас", after:"После вас", unknown:"неизвестно", need_rep:"Нужна замена?", who_else:"Кто ещё на смене ›",
+  no_upcoming:"Ближайших смен нет", no_upcoming_sub:"Смены появятся здесь, когда опубликуют следующий график.",
+  no_more:"В опубликованном графике больше нет смен", ics_all:"Добавить все смены в календарь", past_n:"Прошлые смены ({n})",
+  m_title:"Итоги месяца", m_sub:"По графику, а не по учёту рабочего времени", m_from:" · график доступен с {d}",
+  prev_month:"Предыдущий месяц", next_month:"Следующий месяц", st_shifts:"Смены", st_hours:"Часы", st_nights:"Ночи", st_wknd:"Пт–Сб",
+  ics_title:"Смена – {u}", ics_alarm:"Смена через полтора часа", ics_saved:"Файл календаря сохранён — откройте его, чтобы добавить смены",
+  other:"Другое", you_have_shift:" — у вас смена", me_tag:" (я)", no_results:"Ничего не найдено", no_shifts_day:"В этот день смен нет",
+  tip_names:"Совет: нажмите на имя, чтобы увидеть телефон и адрес",
+  phone:"Телефон", not_listed:"не указан", call:"Позвонить", whatsapp:"WhatsApp", address:"Адрес", chev:"›",
+  rep_title:"Поиск замены", rep_group:"Отправить в группу WhatsApp", rep_cap:"Подходят: {n} · лучшие варианты вверху",
+  rep_none:"Среди работающих на этой неделе никто не подходит", rep_away:"Не работают на этой неделе ({n}) · возможно, в отпуске, на больничном или уже не работают",
+  rep_hidden:"Скрыто: {n} — работают в эти часы или не успеют отдохнуть 8 часов",
+  rest:"Отдых {r}", rest_h:"{n} ч", rest_max:"24+ ч",
+  week_load:{one:"{n} смена на этой неделе", few:"{n} смены на этой неделе", many:"{n} смен на этой неделе", other:"{n} смены на этой неделе"},
+  no_shifts_week:"Нет смен на этой неделе", next_unpub:" · следующая неделя ещё не опубликована",
+  call_to:"Позвонить: {n}", wa_to:"WhatsApp: {n}",
+  load_fail_short:"Не удалось загрузить: {e}",
+  av_sent_line:"✓ Доступность на неделю {r} отправлена", av_missing:"Доступность на неделю {r} ещё не отправлена", av_go:"Отправить ›",
+  can:"Могу", cannot:"Не могу", av_min_err:"Отметьте «Могу» как минимум в {n} разных днях",
+  av_ok:"✓ Отправлено · можно изменить до закрытия приёма", av_open:"Приём на эту неделю открыт", av_closed:"Приём на эту неделю закрыт",
+  av_window:"Доступность можно подать не раньше чем за два месяца", av_none:"На этой неделе нет смен для подачи",
+  av_hint:"Нажмите на клетку: ✓ могу / ✕ не могу. Нажатие на день или смену меняет весь ряд.",
+  all_day:"Весь день: {d}", day_hdr:"{d}", weekend:"выходные",
+  note_mgr:"Комментарий для руководителя", note_ph:"Например: в четверг нужно закончить до 18:00", note_add:"+ Добавить комментарий для руководителя",
+  av_update:"Обновить", av_send:"Отправить доступность", av_days_ok:"✓ Дней с «Могу»: {n}",
+  sending:"Отправка…", av_sent:"Доступность отправлена ✓", send_fail:"Не удалось отправить: {e}",
+  mgr_note:" · руководитель: {n}", no_requests:"Заявок пока нет", end_before:"Дата окончания раньше даты начала",
+  leave_days:{one:"{n} день", few:"{n} дня", many:"{n} дней", other:"{n} дня"}, req_sent:"Заявка отправлена руководителю ✓"
+},
+ar: {
+  app_title:"مناوباتي", shifts:"المناوبات", test:"تجربة",
+  setup_text:"الصق هنا رابطك الشخصي من SmartShift. يُحفظ الرابط على هذا الجهاز فقط.",
+  unofficial:"تطبيق غير رسمي", login:"دخول",
+  link_bad:"لا يبدو هذا كالرابط الشخصي. ينتهي الرابط بـ /s/ يليه رمز طويل.",
+  load_fail:"تعذّر تحميل الجدول ({e}). تأكّد من صحة الرابط.",
+  offline:"لا يوجد اتصال — تُعرض بيانات محفوظة من {t}", hello:"مرحبًا {name}",
+  to_light:"الوضع الفاتح", to_dark:"الوضع الداكن", refresh:"تحديث", settings:"الإعدادات", language:"اللغة",
+  logout:"تسجيل الخروج من هذا الجهاز", logout_confirm:"تسجيل الخروج من هذا الجهاز؟ ستحتاج إلى لصق الرابط من جديد.",
+  updated:"تم التحديث", err_status:"خطأ ({s})",
+  upcoming:"المناوبات القادمة", prev_week:"الأسبوع السابق", next_week:"الأسبوع التالي", view:"العرض", day:"يوم", week:"أسبوع",
+  search_ph:"بحث عن موظف أو دورية", clear_search:"مسح البحث", table:"جدول", list:"قائمة",
+  new_request:"طلب جديد", from_date:"من تاريخ", to_date:"إلى تاريخ", note_optional:"ملاحظة (اختياري)", details_ph:"تفاصيل للمدير",
+  send_request:"إرسال الطلب", my_requests:"طلباتي",
+  nav_home:"مناوباتي", nav_sched:"الجدول", nav_avail:"التوفّر", nav_leave:"إجازة", close:"إغلاق",
+  days:["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"], daysShort:["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],
+  per:{morning:"صباح", mid:"ظهر", afternoon:"مساء", night:"ليل"},
+  months:["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"],
+  leave:{vacation:"إجازة", sick:"إجازة مرضية", reserve_duty:"خدمة احتياط", day_off:"يوم عطلة", training:"تدريب", study_day:"يوم دراسي", bereavement:"حداد", other:"أخرى"},
+  lstat:{pending:"قيد المراجعة", approved:"تمت الموافقة", rejected:"مرفوض"},
+  today:"اليوم", tomorrow:"غدًا", day_after:"بعد غد",
+  d_day:{zero:"{n} يوم", one:"يوم", two:"يومين", few:"{n} أيام", many:"{n} يومًا", other:"{n} يوم"},
+  d_hour:{zero:"{n} ساعة", one:"ساعة", two:"ساعتين", few:"{n} ساعات", many:"{n} ساعة", other:"{n} ساعة"},
+  d_min:{zero:"{n} دقيقة", one:"دقيقة", two:"دقيقتين", few:"{n} دقائق", many:"{n} دقيقة", other:"{n} دقيقة"}, and_:" و",
+  in_x:"بعد {x}", ends_in:"تنتهي بعد {x}", on_shift_now:"في المناوبة الآن", next_shift:"المناوبة القادمة",
+  hours_n:{zero:"{n} ساعة", one:"ساعة", two:"ساعتان", few:"{n} ساعات", many:"{n} ساعة", other:"{n} ساعة"},
+  before:"قبلك", after:"بعدك", unknown:"غير معروف", need_rep:"تحتاج بديلًا؟", who_else:"من أيضًا في المناوبة ‹",
+  no_upcoming:"لا توجد مناوبات قريبة", no_upcoming_sub:"ستظهر المناوبات هنا عند نشر الجدول القادم.",
+  no_more:"لا توجد مناوبات أخرى في الجدول المنشور", ics_all:"إضافة كل المناوبات إلى التقويم", past_n:"المناوبات السابقة ({n})",
+  m_title:"ملخص الشهر", m_sub:"حسب الجدول، وليس حسب نظام الحضور", m_from:" · الجدول متاح من {d}",
+  prev_month:"الشهر السابق", next_month:"الشهر التالي", st_shifts:"مناوبات", st_hours:"ساعات", st_nights:"ليالٍ", st_wknd:"جمعة-سبت",
+  ics_title:"مناوبة – {u}", ics_alarm:"المناوبة بعد ساعة ونصف", ics_saved:"تم حفظ ملف التقويم — افتحه لإضافة المناوبات",
+  other:"أخرى", you_have_shift:" — لديك مناوبة", me_tag:" (أنا)", no_results:"لا توجد نتائج", no_shifts_day:"لا توجد مناوبات في هذا اليوم",
+  tip_names:"نصيحة: اضغط على الاسم لعرض الهاتف والعنوان",
+  phone:"الهاتف", not_listed:"غير مسجّل", call:"اتصال", whatsapp:"واتساب", address:"العنوان", chev:"‹",
+  rep_title:"البحث عن بديل", rep_group:"إرسال إلى مجموعة واتساب", rep_cap:"المناسبون: {n} · الأنسب في الأعلى",
+  rep_none:"لا يوجد مناسبون بين من يعملون هذا الأسبوع", rep_away:"لا يعملون هذا الأسبوع ({n}) · ربما في إجازة أو مرض أو لم يعودوا يعملون",
+  rep_hidden:"غير معروضين: {n} — يعملون في نفس الساعات أو ليس لديهم 8 ساعات راحة",
+  rest:"راحة {r}", rest_h:"{n} س", rest_max:"24 س أو أكثر",
+  week_load:{zero:"لا مناوبات هذا الأسبوع", one:"مناوبة واحدة هذا الأسبوع", two:"مناوبتان هذا الأسبوع", few:"{n} مناوبات هذا الأسبوع", many:"{n} مناوبة هذا الأسبوع", other:"{n} مناوبة هذا الأسبوع"},
+  no_shifts_week:"لا مناوبات هذا الأسبوع", next_unpub:" · الأسبوع القادم لم يُنشر بعد",
+  call_to:"اتصال بـ{n}", wa_to:"واتساب إلى {n}",
+  load_fail_short:"تعذّر التحميل: {e}",
+  av_sent_line:"✓ تم تقديم التوفّر لأسبوع {r}", av_missing:"لم يتم تقديم التوفّر لأسبوع {r} بعد", av_go:"للتقديم ‹",
+  can:"متاح", cannot:"غير متاح", av_min_err:"يجب تحديد \"متاح\" في عدد {n} من الأيام المختلفة على الأقل",
+  av_ok:"✓ تم التقديم · يمكن التعديل حتى إغلاق التقديم", av_open:"التقديم لهذا الأسبوع مفتوح", av_closed:"التقديم لهذا الأسبوع مغلق",
+  av_window:"يمكن تقديم التوفّر قبل شهرين كحد أقصى", av_none:"لا توجد مناوبات للتقديم هذا الأسبوع",
+  av_hint:"اضغط على الخانة: ✓ متاح / ✕ غير متاح. الضغط على يوم أو مناوبة يغيّر الصف كله.",
+  all_day:"يوم {d} كله", day_hdr:"{d}", weekend:"نهاية الأسبوع",
+  note_mgr:"ملاحظة للمدير", note_ph:"مثال: يوم الخميس يجب أن أنهي حتى 18:00", note_add:"+ إضافة ملاحظة للمدير",
+  av_update:"تحديث التقديم", av_send:"إرسال التوفّر", av_days_ok:"✓ أيام \"متاح\": {n}",
+  sending:"جارٍ الإرسال…", av_sent:"تم إرسال التوفّر ✓", send_fail:"فشل الإرسال: {e}",
+  mgr_note:" · المدير: {n}", no_requests:"لم يتم إرسال طلبات بعد", end_before:"تاريخ الانتهاء قبل تاريخ البدء",
+  leave_days:{zero:"{n} يوم", one:"يوم واحد", two:"يومان", few:"{n} أيام", many:"{n} يومًا", other:"{n} يوم"}, req_sent:"تم إرسال الطلب إلى المدير ✓"
+}
+};
+let LANG = (() => { const s = store.get(K.lang); if (LANGS[s]) return s; const n = (navigator.language || "").slice(0,2); return LANGS[n] ? n : "he"; })();
+let DN, DL, PER, LEAVE, LSTAT, MONTHS;
+const fmtNum = n => LANG === "ru" ? String(n).replace(".", ",") : String(n);
+function tx(key, v){
+  let s = (STR[LANG] || {})[key] ?? STR.he[key] ?? key;
+  if (typeof s === "string" && v) s = s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
+  return s;
+}
+const PRULES = {};
+function pl(n, key){
+  const f = (STR[LANG] || {})[key] || STR.he[key];
+  const c = (PRULES[LANG] ||= new Intl.PluralRules(LANG)).select(n);
+  return (f[c] ?? f.other).replace("{n}", fmtNum(n));
+}
+const FONTS = {ru:"https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap", ar:"https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"};
+function loadFont(l){ if (!FONTS[l] || document.getElementById("font-" + l)) return; const k = document.createElement("link"); k.rel = "stylesheet"; k.id = "font-" + l; k.href = FONTS[l]; document.head.appendChild(k); }
+function applyStatic(){
+  $$("[data-t]").forEach(e => e.textContent = tx(e.dataset.t));
+  $$("[data-t-aria]").forEach(e => e.setAttribute("aria-label", tx(e.dataset.tAria)));
+  $$("[data-t-ph]").forEach(e => e.setAttribute("placeholder", tx(e.dataset.tPh)));
+  document.title = TEST ? `${tx("shifts")} · ${tx("test")}` : tx("app_title");
+  $("#setupLangs").innerHTML = langButtons();
+}
+const langButtons = () => Object.entries(LANGS).map(([k, v]) => `<button data-lang="${k}" lang="${k}" dir="${v.dir}" aria-pressed="${k === LANG}">${v.name}</button>`).join("");
+function setLang(l){
+  if (!LANGS[l]) l = "he";
+  LANG = l; store.set(K.lang, l);
+  const L = STR[l];
+  DN = L.days; DL = L.daysShort; PER = L.per; LEAVE = L.leave; LSTAT = L.lstat; MONTHS = L.months;
+  document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir;
+  loadFont(l); applyStatic();
+  if ($("#themeBtn")) applyTheme(theme);
+  if (D){ renderAll(); if (view === "sched") renderSched(); if (A){ renderAvail(); if (aWeek === nextWeekStart()) homeAvailLine(); } }
 }
 
 /* ================= THEME ================= */
@@ -474,7 +691,7 @@ function applyTheme(t){
   theme = t; document.documentElement.setAttribute("data-theme", t);
   $("#tc").setAttribute("content", BAR[t]);
   $("#themeBtn").innerHTML = t === "dark" ? I.sun : I.moon;
-  $("#themeBtn").setAttribute("aria-label", t === "dark" ? "מעבר למצב בהיר" : "מעבר למצב כהה");
+  $("#themeBtn").setAttribute("aria-label", tx(t === "dark" ? "to_light" : "to_dark"));
 }
 applyTheme(theme);
 $("#themeBtn").onclick = () => { const t = theme === "dark" ? "light" : "dark"; store.set(K.theme, t); applyTheme(t); };
@@ -485,7 +702,7 @@ let token = store.get(K.tok) || (TEST && !store.get(KP+"no_borrow") ? store.get(
 async function call(fn, body = {}){
   const r = await fetch(API + fn, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({token, ...body})});
   let j = null; try { j = await r.json(); } catch(e) {}
-  if (!r.ok){ const e = new Error((j && (j.error || j.message)) || `שגיאה (${r.status})`); e.status = r.status; throw e; }
+  if (!r.ok){ const e = new Error((j && (j.error || j.message)) || tx("err_status", {s:r.status})); e.status = r.status; throw e; }
   return j;
 }
 function tokenFrom(text){ const m = String(text).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i); return m ? m[0] : null; }
@@ -523,29 +740,39 @@ async function refresh(){
   } catch(e){
     if (e.status && e.status >= 400 && e.status < 500 || !D){
       store.del(K.cache); D = null; show("setup");
-      $("#setupErr").textContent = "לא הצלחתי לטעון את הסידור (" + e.message + "). כדאי לבדוק שהקישור נכון.";
+      $("#setupErr").textContent = tx("load_fail", {e:e.message});
     } else {
-      $("#offline").hidden = false; $("#offline").textContent = `אין חיבור – מוצג מידע שמור מ-${hhmm(lastFetch)}`;
+      $("#offline").hidden = false; $("#offline").textContent = tx("offline", {t:hhmm(lastFetch)});
     }
   }
   $("#refresh").classList.remove("spin");
 }
 function renderAll(){
   const first = trim(D.full_name).split(/\s+/)[0] || "";
-  $("#meLine").innerHTML = `<div class="l1">${TEST ? `<em class="envb">בדיקה</em>` : ""}<b>שלום ${esc(first)}</b> <span>· ${esc(trim(D.unit_name))}</span></div><div class="l2">לא אפליקציה רשמית</div>`;
+  $("#meLine").innerHTML = `<div class="l1">${TEST ? `<em class="envb">${tx("test")}</em>` : ""}<b>${tx("hello", {name:`<bdi>${esc(first)}</bdi>`})}</b> <span>· <bdi>${esc(trim(D.unit_name))}</bdi></span></div><div class="l2">${tx("unofficial")}</div>`;
   initSched(); renderHome(); renderLeave();
   if (view === "sched") renderSched();
 }
 $("#setupForm").addEventListener("submit", e => {
   e.preventDefault(); const t = tokenFrom($("#linkIn").value);
-  if (!t){ $("#setupErr").textContent = "זה לא נראה כמו הקישור האישי. הוא מסתיים ב-/s/ ואחריו קוד ארוך."; return; }
+  if (!t){ $("#setupErr").textContent = tx("link_bad"); return; }
   token = t; store.set(K.tok, t); store.del(KP+"no_borrow"); $("#setupErr").textContent = ""; boot();
 });
-$("#logout").onclick = () => {
-  if (!confirm("להתנתק מהמכשיר הזה? יהיה צריך להדביק שוב את הקישור.")) return;
+function logout(){
+  if (!confirm(tx("logout_confirm"))) return;
+  if (sheetOpen) closeSheet();
   store.del(K.tok); store.del(K.cache); if (TEST) store.set(KP+"no_borrow", "1"); token = null; D = null; show("setup");
-};
-$("#refresh").onclick = async () => { await refresh(); if ($("#offline").hidden && D) toast("עודכן"); };
+}
+function openSettings(){
+  $("#sheetBody").innerHTML = `<div class="sh-name">${tx("settings")}</div>
+    <div class="set-k">${tx("language")}</div><div class="langs">${langButtons()}</div>
+    <button class="set-logout" id="logoutBtn">${tx("logout")}</button>`;
+  $("#logoutBtn").onclick = logout;
+  showSheet();
+}
+$("#settingsBtn").onclick = openSettings;
+document.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (!b) return; setLang(b.dataset.lang); if (sheetOpen) openSettings(); });
+$("#refresh").onclick = async () => { await refresh(); if ($("#offline").hidden && D) toast(tx("updated")); };
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && token && D && Date.now() - lastFetch > 60000) refresh(); });
 
 /* ================= ROUTING (Android back aware) ================= */
@@ -601,7 +828,7 @@ function handover(s){
   });
   return {prev, next};
 }
-const nameBtn = u => `<button class="nm" data-pi="${reg(personFromShift(u))}">${esc(trim(u.employee_name))}</button>`;
+const nameBtn = u => `<button class="nm" data-pi="${reg(personFromShift(u))}"><bdi>${esc(trim(u.employee_name))}</bdi></button>`;
 let MYUP = [];
 function renderHome(){
   const now = new Date(), all = myShifts();
@@ -609,36 +836,35 @@ function renderHome(){
   MYUP = up;
   if (n){
     const live = n.a <= now, rd = relDay(n.date), ho = handover(n);
-    const hl = (k, u) => `<span class="k">${k}</span>${u ? `${nameBtn(u)}<span class="h ltr">${esc(u.start_time)}–${esc(u.end_time)}</span>` : `<span class="muted">לא ידוע</span><span></span>`}`;
+    const hl = (k, u) => `<span class="k">${k}</span>${u ? `${nameBtn(u)}<span class="h ltr">${esc(u.start_time)}–${esc(u.end_time)}</span>` : `<span class="muted">${tx("unknown")}</span><span></span>`}`;
     $("#nextBox").innerHTML = `<section class="next">
-      <div class="l1"><span>${live ? "במשמרת עכשיו" : "המשמרת הבאה" + (rd ? " · " + rd : "")}</span><span>${live ? "נגמרת בעוד " + until(n.b - now) : "בעוד " + until(n.a - now)}</span></div>
+      <div class="l1"><span>${live ? tx("on_shift_now") : tx("next_shift") + (rd ? " · " + rd : "")}</span><span>${live ? tx("ends_in", {x:until(n.b - now)}) : tx("in_x", {x:until(n.a - now)})}</span></div>
       <div class="l2"><span>${DN[n.a.getDay()]} ${dm(n.date)}</span><span class="ltr">${esc(n.start_time)}–${esc(n.end_time)}</span></div>
-      <div class="l3">${esc(trim(n.shift_name))} · ${PER[n.per]} · ${n.h} שעות</div>
-      ${ho.prev || ho.next ? `<div class="hand">${hl("לפניך", ho.prev)}${hl("אחריך", ho.next)}</div>` : ""}
-      <div class="acts">${live ? "<span></span>" : `<button class="tlink" data-rep="0">${I.swap}צריך מחליף?</button>`}<button class="tlink" data-day="${n.date}">מי עוד במשמרת ‹</button></div></section>`;
+      <div class="l3"><bdi>${esc(trim(n.shift_name))}</bdi> · ${PER[n.per]} · ${pl(n.h, "hours_n")}</div>
+      ${ho.prev || ho.next ? `<div class="hand">${hl(tx("before"), ho.prev)}${hl(tx("after"), ho.next)}</div>` : ""}
+      <div class="acts">${live ? "<span></span>" : `<button class="tlink" data-rep="0">${I.swap}${tx("need_rep")}</button>`}<button class="tlink" data-day="${n.date}">${tx("who_else")}</button></div></section>`;
   } else {
-    $("#nextBox").innerHTML = `<section class="next"><div class="l1"><span>אין משמרות קרובות</span></div><div class="l3" style="padding-bottom:8px">כשהסידור הבא יפורסם, המשמרות יופיעו כאן.</div></section>`;
+    $("#nextBox").innerHTML = `<section class="next"><div class="l1"><span>${tx("no_upcoming")}</span></div><div class="l3" style="padding-bottom:8px">${tx("no_upcoming_sub")}</div></section>`;
   }
   const row = s => {
     const isPast = s.b <= now, ho = isPast ? {} : handover(s), ui = up.indexOf(s);
-    return `<div class="srow ${isPast ? "past" : ""}"><div class="dt"><b>${pd(s.date).getDate()}</b><span>${DN[s.a.getDay()]}</span></div>
+    return `<div class="srow ${isPast ? "past" : ""}"><div class="dt"><b>${pd(s.date).getDate()}</b><span>${(LANG === "he" ? DN : DL)[s.a.getDay()]}</span></div>
       <div class="mn"><div class="tm"><span class="ltr">${esc(s.start_time)}–${esc(s.end_time)}</span><span class="tag"><span class="dot ${s.per}"></span>${PER[s.per]}</span></div>
-      <div class="un">${esc(trim(s.shift_name))}</div>
-      ${ho.prev || ho.next ? `<div class="hv">${ho.prev ? "לפניך: " + nameBtn(ho.prev) : ""}${ho.prev && ho.next ? " · " : ""}${ho.next ? "אחריך: " + nameBtn(ho.next) : ""}</div>` : ""}</div>
-      ${!isPast && ui >= 0 && s.a > now ? `<button class="tlink rep-btn" data-rep="${ui}">${I.swap}צריך מחליף?</button>` : ""}</div>`;
+      <div class="un"><bdi>${esc(trim(s.shift_name))}</bdi></div>
+      ${ho.prev || ho.next ? `<div class="hv">${ho.prev ? tx("before") + ": " + nameBtn(ho.prev) : ""}${ho.prev && ho.next ? " · " : ""}${ho.next ? tx("after") + ": " + nameBtn(ho.next) : ""}</div>` : ""}</div>
+      ${!isPast && ui >= 0 && s.a > now ? `<button class="tlink rep-btn" data-rep="${ui}">${I.swap}${tx("need_rep")}</button>` : ""}</div>`;
   };
   const rest = up.slice(1);
-  $("#upcoming").innerHTML = (rest.length ? rest.map(row).join("") : `<div class="empty">${n ? "אין עוד משמרות בסידור שפורסם" : "—"}</div>`) +
-    (up.length ? `<button class="rowbtn" id="icsAll">${I.cal}הוספת כל המשמרות ליומן <small>(${up.length})</small></button>` : "");
-  $("#pastWrap").innerHTML = past.length ? `<button class="rowbtn" id="pastBtn" style="color:var(--ink2)">משמרות קודמות (${past.length})</button><div id="past" hidden>${past.map(row).join("")}</div>` : "";
+  $("#upcoming").innerHTML = (rest.length ? rest.map(row).join("") : `<div class="empty">${n ? tx("no_more") : "—"}</div>`) +
+    (up.length ? `<button class="rowbtn" id="icsAll">${I.cal}${tx("ics_all")} <small>(${up.length})</small></button>` : "");
+  $("#pastWrap").innerHTML = past.length ? `<button class="rowbtn" id="pastBtn" style="color:var(--ink2)">${tx("past_n", {n:past.length})}</button><div id="past" hidden>${past.map(row).join("")}</div>` : "";
   if (up.length) $("#icsAll").onclick = () => ics(up);
   if (past.length) $("#pastBtn").onclick = () => { const p = $("#past"); p.hidden = !p.hidden; };
   renderMonth();
 }
 /* Monthly summary — planned hours from the published schedule (actual hours come from the attendance clock, not from here). */
-const MONTHS = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
 let mMonth = null;
-const fmtH = n => String(Math.round(n * 10) / 10);
+const fmtH = n => fmtNum(Math.round(n * 10) / 10);
 function renderMonth(){
   const all = myShifts(), box = $("#monthBox");
   if (!all.length){ box.innerHTML = ""; return; }
@@ -650,24 +876,24 @@ function renderMonth(){
   const nights = list.filter(s => s.per === "night").length, wknd = list.filter(s => s.a.getDay() >= 5).length;
   const first = weeks[0];
   const partial = first && first > `${mMonth}-01`;
-  box.innerHTML = `<div class="mhead"><div class="mt"><b>סיכום חודשי</b><span>לפי הסידור, לא לפי שעון הנוכחות${partial ? ` · הסידור זמין מ-${dm(first)}` : ""}</span></div><div class="mnav">
-      <button class="nb" id="mPrev" aria-label="חודש קודם" ${i <= 0 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  box.innerHTML = `<div class="mhead"><div class="mt"><b>${tx("m_title")}</b><span>${tx("m_sub")}${partial ? tx("m_from", {d:dm(first)}) : ""}</span></div><div class="mnav">
+      <button class="nb" id="mPrev" aria-label="${tx("prev_month")}" ${i <= 0 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
       <span>${MONTHS[m-1]} ${y}</span>
-      <button class="nb" id="mNext" aria-label="חודש הבא" ${i >= months.length-1 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div></div>
-    <div class="stats"><div><b>${list.length}</b><span>משמרות</span></div><div><b>${fmtH(sum(list))}</b><span>שעות</span></div><div><b>${nights}</b><span>לילות</span></div><div><b>${wknd}</b><span>שישי-שבת</span></div></div>`;
+      <button class="nb" id="mNext" aria-label="${tx("next_month")}" ${i >= months.length-1 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div></div>
+    <div class="stats"><div><b>${list.length}</b><span>${tx("st_shifts")}</span></div><div><b>${fmtH(sum(list))}</b><span>${tx("st_hours")}</span></div><div><b>${nights}</b><span>${tx("st_nights")}</span></div><div><b>${wknd}</b><span>${tx("st_wknd")}</span></div></div>`;
   $("#mPrev").onclick = () => { mMonth = months[i-1]; renderMonth(); };
   $("#mNext").onclick = () => { mMonth = months[i+1]; renderMonth(); };
 }
 async function ics(list){
   const st = d => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
   const ev = list.map(s => ["BEGIN:VEVENT", `UID:${s.date}-${s.start_time.replace(":","")}@my-shifts`, `DTSTAMP:${st(new Date())}`,
-    `DTSTART:${st(s.a)}`, `DTEND:${st(s.b)}`, `SUMMARY:משמרת – ${trim(s.shift_name)}`,
-    "BEGIN:VALARM","TRIGGER:-PT90M","ACTION:DISPLAY","DESCRIPTION:משמרת בעוד שעה וחצי","END:VALARM","END:VEVENT"].join("\r\n"));
+    `DTSTART:${st(s.a)}`, `DTEND:${st(s.b)}`, `SUMMARY:${tx("ics_title", {u:trim(s.shift_name)})}`,
+    "BEGIN:VALARM","TRIGGER:-PT90M","ACTION:DISPLAY","DESCRIPTION:" + tx("ics_alarm"),"END:VALARM","END:VEVENT"].join("\r\n"));
   const text = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//my-shifts//HE\r\n" + ev.join("\r\n") + "\r\nEND:VCALENDAR\r\n";
   const file = new File([text], "shifts.ics", {type:"text/calendar"});
-  try { if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:"משמרות"}); return; } } catch(e) { if (e.name === "AbortError") return; }
+  try { if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:tx("shifts")}); return; } } catch(e) { if (e.name === "AbortError") return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = "shifts.ics"; document.body.appendChild(a); a.click(); a.remove();
-  toast("נשמר קובץ יומן – פתיחה שלו תוסיף את המשמרות");
+  toast(tx("ics_saved"));
 }
 
 /* ================= SCHEDULE ================= */
@@ -718,7 +944,7 @@ function buildWeek(){
     const t = byId[s.shift_template_id]; let g, r;
     if (t){ g = groups.get(trim(t.name)); r = g && g.rows.get(period(t) + "|" + t.start_time); }
     if (!r){
-      const k = trim(s.shift_name) || "אחר";
+      const k = trim(s.shift_name) || tx("other");
       if (!groups.has(k)) groups.set(k, {name:k, rows:new Map(), handover:isHandover(k)});
       g = groups.get(k); const pk = shiftPeriod(s) + "|" + s.start_time;
       if (!g.rows.has(pk)) g.rows.set(pk, newRow(shiftPeriod(s), s.start_time, s.end_time));
@@ -738,7 +964,7 @@ function renderSched(){
   const wi = weeks.indexOf(sWeek); $("#wPrev").disabled = wi <= 0; $("#wNext").disabled = wi >= weeks.length-1;
   const mine = new Set(); groups.forEach(g => g.rows.forEach(r => r.cells.forEach((c,i) => c.people.some(p => p.me) && mine.add(i))));
   $("#days").hidden = sMode !== "day";
-  $("#days").innerHTML = dates.map((d,i) => `<button data-i="${i}" aria-pressed="${i === sDay}" class="${d === today ? "today" : ""}" aria-label="${DN[i]} ${dm(d)}${mine.has(i) ? " – יש לך משמרת" : ""}">${mine.has(i) ? "<i></i>" : ""}<span>${DL[i]}</span><b>${pd(d).getDate()}</b></button>`).join("");
+  $("#days").innerHTML = dates.map((d,i) => `<button data-i="${i}" aria-pressed="${i === sDay}" class="${d === today ? "today" : ""}" aria-label="${DN[i]} ${dm(d)}${mine.has(i) ? tx("you_have_shift") : ""}">${mine.has(i) ? "<i></i>" : ""}<span>${DL[i]}</span><b>${pd(d).getDate()}</b></button>`).join("");
   $$("#days button").forEach(b => b.onclick = () => { sDay = +b.dataset.i; renderSched(); });
   const qm = p => q && p.name.includes(q);
 
@@ -752,11 +978,11 @@ function renderSched(){
         const ppl = r.cells[sDay].people, pr = `<span class="pr"><span class="dot ${r.per}"></span>${PER[r.per]}</span>`;
         if (!ppl.length) return `<div class="slot">${pr}<div class="who"><span class="na">—</span></div><span class="hr ltr">${esc(r.start)}-${esc(r.end)}</span><span class="chev"></span></div>`;
         return ppl.map(p => `<button class="slot ${p.me ? "me" : ""} ${!p.me && qm(p) && !g.name.includes(q) ? "hit" : ""}" data-pi="${reg(p)}">${pr}
-          <div class="who"><span class="nm">${esc(p.name)}</span>${p.me ? " (אני)" : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</div>
-          <span class="hr ltr">${esc(p.custom || r.start + "-" + r.end)}</span><span class="chev">‹</span></button>`).join("");
+          <div class="who"><span class="nm">${esc(p.name)}</span>${p.me ? tx("me_tag") : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</div>
+          <span class="hr ltr">${esc(p.custom || r.start + "-" + r.end)}</span><span class="chev">${tx("chev")}</span></button>`).join("");
       }).join("") + `</div>`;
     }).join("");
-    $("#schedOut").innerHTML = `<div class="units">${html || `<div class="empty">${q ? "לא נמצאו תוצאות" : "אין משמרות ביום הזה"}</div>`}</div>`;
+    $("#schedOut").innerHTML = `<div class="units">${html || `<div class="empty">${q ? tx("no_results") : tx("no_shifts_day")}</div>`}</div>`;
     if (focusMe){ focusMe = false; const m = $("#schedOut .slot.me"); if (m) setTimeout(() => m.scrollIntoView({block:"center", behavior:"smooth"}), 60); }
   } else {
     let h = `<div class="gridbox" id="gridbox"><table class="g"><thead><tr><th class="side"></th>${dates.map((d,i) => `<th class="${d === today ? "today" : ""} ${mine.has(i) ? "mine" : ""}"><span>${DN[i]}</span><b>${dm(d)}</b></th>`).join("")}</tr></thead><tbody>`;
@@ -778,7 +1004,7 @@ function renderSched(){
     });
     $("#schedOut").innerHTML = h + `</tbody></table></div>`;
     fitGrid();
-    if (!store.get(K.tip)){ store.set(K.tip, "1"); setTimeout(() => toast("טיפ: הקשה על שם מציגה טלפון וכתובת"), 400); }
+    if (!store.get(K.tip)){ store.set(K.tip, "1"); setTimeout(() => toast(tx("tip_names")), 400); }
   }
 }
 function fitGrid(){
@@ -794,11 +1020,11 @@ function intlPhone(ph){ const d = String(ph||"").replace(/[^\d+]/g, ""); return 
 function openPerson(p){
   if (!p) return;
   const ph = String(p.phone || "").trim(), ad = p.address, day = p.date ? `${DN[pd(p.date).getDay()]} ${dm(p.date)}` : "";
-  $("#sheetBody").innerHTML = `<div class="sh-name">${esc(p.name)}${p.me ? " (אני)" : ""}</div>
-    <div class="sh-sub">${esc(p.unit || "")}${day ? " · " + day : ""}${p.per ? " · " + PER[p.per] : ""} <span class="ltr">${esc(p.custom || p.hrs || "")}</span></div>
-    <div class="sh-row"><div class="sh-k">טלפון</div><div class="sh-v ltr">${ph ? esc(ph) : `<span class="muted">לא רשום</span>`}</div></div>
-    ${ph ? `<div class="sh-acts"><a class="sh-btn b-call" href="tel:${esc(ph.replace(/[^\d+]/g,""))}">${I.phone}התקשרות</a><a class="sh-btn b-wa" href="https://wa.me/${esc(intlPhone(ph))}" target="_blank" rel="noopener">וואטסאפ</a></div>` : ""}
-    <div class="sh-row"><div class="sh-k">כתובת</div><div class="sh-v">${ad ? esc(ad) : `<span class="muted">לא רשומה</span>`}</div></div>
+  $("#sheetBody").innerHTML = `<div class="sh-name">${esc(p.name)}${p.me ? tx("me_tag") : ""}</div>
+    <div class="sh-sub"><bdi>${esc(p.unit || "")}</bdi>${day ? " · " + day : ""}${p.per ? " · " + PER[p.per] : ""} <span class="ltr">${esc(p.custom || p.hrs || "")}</span></div>
+    <div class="sh-row"><div class="sh-k">${tx("phone")}</div><div class="sh-v ltr">${ph ? esc(ph) : `<span class="muted">${tx("not_listed")}</span>`}</div></div>
+    ${ph ? `<div class="sh-acts"><a class="sh-btn b-call" href="tel:${esc(ph.replace(/[^\d+]/g,""))}">${I.phone}${tx("call")}</a><a class="sh-btn b-wa" href="https://wa.me/${esc(intlPhone(ph))}" target="_blank" rel="noopener">${tx("whatsapp")}</a></div>` : ""}
+    <div class="sh-row"><div class="sh-k">${tx("address")}</div><div class="sh-v">${ad ? esc(ad) : `<span class="muted">${tx("not_listed")}</span>`}</div></div>
     ${ad ? `<div class="sh-acts"><a class="sh-btn b-waze" href="https://waze.com/ul?q=${encodeURIComponent(ad)}&navigate=yes" target="_blank" rel="noopener">${I.nav}Waze</a><a class="sh-btn b-map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ad)}" target="_blank" rel="noopener">Google Maps</a></div>` : ""}`;
   showSheet();
 }
@@ -842,21 +1068,23 @@ function openReplace(s){
   const when = `${DN[s.a.getDay()]} ${dm(s.date)}`, hrs = `${s.start_time}–${s.end_time}`, unit = trim(s.shift_name);
   // One line per detail. Personal message adds the name and a question; the group message doesn't.
   // A plain hyphen keeps "05:00-13:00" as one left-to-right number in WhatsApp (an en dash would flip it to 13:00–05:00).
-  const msg = first => [first ? `היי ${first},` : "היי,", "אני מחפש מחליף למשמרת:", when, `${PER[s.per]} · ${s.start_time}-${s.end_time}`, unit, ...(first ? ["רלוונטי לך?"] : [])].join("\n");
-  const restTxt = r => r >= REST_FULL ? "24+ ש׳" : `${Math.floor(r)} ש׳`;
+  // Outgoing WhatsApp text is always Hebrew, whatever language the app is in.
+  const whenHe = `${STR.he.days[s.a.getDay()]} ${dm(s.date)}`;
+  const msg = first => [first ? `היי ${first},` : "היי,", "אני מחפש מחליף למשמרת:", whenHe, `${STR.he.per[s.per]} · ${s.start_time}-${s.end_time}`, unit, ...(first ? ["רלוונטי לך?"] : [])].join("\n");
+  const restTxt = r => r >= REST_FULL ? tx("rest_max") : tx("rest_h", {n:Math.floor(r)});
   // People with no shift at all this week (vacation, sick leave, left the job…) go to a separate group at the bottom.
   const active = list.filter(c => c.load > 0), away = list.filter(c => c.load === 0);
   const row = c => { const ph = String(c.phone || "").trim(), first = c.name.split(/\s+/)[0];
-      return `<div class="rep-row"><div class="who"><b>${esc(c.name)}</b>
-        <small>${c.load ? `מנוחה ${restTxt(c.rest)} · ${c.load === 1 ? "משמרת אחת" : c.load + " משמרות"} השבוע` : "אין משמרות השבוע"}${c.skills.length ? " · " + esc(c.skills.join(", ")) : ""}${c.afterUnknown ? " · השבוע הבא לא פורסם" : ""}</small></div>
-        ${ph ? `<a class="ra" href="tel:${esc(ph.replace(/[^\d+]/g,""))}" aria-label="התקשרות ל${esc(c.name)}">${I.phone}</a><a class="ra" href="https://wa.me/${esc(intlPhone(ph))}?text=${encodeURIComponent(msg(first))}" target="_blank" rel="noopener" aria-label="וואטסאפ ל${esc(c.name)}">${I.wa}</a>` : ""}</div>`; };
-  $("#sheetBody").innerHTML = `<div class="sh-name">מחפש מחליף</div>
-    <div class="sh-sub">${when} · <span class="ltr">${esc(hrs)}</span> · ${esc(unit)}</div>
-    <a class="sh-btn b-wa rep-share" href="https://wa.me/?text=${encodeURIComponent(msg(""))}" target="_blank" rel="noopener">${I.wa}שליחה לקבוצה בוואטסאפ</a>
-    <div class="rep-cap">${active.length ? `${active.length} מתאימים · הכי מתאימים למעלה` : "אין מתאימים מבין מי שעובד השבוע"}</div>
+      return `<div class="rep-row"><div class="who"><b><bdi>${esc(c.name)}</bdi></b>
+        <small>${c.load ? `${tx("rest", {r:restTxt(c.rest)})} · ${pl(c.load, "week_load")}` : tx("no_shifts_week")}${c.skills.length ? ` · <bdi>${esc(c.skills.join(", "))}</bdi>` : ""}${c.afterUnknown ? tx("next_unpub") : ""}</small></div>
+        ${ph ? `<a class="ra" href="tel:${esc(ph.replace(/[^\d+]/g,""))}" aria-label="${esc(tx("call_to", {n:c.name}))}">${I.phone}</a><a class="ra" href="https://wa.me/${esc(intlPhone(ph))}?text=${encodeURIComponent(msg(first))}" target="_blank" rel="noopener" aria-label="${esc(tx("wa_to", {n:c.name}))}">${I.wa}</a>` : ""}</div>`; };
+  $("#sheetBody").innerHTML = `<div class="sh-name">${tx("rep_title")}</div>
+    <div class="sh-sub">${when} · <span class="ltr">${esc(hrs)}</span> · <bdi>${esc(unit)}</bdi></div>
+    <a class="sh-btn b-wa rep-share" href="https://wa.me/?text=${encodeURIComponent(msg(""))}" target="_blank" rel="noopener">${I.wa}${tx("rep_group")}</a>
+    <div class="rep-cap">${active.length ? tx("rep_cap", {n:active.length}) : tx("rep_none")}</div>
     ${active.map(row).join("")}
-    ${away.length ? `<div class="rep-cap rep-sec">לא עובדים השבוע בכלל (${away.length}) · אולי בחופשה, מחלה או שכבר לא עובדים</div>${away.map(row).join("")}` : ""}
-    ${hidden ? `<div class="rep-foot">${hidden} עובדים לא מוצגים: עובדים באותן שעות או בלי 8 שעות מנוחה</div>` : ""}`;
+    ${away.length ? `<div class="rep-cap rep-sec">${tx("rep_away", {n:away.length})}</div>${away.map(row).join("")}` : ""}
+    ${hidden ? `<div class="rep-foot">${tx("rep_hidden", {n:hidden})}</div>` : ""}`;
   showSheet();
 }
 function closeSheetNow(){ sheetOpen = false; const s = $("#sheet"); s.classList.remove("on"); setTimeout(() => { if (!sheetOpen) s.hidden = true; }, 220); }
@@ -889,7 +1117,7 @@ async function loadAvail(ws, silent){
     renderAvail();
   } catch(e){
     if (aWeek !== ws) return;
-    $("#aStatus").innerHTML = `<div class="ast err">לא הצלחתי לטעון: ${esc(e.message)}</div>`; $("#aBody").innerHTML = "";
+    $("#aStatus").innerHTML = `<div class="ast err">${esc(tx("load_fail_short", {e:e.message}))}</div>`; $("#aBody").innerHTML = "";
   }
 }
 function homeAvailLine(){
@@ -897,8 +1125,8 @@ function homeAvailLine(){
   const range = dRange(ds[0], ds[6]);
   $("#availPip").hidden = !(open && !submitted);
   $("#availLine").innerHTML = !open ? "" : submitted
-    ? `<div class="status-line ok">✓ הזמינות לשבוע ${range} הוגשה</div>`
-    : `<button class="status-line warn" data-go="avail">עדיין לא הוגשה זמינות לשבוע ${range}<span class="go">להגשה ‹</span></button>`;
+    ? `<div class="status-line ok">${tx("av_sent_line", {r:range})}</div>`
+    : `<button class="status-line warn" data-go="avail">${tx("av_missing", {r:range})}<span class="go">${tx("av_go")}</span></button>`;
 }
 function availRows(){
   const tp = A.templates || [], patrol = !!A.is_patrol_unit;
@@ -914,24 +1142,24 @@ function checkAvail(){
   const days = new Set();
   availRows().forEach(r => r.opts.forEach(o => { if (aSel[`${r.d}|${o.key}`] === "available") days.add(r.d); }));
   const min = A.min_weekly_shifts || 0;
-  return {days: days.size, err: days.size < min ? `צריך לסמן "יכול" לפחות ב-${min} ימים שונים` : ""};
+  return {days: days.size, err: days.size < min ? tx("av_min_err", {n:min}) : ""};
 }
 function renderAvail(){
   $$("#v-avail .seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.av === aView));
   const open = !!A.submission_open, submitted = (A.slots || []).some(s => s.submitted), dis = open ? "" : "disabled";
-  $("#aStatus").innerHTML = open && submitted ? `<div class="ast ok">✓ הוגש · אפשר לעדכן עד סגירת ההגשה</div>`
-    : open ? `<div class="ast info">ההגשה לשבוע הזה פתוחה</div>`
-    : `<div class="ast closed">${A.within_window ? "ההגשה לשבוע הזה סגורה" : "אפשר להגיש זמינות עד חודשיים מראש"}</div>`;
+  $("#aStatus").innerHTML = open && submitted ? `<div class="ast ok">${tx("av_ok")}</div>`
+    : open ? `<div class="ast info">${tx("av_open")}</div>`
+    : `<div class="ast closed">${A.within_window ? tx("av_closed") : tx("av_window")}</div>`;
   const rows = availRows();
   let body = "";
-  if (!rows.length) body = `<div class="empty">אין משמרות להגשה בשבוע הזה</div>`;
+  if (!rows.length) body = `<div class="empty">${tx("av_none")}</div>`;
   else if (aView === "grid"){
     const lines = [];
     rows.forEach(r => r.opts.forEach(o => { const id = o.per + "|" + o.label; if (!lines.find(l => l.id === id)) lines.push({id, per:o.per, label:o.label}); }));
     lines.sort((a,b) => PER_ORDER.indexOf(a.per) - PER_ORDER.indexOf(b.per));
     const days = weekDates(aWeek);
-    body = (open ? `<p class="ahint">הקשה על משבצת: ✓ יכול / ✕ לא יכול. הקשה על יום או משמרת משנה את כל השורה.</p>` : "") +
-      `<table class="ag"><thead><tr><th></th>${days.map(d => { const w = pd(d).getDay(); return `<th><button class="dh ${w >= 5 ? "we" : ""}" data-d="${d}" ${dis} aria-label="כל יום ${DN[w]}">${DL[w]}<b>${pd(d).getDate()}</b></button></th>`; }).join("")}</tr></thead><tbody>` +
+    body = (open ? `<p class="ahint">${tx("av_hint")}</p>` : "") +
+      `<table class="ag"><thead><tr><th></th>${days.map(d => { const w = pd(d).getDay(); return `<th><button class="dh ${w >= 5 ? "we" : ""}" data-d="${d}" ${dis} aria-label="${tx("all_day", {d:DN[w]})}">${DL[w]}<b>${pd(d).getDate()}</b></button></th>`; }).join("")}</tr></thead><tbody>` +
       lines.map(l => `<tr><th><button class="rh" data-line="${esc(l.id)}" ${dis}><span class="dot ${l.per}"></span>${esc(l.label)}</button></th>` + days.map(d => {
         const r = rows.find(x => x.d === d), o = r && r.opts.find(x => x.per + "|" + x.label === l.id);
         if (!o) return `<td><span class="na">–</span></td>`;
@@ -939,14 +1167,14 @@ function renderAvail(){
       }).join("") + `</tr>`).join("") + `</tbody></table>`;
   } else {
     body = rows.map(r => { const w = pd(r.d).getDay();
-      return `<div class="aday"><div class="h">יום ${DN[w]} <span>${dm(r.d)}</span>${w >= 5 ? "<em>סופ״ש</em>" : ""}</div>` + r.opts.map(o => { const k = `${r.d}|${o.key}`;
+      return `<div class="aday"><div class="h">${tx("day_hdr", {d:DN[w]})} <span>${dm(r.d)}</span>${w >= 5 ? `<em>${tx("weekend")}</em>` : ""}</div>` + r.opts.map(o => { const k = `${r.d}|${o.key}`;
         return `<div class="arow"><div class="lb"><span class="dot ${o.per}"></span>${esc(o.label)}${o.sub ? ` <small class="ltr muted">${esc(o.sub)}</small>` : ""}</div>
-          <div class="tog"><button class="y" data-k="${esc(k)}" data-v="available" ${dis}>יכול</button><button class="n" data-k="${esc(k)}" data-v="unavailable" ${dis}>לא יכול</button></div></div>`; }).join("") + `</div>`; }).join("");
+          <div class="tog"><button class="y" data-k="${esc(k)}" data-v="available" ${dis}>${tx("can")}</button><button class="n" data-k="${esc(k)}" data-v="unavailable" ${dis}>${tx("cannot")}</button></div></div>`; }).join("") + `</div>`; }).join("");
   }
   const showNote = noteOpen || aNote;
-  body += showNote ? `<label class="l" for="aNote">הערה למנהל</label><textarea id="aNote" ${dis} placeholder="לדוגמה: ביום חמישי צריך לסיים עד 18:00"></textarea>`
-    : open ? `<button class="tlink" id="noteBtn" style="margin-top:6px">+ הוספת הערה למנהל</button>` : "";
-  if (open && rows.length) body += `<div class="send ${aView === "list" ? "sticky" : ""}"><div class="st" id="aSt"></div><button class="btn" id="aSend">${submitted ? "עדכון ההגשה" : "שליחת זמינות"}</button></div>`;
+  body += showNote ? `<label class="l" for="aNote">${tx("note_mgr")}</label><textarea id="aNote" ${dis} placeholder="${tx("note_ph")}"></textarea>`
+    : open ? `<button class="tlink" id="noteBtn" style="margin-top:6px">${tx("note_add")}</button>` : "";
+  if (open && rows.length) body += `<div class="send ${aView === "list" ? "sticky" : ""}"><div class="st" id="aSt"></div><button class="btn" id="aSend">${submitted ? tx("av_update") : tx("av_send")}</button></div>`;
   $("#aBody").innerHTML = body;
 
   if ($("#aNote")){ $("#aNote").value = aNote; $("#aNote").oninput = e => aNote = e.target.value; }
@@ -964,16 +1192,16 @@ function paintAvail(){
   $$("#aBody .tog button").forEach(b => b.setAttribute("aria-pressed", aSel[b.dataset.k] === b.dataset.v));
   const st = $("#aSt"); if (!st) return;
   const c = checkAvail();
-  st.className = "st" + (c.err ? " bad" : ""); st.textContent = c.err || `✓ ${c.days} ימים עם "יכול"`;
+  st.className = "st" + (c.err ? " bad" : ""); st.textContent = c.err || tx("av_days_ok", {n:c.days});
   $("#aSend").disabled = !!c.err || aBusy;
 }
 async function sendAvail(){
   if (aBusy || checkAvail().err) return;
-  aBusy = true; $("#aSend").disabled = true; $("#aSend").textContent = "שולח…";
+  aBusy = true; $("#aSend").disabled = true; $("#aSend").textContent = tx("sending");
   const slots = [];
   availRows().forEach(r => r.opts.forEach(o => { const k = `${r.d}|${o.key}`; slots.push({date:r.d, shift_template_id:o.key, status:aSel[k] || "unavailable"}); }));
-  try { await call("submitPublicAvailability", {week_start:aWeek, slots, note:aNote}); toast("הזמינות נשלחה ✓"); await loadAvail(aWeek, true); }
-  catch(e){ toast("השליחה נכשלה: " + e.message); aBusy = false; if ($("#aSend")){ $("#aSend").textContent = "שליחת זמינות"; paintAvail(); } }
+  try { await call("submitPublicAvailability", {week_start:aWeek, slots, note:aNote}); toast(tx("av_sent")); await loadAvail(aWeek, true); }
+  catch(e){ toast(tx("send_fail", {e:e.message})); aBusy = false; if ($("#aSend")){ $("#aSend").textContent = tx("av_send"); paintAvail(); } }
 }
 
 /* ================= LEAVE ================= */
@@ -983,29 +1211,31 @@ function renderLeave(){
   $$("#types button").forEach(b => b.onclick = () => { lType = b.dataset.t; $$("#types button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
   const list = (D.leave_requests || []).slice().sort((a,b) => String(b.start_date).localeCompare(String(a.start_date)));
   $("#reqs").innerHTML = list.length ? list.map(r => `<div class="req"><div class="m"><b>${esc(LEAVE[r.type] || r.type)} · ${dRange(r.start_date, r.end_date)}</b>
-      <span>${esc(r.reason || "")}${r.reviewer_note ? ` · מנהל: ${esc(r.reviewer_note)}` : ""}</span></div><span class="badge ${esc(r.status)}">${esc(LSTAT[r.status] || r.status)}</span></div>`).join("")
-    : `<div class="empty">עוד לא נשלחו בקשות</div>`;
+      <span><bdi>${esc(r.reason || "")}</bdi>${r.reviewer_note ? esc(tx("mgr_note", {n:r.reviewer_note})) : ""}</span></div><span class="badge ${esc(r.status)}">${esc(LSTAT[r.status] || r.status)}</span></div>`).join("")
+    : `<div class="empty">${tx("no_requests")}</div>`;
   $("#from").min = ymd(new Date());
+  if (!$("#lSend").dataset.busy) $("#lSend").textContent = tx("send_request");
 }
 function checkLeave(){
   const f = $("#from").value, t = $("#to").value; let ok = false, m = "";
-  if (f && t){ const n = Math.round((pd(t) - pd(f))/864e5) + 1; if (n < 1) m = "תאריך הסיום לפני תאריך ההתחלה"; else { ok = true; m = n === 1 ? "יום אחד" : `${n} ימים`; } }
+  if (f && t){ const n = Math.round((pd(t) - pd(f))/864e5) + 1; if (n < 1) m = tx("end_before"); else { ok = true; m = pl(n, "leave_days"); } }
   $("#cnt").textContent = m; $("#cnt").style.color = ok ? "" : "var(--bad)"; $("#lSend").disabled = !ok; return ok;
 }
 $("#from").addEventListener("change", () => { if (!$("#to").value || $("#to").value < $("#from").value) $("#to").value = $("#from").value; $("#to").min = $("#from").value; checkLeave(); });
 $("#to").addEventListener("change", checkLeave);
 $("#lSend").onclick = async () => {
-  if (!checkLeave()) return; const b = $("#lSend"); b.disabled = true; b.textContent = "שולח…";
+  if (!checkLeave()) return; const b = $("#lSend"); b.disabled = true; b.dataset.busy = "1"; b.textContent = tx("sending");
   try {
     await call("submitPublicLeaveRequest", {type:lType, start_date:$("#from").value, end_date:$("#to").value, reason:$("#reason").value.trim()});
-    $("#from").value = $("#to").value = $("#reason").value = ""; toast("הבקשה נשלחה למנהל ✓"); await refresh();
-  } catch(e){ toast("השליחה נכשלה: " + e.message); }
-  b.textContent = "שליחת בקשה"; checkLeave();
+    $("#from").value = $("#to").value = $("#reason").value = ""; toast(tx("req_sent")); await refresh();
+  } catch(e){ toast(tx("send_fail", {e:e.message})); }
+  delete b.dataset.busy; b.textContent = tx("send_request"); checkLeave();
 };
 
 /* ================= START ================= */
 setInterval(() => { if (D && view === "home" && document.visibilityState === "visible") renderHome(); }, 60000);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+setLang(LANG);
 boot();
 }
 </script>
