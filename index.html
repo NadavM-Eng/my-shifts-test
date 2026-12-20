@@ -18,7 +18,7 @@
 if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
 document.documentElement.setAttribute("data-theme",t);
 var m=document.getElementById("tc");if(m)m.content=t==="dark"?"#1c1f25":"#ffffff";
-var l=null;try{l=localStorage.getItem(p+"lang")}catch(e){}if(l!=="he"&&l!=="ru"&&l!=="ar"){l=(navigator.language||"").slice(0,2);if(l!=="ru"&&l!=="ar")l="he"}
+var l=null;try{l=localStorage.getItem(p+"lang")}catch(e){}if(l!=="he"&&l!=="ru"&&l!=="ar"){l="he";var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<ls.length;i++){var c=String(ls[i]||"").toLowerCase().slice(0,2);if(c==="iw")c="he";if(c==="he"||c==="ru"||c==="ar"){l=c;break}}}
 document.documentElement.lang=l;document.documentElement.dir=l==="ru"?"ltr":"rtl";})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -315,8 +315,8 @@ html[lang=ru] body{font-family:"Noto Sans",Heebo,system-ui,-apple-system,"Segoe 
 html[lang=ar] body{font-family:"Noto Sans Arabic",Heebo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
 /* settings + language picker */
 .set-k{font-size:var(--t-sm);font-weight:500;color:var(--ink2);margin:16px 0 8px}
-.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.langs button{min-height:46px;border-radius:10px;border:1.5px solid var(--line);font-weight:500;text-align:center}
+.langs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.langs button{min-height:46px;border-radius:10px;border:1.5px solid var(--line);font-weight:500;text-align:center;font-size:var(--t-sm);line-height:1.2;padding:4px 2px;overflow-wrap:anywhere}
 .langs button[aria-pressed=true]{border-color:var(--pri);background:var(--pri-soft);color:var(--pri-ink);font-weight:600}
 .set-logout{margin-top:20px;width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);color:var(--bad);font-weight:600;text-align:center}
 .langrow{display:flex;justify-content:center;gap:16px;margin-top:22px}
@@ -494,7 +494,7 @@ he: {
   link_bad:"זה לא נראה כמו הקישור האישי. הוא מסתיים ב-/s/ ואחריו קוד ארוך.",
   load_fail:"לא הצלחתי לטעון את הסידור ({e}). כדאי לבדוק שהקישור נכון.",
   offline:"אין חיבור – מוצג מידע שמור מ-{t}", hello:"שלום {name}",
-  to_light:"מעבר למצב בהיר", to_dark:"מעבר למצב כהה", refresh:"רענון", settings:"הגדרות", language:"שפה",
+  to_light:"מעבר למצב בהיר", to_dark:"מעבר למצב כהה", refresh:"רענון", settings:"הגדרות", language:"שפה", lang_auto:"לפי המכשיר",
   logout:"יציאה מהמכשיר הזה", logout_confirm:"להתנתק מהמכשיר הזה? יהיה צריך להדביק שוב את הקישור.",
   updated:"עודכן", err_status:"שגיאה ({s})",
   upcoming:"המשמרות הבאות", prev_week:"שבוע קודם", next_week:"שבוע הבא", view:"תצוגה", day:"יום", week:"שבוע",
@@ -546,7 +546,7 @@ ru: {
   link_bad:"Это не похоже на личную ссылку. Она заканчивается на /s/ и длинным кодом.",
   load_fail:"Не удалось загрузить график ({e}). Проверьте, что ссылка верная.",
   offline:"Нет соединения — показаны сохранённые данные от {t}", hello:"Привет, {name}",
-  to_light:"Светлая тема", to_dark:"Тёмная тема", refresh:"Обновить", settings:"Настройки", language:"Язык",
+  to_light:"Светлая тема", to_dark:"Тёмная тема", refresh:"Обновить", settings:"Настройки", language:"Язык", lang_auto:"Как на устройстве",
   logout:"Выйти на этом устройстве", logout_confirm:"Выйти на этом устройстве? Ссылку придётся вставить заново.",
   updated:"Обновлено", err_status:"Ошибка ({s})",
   upcoming:"Ближайшие смены", prev_week:"Предыдущая неделя", next_week:"Следующая неделя", view:"Вид", day:"День", week:"Неделя",
@@ -601,7 +601,7 @@ ar: {
   link_bad:"لا يبدو هذا كالرابط الشخصي. ينتهي الرابط بـ /s/ يليه رمز طويل.",
   load_fail:"تعذّر تحميل الجدول ({e}). تأكّد من صحة الرابط.",
   offline:"لا يوجد اتصال — تُعرض بيانات محفوظة من {t}", hello:"مرحبًا {name}",
-  to_light:"الوضع الفاتح", to_dark:"الوضع الداكن", refresh:"تحديث", settings:"الإعدادات", language:"اللغة",
+  to_light:"الوضع الفاتح", to_dark:"الوضع الداكن", refresh:"تحديث", settings:"الإعدادات", language:"اللغة", lang_auto:"حسب الجهاز",
   logout:"تسجيل الخروج من هذا الجهاز", logout_confirm:"تسجيل الخروج من هذا الجهاز؟ ستحتاج إلى لصق الرابط من جديد.",
   updated:"تم التحديث", err_status:"خطأ ({s})",
   upcoming:"المناوبات القادمة", prev_week:"الأسبوع السابق", next_week:"الأسبوع التالي", view:"العرض", day:"يوم", week:"أسبوع",
@@ -650,7 +650,16 @@ ar: {
   leave_days:{zero:"{n} يوم", one:"يوم واحد", two:"يومان", few:"{n} أيام", many:"{n} يومًا", other:"{n} يوم"}, req_sent:"تم إرسال الطلب إلى المدير ✓"
 }
 };
-let LANG = (() => { const s = store.get(K.lang); if (LANGS[s]) return s; const n = (navigator.language || "").slice(0,2); return LANGS[n] ? n : "he"; })();
+/* Like dark mode: the device decides until the user picks a language in settings. */
+function deviceLang(){
+  for (const raw of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])){
+    let c = String(raw || "").toLowerCase().slice(0, 2); if (c === "iw") c = "he";
+    if (LANGS[c]) return c;
+  }
+  return "he";
+}
+const savedLang = () => { const s = store.get(K.lang); return LANGS[s] ? s : null; };
+let LANG = savedLang() || deviceLang();
 let DN, DL, PER, LEAVE, LSTAT, MONTHS;
 const fmtNum = n => LANG === "ru" ? String(n).replace(".", ",") : String(n);
 function tx(key, v){
@@ -673,10 +682,14 @@ function applyStatic(){
   document.title = TEST ? `${tx("shifts")} · ${tx("test")}` : tx("app_title");
   $("#setupLangs").innerHTML = langButtons();
 }
-const langButtons = () => Object.entries(LANGS).map(([k, v]) => `<button data-lang="${k}" lang="${k}" dir="${v.dir}" aria-pressed="${k === LANG}">${v.name}</button>`).join("");
-function setLang(l){
+const langButtons = (withAuto) => (withAuto ? `<button data-lang="auto" aria-pressed="${!savedLang()}">${tx("lang_auto")}</button>` : "") +
+  Object.entries(LANGS).map(([k, v]) => `<button data-lang="${k}" lang="${k}" dir="${v.dir}" aria-pressed="${withAuto ? savedLang() === k : k === LANG}">${v.name}</button>`).join("");
+addEventListener("languagechange", () => { if (!savedLang()) setLang(deviceLang()); });
+function setLang(l, save){
+  if (save === "auto"){ store.del(K.lang); l = deviceLang(); }
+  else if (save) store.set(K.lang, l);
   if (!LANGS[l]) l = "he";
-  LANG = l; store.set(K.lang, l);
+  LANG = l;
   const L = STR[l];
   DN = L.days; DL = L.daysShort; PER = L.per; LEAVE = L.leave; LSTAT = L.lstat; MONTHS = L.months;
   document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir;
@@ -765,13 +778,13 @@ function logout(){
 }
 function openSettings(){
   $("#sheetBody").innerHTML = `<div class="sh-name">${tx("settings")}</div>
-    <div class="set-k">${tx("language")}</div><div class="langs">${langButtons()}</div>
+    <div class="set-k">${tx("language")}</div><div class="langs">${langButtons(true)}</div>
     <button class="set-logout" id="logoutBtn">${tx("logout")}</button>`;
   $("#logoutBtn").onclick = logout;
   showSheet();
 }
 $("#settingsBtn").onclick = openSettings;
-document.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (!b) return; setLang(b.dataset.lang); if (sheetOpen) openSettings(); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (!b) return; const v = b.dataset.lang; setLang(v === "auto" ? null : v, v === "auto" ? "auto" : true); if (sheetOpen) openSettings(); });
 $("#refresh").onclick = async () => { await refresh(); if ($("#offline").hidden && D) toast(tx("updated")); };
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && token && D && Date.now() - lastFetch > 60000) refresh(); });
 
