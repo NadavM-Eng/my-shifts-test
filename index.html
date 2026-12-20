@@ -615,7 +615,7 @@ function renderHome(){
       <div class="l2"><span>${DN[n.a.getDay()]} ${dm(n.date)}</span><span class="ltr">${esc(n.start_time)}–${esc(n.end_time)}</span></div>
       <div class="l3">${esc(trim(n.shift_name))} · ${PER[n.per]} · ${n.h} שעות</div>
       ${ho.prev || ho.next ? `<div class="hand">${hl("לפניך", ho.prev)}${hl("אחריך", ho.next)}</div>` : ""}
-      <div class="acts">${live ? "<span></span>" : `<button class="tlink" data-rep="0">${I.swap}מחפש מחליף</button>`}<button class="tlink" data-day="${n.date}">מי עוד במשמרת ‹</button></div></section>`;
+      <div class="acts">${live ? "<span></span>" : `<button class="tlink" data-rep="0">${I.swap}צריך מחליף?</button>`}<button class="tlink" data-day="${n.date}">מי עוד במשמרת ‹</button></div></section>`;
   } else {
     $("#nextBox").innerHTML = `<section class="next"><div class="l1"><span>אין משמרות קרובות</span></div><div class="l3" style="padding-bottom:8px">כשהסידור הבא יפורסם, המשמרות יופיעו כאן.</div></section>`;
   }
@@ -625,7 +625,7 @@ function renderHome(){
       <div class="mn"><div class="tm"><span class="ltr">${esc(s.start_time)}–${esc(s.end_time)}</span><span class="tag"><span class="dot ${s.per}"></span>${PER[s.per]}</span></div>
       <div class="un">${esc(trim(s.shift_name))}</div>
       ${ho.prev || ho.next ? `<div class="hv">${ho.prev ? "לפניך: " + nameBtn(ho.prev) : ""}${ho.prev && ho.next ? " · " : ""}${ho.next ? "אחריך: " + nameBtn(ho.next) : ""}</div>` : ""}</div>
-      ${!isPast && ui >= 0 && s.a > now ? `<button class="tlink rep-btn" data-rep="${ui}" aria-label="מחפש מחליף">${I.swap}מחליף</button>` : ""}</div>`;
+      ${!isPast && ui >= 0 && s.a > now ? `<button class="tlink rep-btn" data-rep="${ui}">${I.swap}צריך מחליף?</button>` : ""}</div>`;
   };
   const rest = up.slice(1);
   $("#upcoming").innerHTML = (rest.length ? rest.map(row).join("") : `<div class="empty">${n ? "אין עוד משמרות בסידור שפורסם" : "—"}</div>`) +
