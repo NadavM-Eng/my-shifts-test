@@ -73,7 +73,9 @@ body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
 
 /* ================= HEADER ================= */
 .top{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -16px;padding:var(--st) 16px 0 6px;height:calc(var(--top) + var(--st));display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--line)}
-.me-line{flex:1;font-size:var(--t-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-line{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.me-line .l1{font-size:var(--t-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-line .l2{font-size:var(--t-xs);color:var(--ink2)}
 .me-line b{font-weight:600}
 .me-line span{color:var(--ink2)}
 .envb{font-style:normal;font-size:var(--t-xs);font-weight:600;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:1px 6px;margin-inline-end:6px;vertical-align:1px}
@@ -289,6 +291,7 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
 .setup p{color:var(--ink2);margin:0 0 18px;font-size:var(--t-md)}
 .setup input{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--soft);padding:0 14px;font-size:16px;direction:ltr;text-align:left;margin-bottom:10px}
 .err{color:var(--bad);font-size:var(--t-sm);margin-top:12px}
+.setup .unofficial{font-size:var(--t-xs);color:var(--ink2);margin:-10px 0 18px}
 .loader{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--pri);animation:rot .8s linear infinite;margin:30vh auto 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -299,6 +302,7 @@ nav.tabs .pip{position:absolute;top:6px;margin-right:24px;width:8px;height:8px;b
   <div class="logo"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3M9 15l2 2 4-4"/></svg></div>
   <h1>המשמרות שלי</h1>
   <p>יש להדביק כאן את הקישור האישי מ-SmartShift. הקישור נשמר רק במכשיר הזה.</p>
+  <p class="unofficial">לא אפליקציה רשמית</p>
   <form id="setupForm">
     <input id="linkIn" type="url" inputmode="url" placeholder="https://g1-smartshift.base44.app/s/..." autocomplete="off" required>
     <button class="btn" type="submit">כניסה</button>
@@ -514,7 +518,7 @@ async function refresh(){
 }
 function renderAll(){
   const first = trim(D.full_name).split(/\s+/)[0] || "";
-  $("#meLine").innerHTML = `${TEST ? `<em class="envb">בדיקה</em>` : ""}<b>שלום ${esc(first)}</b> <span>· ${esc(trim(D.unit_name))}</span>`;
+  $("#meLine").innerHTML = `<div class="l1">${TEST ? `<em class="envb">בדיקה</em>` : ""}<b>שלום ${esc(first)}</b> <span>· ${esc(trim(D.unit_name))}</span></div><div class="l2">לא אפליקציה רשמית</div>`;
   initSched(); renderHome(); renderLeave();
   if (view === "sched") renderSched();
 }
