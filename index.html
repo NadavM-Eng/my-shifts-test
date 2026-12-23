@@ -17,13 +17,13 @@
 (function(){var t=null,p=location.pathname.indexOf("/my-shifts/")===0?"ss_":"sst_";try{t=localStorage.getItem(p+"theme")}catch(e){}
 if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
 document.documentElement.setAttribute("data-theme",t);
-var m=document.getElementById("tc");if(m)m.content=t==="dark"?"#1c1f25":"#ffffff";
+var m=document.getElementById("tc");if(m)m.content=t==="dark"?"#181c21":"#ecf0f2";
 var l=null;try{l=localStorage.getItem(p+"lang")}catch(e){}if(l!=="he"&&l!=="ru"&&l!=="ar"){l="he";var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<ls.length;i++){var c=String(ls[i]||"").toLowerCase().slice(0,2);if(c==="iw")c="he";if(c==="he"||c==="ru"||c==="ar"){l=c;break}}}
 document.documentElement.lang=l;document.documentElement.dir=l==="ru"?"ltr":"rtl";})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ================= DESIGN TOKENS =================
    Surfaces: bg (page, header, nav) · soft (section headers, inputs) · line (dividers)
@@ -323,6 +323,171 @@ html[lang=ar] body{font-family:"Noto Sans Arabic",Heebo,system-ui,-apple-system,
 .langrow button{color:var(--pri-ink);font-weight:500;min-height:40px;padding:0 4px}
 .langrow button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:5px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* =====================================================================
+   Calm cards
+   Page is a soft neutral, every group of information is one card, no divider lines between groups.
+   Colour means time of day only: warm = morning, sky = afternoon, violet = night. One quiet blue for actions.
+   ===================================================================== */
+:root{
+  --page:#ecf0f2;--bg:#ffffff;--soft:#f3f6f7;--line:#e7ecee;--ink:#2a3640;--ink2:#5d6a75;--ink3:#687580;
+  --pri:#33718f;--pri-ink:#2a6380;--pri-soft:#e6f0f4;
+  --m:#dd9f3f;--a:#4a9dc0;--n:#7d7fc6;
+  --m-t:#fcf3e3;--a-t:#e6f3f8;--n-t:#eeeefa;--m-i:#80560f;--a-i:#1d6280;--n-i:#4d4f98;
+  --ok:#35785a;--ok-solid:#45906b;--ok-soft:#e6f3ec;
+  --bad:#a94f48;--bad-solid:#bd5b53;--bad-soft:#f8eceb;
+  --warn:#80560f;--warn-soft:#fcf3e3;
+  --me:#e6f3ec;--me-line:#55a57e;--me-ink:#2f7152;
+  --lift:0 1px 2px rgba(30,50,65,.05),0 8px 20px -14px rgba(30,50,65,.28);
+  --top:56px;--nav:62px;--rc:18px;
+}
+[data-theme=dark]{
+  --page:#181c21;--bg:#22282f;--soft:#2a3139;--line:#323a43;--ink:#dde3e8;--ink2:#a3aeb8;--ink3:#8d99a4;
+  --pri:#4c8dac;--pri-ink:#93c3da;--pri-soft:#273a45;
+  --m-t:#383021;--a-t:#223640;--n-t:#2d2e47;--m-i:#e7bf7e;--a-i:#92c9e2;--n-i:#babcf0;
+  --ok:#86cba8;--ok-solid:#3f8763;--ok-soft:#223830;
+  --bad:#e2a19b;--bad-solid:#bd5b53;--bad-soft:#3d2a2b;
+  --warn:#e7bf7e;--warn-soft:#383021;
+  --me:#223a30;--me-line:#55a57e;--me-ink:#9ad8b8;
+  --lift:0 1px 2px rgba(0,0,0,.25);
+}
+html,body{background:var(--page)}
+body,html[lang=he] body{font-family:"IBM Plex Sans Hebrew",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+html[lang=ru] body{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",system-ui,"Segoe UI",Arial,sans-serif}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Hebrew",system-ui,"Segoe UI",Tahoma,sans-serif}
+
+/* one card style for everything */
+.card,.srow,.unit,.aday,.days,.gridbox,.rowbtn{background:var(--bg);border:0;border-radius:var(--rc);box-shadow:var(--lift);margin:12px 0 0;width:100%}
+.card{padding:16px}
+.wrap{padding-bottom:calc(var(--nav) + var(--sb) + 20px)}
+
+/* header and nav take the page colour, so the phone's bars blend in */
+.top{background:var(--page);border-bottom:0}
+nav.tabs{background:var(--page);border-top:1px solid var(--line)}
+[data-theme=light] nav.tabs{border-top-color:#dfe5e8}
+nav.tabs button{color:var(--ink3)}
+nav.tabs button[aria-current=page] .ic{background:var(--pri);color:#fff}
+nav.tabs .pip{box-shadow:0 0 0 2px var(--page)}
+.sh{margin:0;padding:16px 4px 4px;border:0;font-size:var(--t-md);color:var(--ink)}
+
+/* next shift: a relay from the person before you, to you, to the person after you */
+.next{margin:4px 0 0;padding:16px;background:var(--bg);border:0;border-radius:22px;box-shadow:var(--lift)}
+.next .l1{align-items:center;color:var(--ink2)}
+.next .l1 span:first-child{font-weight:600;color:var(--ink);font-size:var(--t-md)}
+.next .l1 .left{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:var(--t-xs);white-space:nowrap}
+.relay{position:relative;margin-top:12px;padding-inline-start:24px}
+.relay.solo{padding-inline-start:0}
+.relay:not(.solo)::before{content:"";position:absolute;inset-inline-start:6px;top:20px;bottom:20px;width:2px;border-radius:1px;background:var(--line)}
+.rr,.rme{position:relative}
+.rr{display:flex;align-items:center;gap:10px;min-height:40px;padding-inline:12px;font-size:var(--t-md)}
+.rr::before,.relay:not(.solo) .rme::before{content:"";position:absolute;top:50%;border-radius:50%;transform:translateY(-50%)}
+.rr::before{inset-inline-start:-22px;width:10px;height:10px;background:var(--bg);border:2px solid var(--ink3)}
+.relay:not(.solo) .rme::before{inset-inline-start:-24px;width:14px;height:14px;background:var(--dot);box-shadow:0 0 0 3px var(--bg)}
+.rr .k{color:var(--ink2);font-size:var(--t-sm);min-width:44px}
+.rr .nm,.rr .muted{flex:0 1 auto;text-align:start;margin-inline-end:auto}
+.rr .h{color:var(--ink2);font-size:var(--t-sm);white-space:nowrap}
+.rme{background:var(--tint);border-radius:14px;padding:12px}
+.rme.morning{--tint:var(--m-t);--dot:var(--m);--inkp:var(--m-i)}
+.rme.afternoon,.rme.mid{--tint:var(--a-t);--dot:var(--a);--inkp:var(--a-i)}
+.rme.night{--tint:var(--n-t);--dot:var(--n);--inkp:var(--n-i)}
+.next .l2{margin:0;justify-content:space-between;flex-wrap:wrap;gap:0 12px;font-size:21px;line-height:1.3}
+.next .l3{color:var(--inkp);margin-top:2px;font-weight:500}
+.next .acts{gap:8px;margin-top:14px}
+.next .acts .tlink{flex:1;justify-content:center;min-height:44px;border-radius:12px;background:var(--pri-soft);text-align:center}
+.next .acts span:empty{display:none}
+
+.status-line{margin:12px 0 0;width:100%;border:0;border-radius:14px;padding:11px 16px;background:var(--bg);box-shadow:var(--lift)}
+.status-line.ok{background:var(--ok-soft);box-shadow:none}
+
+/* upcoming shifts */
+.srow{align-items:center;padding:12px;gap:12px}
+.srow .dt{width:52px;padding:8px 0;border-radius:13px;background:var(--soft)}
+.srow .dt b{font-size:var(--t-xl)}
+.srow .dt.morning{background:var(--m-t);color:var(--m-i)}
+.srow .dt.afternoon,.srow .dt.mid{background:var(--a-t);color:var(--a-i)}
+.srow .dt.night{background:var(--n-t);color:var(--n-i)}
+.srow .dt span{color:inherit}
+.srow.past{opacity:.7;box-shadow:none}
+.srow .hv{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:4px;line-height:1.65}
+.srow .hv span{white-space:nowrap}
+.tag{background:none;padding:0;color:var(--ink2)}
+.rowbtn{padding:14px 16px}
+.empty{color:var(--ink2)}
+
+/* month */
+.mhead{margin:0;padding:0;border:0}
+.mhead .mt b{font-size:var(--t-md);color:var(--ink)}
+.mnav{margin-inline-end:-7px}
+.stats{margin:14px 0 0;border:0;background:var(--soft);border-radius:14px}
+.stats div{padding:12px 2px 10px}
+.stats div+div{border:0}
+
+/* schedule */
+.seg{border:0;background:var(--bg);box-shadow:var(--lift);padding:3px}
+.seg button{min-height:34px;border-radius:9px}
+.days{gap:2px;padding:6px}
+.days button{border:0;border-radius:13px;padding:6px 0 7px}
+.days button[aria-pressed=true]{background:var(--pri);color:#fff}
+.days i{top:5px;inset-inline-end:7px}
+.search{margin-top:12px}
+.search input{height:44px;background:var(--bg);border:0;border-radius:14px;box-shadow:var(--lift)}
+.search svg{top:12px}.search .x{top:4px}
+.units{margin:0}
+.unit{padding:0 8px 8px;overflow:hidden}
+.unit h3{background:none;border:0;padding:14px 8px 6px;font-size:var(--t-md)}
+.slot{border:0;border-radius:12px;padding:6px 8px;min-height:44px}
+.slot .pr{width:78px;height:28px;border-radius:9px;justify-content:center;font-weight:500}
+.slot .pr.morning{background:var(--m-t);color:var(--m-i)}
+.slot .pr.afternoon,.slot .pr.mid{background:var(--a-t);color:var(--a-i)}
+.slot .pr.night{background:var(--n-t);color:var(--n-i)}
+.gridbox{border:0}
+.g tr.uh td{background:var(--soft)}
+.g .side{padding-inline:12px 6px;width:84px;min-width:84px}
+.g tr.uh span{padding-inline:12px}
+.nm{text-decoration-color:color-mix(in srgb,var(--ink3) 55%,transparent)}
+
+/* availability: only "can" stands out, "can't" steps back */
+.ag .dh{background:var(--soft)}
+.ag .dh.we{background:var(--m-t)}
+.ag .ac,.ag .dh{border-radius:12px}
+.ag .ac[data-s=unavailable]{background:var(--soft);color:var(--ink3);font-weight:400}
+.ast{margin-top:12px;padding-inline:4px}
+#aBody>.card{padding:14px 12px 12px}
+.ag thead th:first-child{width:62px}
+#aBody .ahint{margin:0 0 8px;color:var(--ink2)}
+.aday{padding:4px 16px 10px}
+.aday .h{margin:0;padding:10px 0 4px;background:none;border:0;font-size:var(--t-md)}
+.tog button{border:0;background:var(--soft)}
+.tog button{color:var(--ink3)}
+.tog .n[aria-pressed=true]{background:color-mix(in srgb,var(--ink3) 26%,var(--bg));color:var(--ink);font-weight:600}
+textarea,input[type=date]{border:0;border-radius:12px;background:var(--soft)}
+#aBody>textarea{background:var(--bg);box-shadow:var(--lift)}
+.send{background:none}
+.send.sticky{margin-inline:0;padding:8px 0 10px;border:0;background:linear-gradient(transparent,var(--page) 30%)}
+.btn{height:50px;border-radius:14px}
+
+/* time off */
+.types{margin-top:0}
+.types button{border:0;background:var(--soft);min-height:44px;border-radius:12px}
+.types button[aria-pressed=true]{background:var(--pri);color:#fff}
+.req{margin:0;padding:12px 0}.req:last-child{border:0}
+
+/* sheets */
+.sheet-in{border-radius:24px 24px 0 0}
+@media(min-width:700px){.sheet-in{border-radius:24px}}
+.sh-btn{border-radius:14px}
+.b-call{background:var(--ok-solid)}.b-wa{background:#2c7d59}.b-waze{background:#bfe4f0;color:#143d4d}.b-map{border:0}
+.langs button{border:0;background:var(--soft)}
+.langs button[aria-pressed=true]{background:var(--pri);color:#fff}
+.set-logout{border:0;background:var(--bad-soft)}
+.ra{border-radius:12px}
+.setup input{background:var(--bg);border:0;box-shadow:var(--lift)}
+.next .l1 .left{flex:none}
+.status-line.ok{display:block}
+.mnav,.mnav .nb{flex:none}
+html[lang=ru] .types button{font-size:var(--t-xs);letter-spacing:-.1px}
+/* hours are left-to-right islands, so "start" inside them means left: keep them under the name in Hebrew and Arabic */
+[dir=rtl] .g .p small.ltr,[dir=rtl] .g .side .ph{text-align:right}
 </style>
 </head>
 <body>
@@ -399,7 +564,7 @@ html[lang=ar] body{font-family:"Noto Sans Arabic",Heebo,system-ui,-apple-system,
 
     <section id="v-leave" hidden>
       <div class="sh" data-t="new_request">בקשה חדשה</div>
-      <div class="types" id="types"></div>
+      <div class="card"><div class="types" id="types"></div>
       <div class="two">
         <div><label class="l" for="from" data-t="from_date">מתאריך</label><input type="date" id="from"></div>
         <div><label class="l" for="to" data-t="to_date">עד תאריך</label><input type="date" id="to"></div>
@@ -407,9 +572,9 @@ html[lang=ar] body{font-family:"Noto Sans Arabic",Heebo,system-ui,-apple-system,
       <div class="cnt" id="cnt"></div>
       <label class="l" for="reason" data-t="note_optional">הערה (לא חובה)</label>
       <textarea id="reason" data-t-ph="details_ph" placeholder="פרטים למנהל"></textarea>
-      <div style="margin-top:12px"><button class="btn" id="lSend" disabled>שליחת בקשה</button></div>
-      <div class="sh" style="margin-top:16px" data-t="my_requests">הבקשות שלי</div>
-      <div id="reqs"></div>
+      <div style="margin-top:12px"><button class="btn" id="lSend" disabled>שליחת בקשה</button></div></div>
+      <div class="sh" data-t="my_requests">הבקשות שלי</div>
+      <div class="card" id="reqs" style="padding-block:4px"></div>
     </section>
   </main>
 </div>
@@ -438,7 +603,7 @@ const TEST = location.pathname.indexOf("/my-shifts/") !== 0;
 const KP = TEST ? "sst_" : "ss_";
 const K = {tok:KP+"link_token", cache:KP+"cache", theme:KP+"theme", smode:KP+"smode", aview:KP+"aview", tip:KP+"tip_names", lang:KP+"lang"};
 const PER_ORDER = ["morning","mid","afternoon","night"];
-const BAR = {light:"#ffffff", dark:"#1c1f25"};
+const BAR = {light:"#ecf0f2", dark:"#181c21"};
 const I = {
   moon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>`,
   sun:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>`,
@@ -673,7 +838,7 @@ function pl(n, key){
   const c = (PRULES[LANG] ||= new Intl.PluralRules(LANG)).select(n);
   return (f[c] ?? f.other).replace("{n}", fmtNum(n));
 }
-const FONTS = {ru:"https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap", ar:"https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"};
+const FONTS = {ru:"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap", ar:"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"};
 function loadFont(l){ if (!FONTS[l] || document.getElementById("font-" + l)) return; const k = document.createElement("link"); k.rel = "stylesheet"; k.id = "font-" + l; k.href = FONTS[l]; document.head.appendChild(k); }
 function applyStatic(){
   $$("[data-t]").forEach(e => e.textContent = tx(e.dataset.t));
@@ -856,26 +1021,28 @@ function renderHome(){
   MYUP = up;
   if (n){
     const live = n.a <= now, rd = relDay(n.date), ho = handover(n);
-    const hl = (k, u) => `<span class="k">${k}</span>${u ? `${nameBtn(u)}<span class="h ltr">${esc(u.start_time)}–${esc(u.end_time)}</span>` : `<span class="muted">${tx("unknown")}</span><span></span>`}`;
+    const hl = (k, u) => `<div class="rr"><span class="k">${k}</span>${u ? `${nameBtn(u)}<span class="h ltr">${esc(u.start_time)}–${esc(u.end_time)}</span>` : `<span class="muted">${tx("unknown")}</span>`}</div>`;
+    const relay = ho.prev || ho.next;
     $("#nextBox").innerHTML = `<section class="next">
-      <div class="l1"><span>${live ? tx("on_shift_now") : tx("next_shift") + (rd ? " · " + rd : "")}</span><span>${live ? tx("ends_in", {x:until(n.b - now)}) : tx("in_x", {x:until(n.a - now)})}</span></div>
-      <div class="l2"><span>${DN[n.a.getDay()]} ${dm(n.date)}</span><span class="ltr">${esc(n.start_time)}–${esc(n.end_time)}</span></div>
-      <div class="l3"><bdi>${esc(trim(n.shift_name))}</bdi> · ${PER[n.per]} · ${pl(n.h, "hours_n")}</div>
-      ${ho.prev || ho.next ? `<div class="hand">${hl(tx("before"), ho.prev)}${hl(tx("after"), ho.next)}</div>` : ""}
+      <div class="l1"><span>${live ? tx("on_shift_now") : tx("next_shift") + (rd ? " · " + rd : "")}</span><span class="left">${live ? tx("ends_in", {x:until(n.b - now)}) : tx("in_x", {x:until(n.a - now)})}</span></div>
+      <div class="relay ${relay ? "" : "solo"}">${relay ? hl(tx("before"), ho.prev) : ""}
+      <div class="rme ${n.per}"><div class="l2"><span>${DN[n.a.getDay()]} ${dm(n.date)}</span><span class="ltr">${esc(n.start_time)}–${esc(n.end_time)}</span></div>
+      <div class="l3"><bdi>${esc(trim(n.shift_name))}</bdi> · ${PER[n.per]} · ${pl(n.h, "hours_n")}</div></div>
+      ${relay ? hl(tx("after"), ho.next) : ""}</div>
       <div class="acts">${live ? "<span></span>" : `<button class="tlink" data-rep="0">${I.swap}${tx("need_rep")}</button>`}<button class="tlink" data-day="${n.date}">${tx("who_else")}</button></div></section>`;
   } else {
     $("#nextBox").innerHTML = `<section class="next"><div class="l1"><span>${tx("no_upcoming")}</span></div><div class="l3" style="padding-bottom:8px">${tx("no_upcoming_sub")}</div></section>`;
   }
   const row = s => {
     const isPast = s.b <= now, ho = isPast ? {} : handover(s), ui = up.indexOf(s);
-    return `<div class="srow ${isPast ? "past" : ""}"><div class="dt"><b>${pd(s.date).getDate()}</b><span>${(LANG === "he" ? DN : DL)[s.a.getDay()]}</span></div>
+    return `<div class="srow ${isPast ? "past" : ""}"><div class="dt ${s.per}"><b>${pd(s.date).getDate()}</b><span>${(LANG === "he" ? DN : DL)[s.a.getDay()]}</span></div>
       <div class="mn"><div class="tm"><span class="ltr">${esc(s.start_time)}–${esc(s.end_time)}</span><span class="tag"><span class="dot ${s.per}"></span>${PER[s.per]}</span></div>
       <div class="un"><bdi>${esc(trim(s.shift_name))}</bdi></div>
-      ${ho.prev || ho.next ? `<div class="hv">${ho.prev ? tx("before") + ": " + nameBtn(ho.prev) : ""}${ho.prev && ho.next ? " · " : ""}${ho.next ? tx("after") + ": " + nameBtn(ho.next) : ""}</div>` : ""}</div>
+      ${ho.prev || ho.next ? `<div class="hv">${ho.prev ? `<span>${tx("before")}: ${nameBtn(ho.prev)}</span>` : ""}${ho.next ? `<span>${tx("after")}: ${nameBtn(ho.next)}</span>` : ""}</div>` : ""}</div>
       ${!isPast && ui >= 0 && s.a > now ? `<button class="tlink rep-btn" data-rep="${ui}">${I.swap}${tx("need_rep")}</button>` : ""}</div>`;
   };
   const rest = up.slice(1);
-  $("#upcoming").innerHTML = (rest.length ? rest.map(row).join("") : `<div class="empty">${n ? tx("no_more") : "—"}</div>`) +
+  $("#upcoming").innerHTML = (rest.length ? rest.map(row).join("") : `<div class="card empty">${n ? tx("no_more") : "—"}</div>`) +
     (up.length ? `<button class="rowbtn" id="icsAll">${I.cal}${tx("ics_all")} <small>(${up.length})</small></button>` : "");
   $("#pastWrap").innerHTML = past.length ? `<button class="rowbtn" id="pastBtn" style="color:var(--ink2)">${tx("past_n", {n:past.length})}</button><div id="past" hidden>${past.map(row).join("")}</div>` : "";
   if (up.length) $("#icsAll").onclick = () => ics(up);
@@ -896,11 +1063,11 @@ function renderMonth(){
   const nights = list.filter(s => s.per === "night").length, wknd = list.filter(s => s.a.getDay() >= 5).length;
   const first = weeks[0];
   const partial = first && first > `${mMonth}-01`;
-  box.innerHTML = `<div class="mhead"><div class="mt"><b>${tx("m_title")}</b><span>${tx("m_sub")}${partial ? tx("m_from", {d:dm(first)}) : ""}</span></div><div class="mnav">
+  box.innerHTML = `<div class="card"><div class="mhead"><div class="mt"><b>${tx("m_title")}</b><span>${tx("m_sub")}${partial ? tx("m_from", {d:dm(first)}) : ""}</span></div><div class="mnav">
       <button class="nb" id="mPrev" aria-label="${tx("prev_month")}" ${i <= 0 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
       <span>${MONTHS[m-1]} ${y}</span>
       <button class="nb" id="mNext" aria-label="${tx("next_month")}" ${i >= months.length-1 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div></div>
-    <div class="stats"><div><b>${list.length}</b><span>${tx("st_shifts")}</span></div><div><b>${fmtH(sum(list))}</b><span>${tx("st_hours")}</span></div><div><b>${nights}</b><span>${tx("st_nights")}</span></div><div><b>${wknd}</b><span>${tx("st_wknd")}</span></div></div>`;
+    <div class="stats"><div><b>${list.length}</b><span>${tx("st_shifts")}</span></div><div><b>${fmtH(sum(list))}</b><span>${tx("st_hours")}</span></div><div><b>${nights}</b><span>${tx("st_nights")}</span></div><div><b>${wknd}</b><span>${tx("st_wknd")}</span></div></div></div>`;
   $("#mPrev").onclick = () => { mMonth = months[i-1]; renderMonth(); };
   $("#mNext").onclick = () => { mMonth = months[i+1]; renderMonth(); };
 }
@@ -995,14 +1162,14 @@ function renderSched(){
       if (q && !g.name.includes(q)) rows = rows.filter(r => r.cells[sDay].people.some(qm));
       if (!rows.length) return "";
       return `<div class="unit"><h3>${esc(g.name)}</h3>` + rows.map(r => {
-        const ppl = r.cells[sDay].people, pr = `<span class="pr"><span class="dot ${r.per}"></span>${PER[r.per]}</span>`;
+        const ppl = r.cells[sDay].people, pr = `<span class="pr ${r.per}"><span class="dot ${r.per}"></span>${PER[r.per]}</span>`;
         if (!ppl.length) return `<div class="slot">${pr}<div class="who"><span class="na">—</span></div><span class="hr ltr">${esc(r.start)}-${esc(r.end)}</span><span class="chev"></span></div>`;
         return ppl.map(p => `<button class="slot ${p.me ? "me" : ""} ${!p.me && qm(p) && !g.name.includes(q) ? "hit" : ""}" data-pi="${reg(p)}">${pr}
           <div class="who"><span class="nm">${esc(p.name)}</span>${p.me ? tx("me_tag") : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</div>
           <span class="hr ltr">${esc(p.custom || r.start + "-" + r.end)}</span><span class="chev">${tx("chev")}</span></button>`).join("");
       }).join("") + `</div>`;
     }).join("");
-    $("#schedOut").innerHTML = `<div class="units">${html || `<div class="empty">${q ? tx("no_results") : tx("no_shifts_day")}</div>`}</div>`;
+    $("#schedOut").innerHTML = `<div class="units">${html || `<div class="card empty">${q ? tx("no_results") : tx("no_shifts_day")}</div>`}</div>`;
     if (focusMe){ focusMe = false; const m = $("#schedOut .slot.me"); if (m) setTimeout(() => m.scrollIntoView({block:"center", behavior:"smooth"}), 60); }
   } else {
     let h = `<div class="gridbox" id="gridbox"><table class="g"><thead><tr><th class="side"></th>${dates.map((d,i) => `<th class="${d === today ? "today" : ""} ${mine.has(i) ? "mine" : ""}"><span>${DN[i]}</span><b>${dm(d)}</b></th>`).join("")}</tr></thead><tbody>`;
@@ -1030,7 +1197,7 @@ function renderSched(){
 function fitGrid(){
   const g = $("#gridbox"); if (!g || $("#v-sched").hidden) return;
   const navH = $("#tabs").getBoundingClientRect().height;
-  g.style.height = Math.max(260, window.innerHeight - g.getBoundingClientRect().top - navH) + "px";
+  g.style.height = Math.max(260, window.innerHeight - g.getBoundingClientRect().top - navH - 12) + "px";
 }
 addEventListener("resize", () => { if (view === "sched" && sMode === "week") fitGrid(); });
 
@@ -1178,13 +1345,13 @@ function renderAvail(){
     rows.forEach(r => r.opts.forEach(o => { const id = o.per + "|" + o.label; if (!lines.find(l => l.id === id)) lines.push({id, per:o.per, label:o.label}); }));
     lines.sort((a,b) => PER_ORDER.indexOf(a.per) - PER_ORDER.indexOf(b.per));
     const days = weekDates(aWeek);
-    body = (open ? `<p class="ahint">${tx("av_hint")}</p>` : "") +
+    body = `<div class="card">` + (open ? `<p class="ahint">${tx("av_hint")}</p>` : "") +
       `<table class="ag"><thead><tr><th></th>${days.map(d => { const w = pd(d).getDay(); return `<th><button class="dh ${w >= 5 ? "we" : ""}" data-d="${d}" ${dis} aria-label="${tx("all_day", {d:DN[w]})}">${DL[w]}<b>${pd(d).getDate()}</b></button></th>`; }).join("")}</tr></thead><tbody>` +
       lines.map(l => `<tr><th><button class="rh" data-line="${esc(l.id)}" ${dis}><span class="dot ${l.per}"></span>${esc(l.label)}</button></th>` + days.map(d => {
         const r = rows.find(x => x.d === d), o = r && r.opts.find(x => x.per + "|" + x.label === l.id);
         if (!o) return `<td><span class="na">–</span></td>`;
         return `<td><button class="ac" data-k="${esc(d + "|" + o.key)}" data-line="${esc(l.id)}" ${dis} aria-label="${DN[pd(d).getDay()]} ${esc(l.label)}"></button></td>`;
-      }).join("") + `</tr>`).join("") + `</tbody></table>`;
+      }).join("") + `</tr>`).join("") + `</tbody></table></div>`;
   } else {
     body = rows.map(r => { const w = pd(r.d).getDay();
       return `<div class="aday"><div class="h">${tx("day_hdr", {d:DN[w]})} <span>${dm(r.d)}</span>${w >= 5 ? `<em>${tx("weekend")}</em>` : ""}</div>` + r.opts.map(o => { const k = `${r.d}|${o.key}`;
