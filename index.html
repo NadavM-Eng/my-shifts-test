@@ -395,6 +395,8 @@ nav.tabs .pip{box-shadow:0 0 0 2px var(--page)}
 .next .acts{gap:8px;margin-top:14px}
 .next .acts .tlink{flex:1;justify-content:center;min-height:44px;border-radius:12px;background:var(--pri-soft);text-align:center}
 .next .acts span:empty{display:none}
+.srow .tm{flex-wrap:wrap}
+.srow .tm .ltr{white-space:nowrap}
 
 .status-line{margin:12px 0 0;width:100%;border:0;border-radius:14px;padding:11px 16px;background:var(--bg);box-shadow:var(--lift)}
 .status-line.ok{background:var(--ok-soft);box-shadow:none}
@@ -482,29 +484,6 @@ textarea,input[type=date]{border:0;border-radius:12px;background:var(--soft)}
 .set-logout{border:0;background:var(--bad-soft)}
 .ra{border-radius:12px}
 .setup input{background:var(--bg);border:0;box-shadow:var(--lift)}
-.next .acts{flex-wrap:wrap}
-.srow .tm{flex-wrap:wrap}
-.srow .tm .ltr{white-space:nowrap}
-.next .acts .rem{flex:1 0 100%}
-.cal-main{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:16px;text-decoration:none}
-.cal-main svg{width:20px;height:20px;flex:none}
-.cal-hint,.setup .cal-hint{margin:9px 2px 0;font-size:var(--t-sm);color:var(--ink2);line-height:1.45}
-.cal-copy{display:block;width:100%;min-height:44px;margin-top:4px;color:var(--pri-ink);font-weight:500;font-size:var(--t-sm);text-align:center}
-.cal-g{margin-top:14px;border-top:1px solid var(--line)}
-.cal-g summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--pri-ink);font-weight:500;list-style:none}
-.cal-g summary::-webkit-details-marker{display:none}
-.cal-g summary::after{content:"";width:8px;height:8px;margin-inline:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none}
-.cal-g[open] summary::after{transform:rotate(-135deg)}
-.cal-g .cal-hint{margin:0 2px 6px}
-.cal-row{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:0 12px;align-items:center;min-height:48px;padding:6px 2px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:var(--t-sm);text-align:start}
-.cal-row bdi{color:var(--ink2)}
-a.cal-row{grid-template-columns:auto auto minmax(0,1fr) auto}
-.cal-row i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pri-soft);color:var(--pri-ink);font-style:normal;font-size:20px;line-height:1}
-.cal-list{margin-top:18px;padding-block:4px}
-.cal-list .cal-row:first-child{border-top:0}
-#calpage .logo svg{width:34px;height:34px}
-#calpage{margin-top:9vh;padding-bottom:calc(32px + var(--sb))}
-.rem-t{font-size:44px;font-weight:600;line-height:1.2;margin-top:8px}
 .next .l1 .left{flex:none}
 .status-line.ok{display:block}
 .mnav,.mnav .nb{flex:none}
@@ -529,7 +508,6 @@ html[lang=ru] .types button{font-size:var(--t-xs);letter-spacing:-.1px}
 </div>
 <div id="loading" class="loader" hidden></div>
 
-<div id="calpage" class="setup" hidden></div>
 <div class="wrap" id="app" hidden>
   <header class="top">
     <div class="me-line" id="meLine"></div>
@@ -632,7 +610,6 @@ const I = {
   moon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>`,
   sun:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>`,
   cal:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3M12 12.5v5M9.5 15h5"/></svg>`,
-  bell:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M4 5.5L6.5 3.5M20 5.5l-2.5-2"/></svg>`,
   phone:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>`,
   swap:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h13M17 20l4-4-4-4M21 16H8"/></svg>`,
   wa:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/></svg>`,
@@ -706,16 +683,7 @@ he: {
   no_more:"אין עוד משמרות בסידור שפורסם", ics_all:"הוספת כל המשמרות ליומן", past_n:"משמרות קודמות ({n})",
   m_title:"סיכום חודשי", m_sub:"לפי הסידור, לא לפי שעון הנוכחות", m_from:" · הסידור זמין מ-{d}",
   prev_month:"חודש קודם", next_month:"חודש הבא", st_shifts:"משמרות", st_hours:"שעות", st_nights:"לילות", st_wknd:"שישי-שבת",
-  ics_title:"משמרת – {u}", ics_alarm:"משמרת בעוד חצי שעה",
-  cal_title:"הוספה ליומן", cal_n:{one:"משמרת אחת", other:"{n} משמרות"}, cal_sub:"{x} · תזכורת חצי שעה לפני כל משמרת",
-  cal_android:"ליומן של הטלפון", cal_h_android:"אחרי הלחיצה תופיע הודעת הורדה. לחיצה בה על \"פתיחה\" פותחת את היומן.",
-  cal_apple:"ליומן של Apple", cal_h_apple:"היומן נפתח, ושם מאשרים את ההוספה.",
-  cal_safari:"המשך ב-Safari", cal_h_safari:"באייפון היומן נפתח רק מ-Safari. שם לוחצים שוב ומאשרים.",
-  cal_copy:"לא נפתח? העתקת קישור ל-Safari", cal_copied:"הקישור הועתק. יש להדביק אותו ב-Safari",
-  cal_pc:"ליומן של המחשב", cal_h_pc:"יורד קובץ. פתיחה שלו מוסיפה ל-Outlook או ליומן של Apple.",
-  cal_google:"Google Calendar, משמרת אחר משמרת", cal_h_google:"כל לחיצה פותחת את Google Calendar עם משמרת אחת מוכנה לשמירה.",
-  cal_bad:"הקישור הזה לא תקין", cal_back:"אחרי ההוספה אפשר לחזור לאפליקציה ממסך הבית.",
-  rem_btn:"תזכורת ב-{t}", rem_title:"תזכורת למשמרת הבאה", rem_sub:"חצי שעה לפני המשמרת", rem_why:"אתר לא יכול לכוון את השעון המעורר, לכן התזכורת מגיעה מהיומן.",
+  ics_title:"משמרת – {u}", ics_alarm:"משמרת בעוד שעה וחצי", ics_saved:"נשמר קובץ יומן – פתיחה שלו תוסיף את המשמרות",
   other:"אחר", you_have_shift:" – יש לך משמרת", me_tag:" (אני)", no_results:"לא נמצאו תוצאות", no_shifts_day:"אין משמרות ביום הזה",
   tip_names:"טיפ: הקשה על שם מציגה טלפון וכתובת",
   phone:"טלפון", not_listed:"לא רשום", call:"התקשרות", whatsapp:"וואטסאפ", address:"כתובת", chev:"‹",
@@ -769,16 +737,7 @@ ru: {
   no_more:"В опубликованном графике больше нет смен", ics_all:"Добавить все смены в календарь", past_n:"Прошлые смены ({n})",
   m_title:"Итоги месяца", m_sub:"По графику, а не по учёту рабочего времени", m_from:" · график доступен с {d}",
   prev_month:"Предыдущий месяц", next_month:"Следующий месяц", st_shifts:"Смены", st_hours:"Часы", st_nights:"Ночи", st_wknd:"Пт–Сб",
-  ics_title:"Смена – {u}", ics_alarm:"Смена через полчаса",
-  cal_title:"Добавить в календарь", cal_n:{one:"{n} смена", few:"{n} смены", many:"{n} смен", other:"{n} смены"}, cal_sub:"{x} · напоминание за полчаса до каждой смены",
-  cal_android:"В календарь телефона", cal_h_android:"После нажатия появится сообщение о загрузке. Нажмите в нём «Открыть» — откроется календарь.",
-  cal_apple:"В календарь Apple", cal_h_apple:"Откроется календарь, там подтвердите добавление.",
-  cal_safari:"Продолжить в Safari", cal_h_safari:"На iPhone календарь открывается только из Safari. Нажмите там ещё раз и подтвердите.",
-  cal_copy:"Не открылось? Скопировать ссылку для Safari", cal_copied:"Ссылка скопирована. Вставьте её в Safari",
-  cal_pc:"В календарь компьютера", cal_h_pc:"Загрузится файл. Откройте его, чтобы добавить смены в Outlook или Календарь Apple.",
-  cal_google:"Google Календарь, по одной смене", cal_h_google:"Каждое нажатие открывает Google Календарь с одной сменой, готовой к сохранению.",
-  cal_bad:"Эта ссылка неверна", cal_back:"После добавления вернитесь в приложение с экрана «Домой».",
-  rem_btn:"Напоминание в {t}", rem_title:"Напоминание о следующей смене", rem_sub:"За полчаса до смены", rem_why:"Сайт не может поставить будильник, поэтому напоминание придёт из календаря.",
+  ics_title:"Смена – {u}", ics_alarm:"Смена через полтора часа", ics_saved:"Файл календаря сохранён — откройте его, чтобы добавить смены",
   other:"Другое", you_have_shift:" — у вас смена", me_tag:" (я)", no_results:"Ничего не найдено", no_shifts_day:"В этот день смен нет",
   tip_names:"Совет: нажмите на имя, чтобы увидеть телефон и адрес",
   phone:"Телефон", not_listed:"не указан", call:"Позвонить", whatsapp:"WhatsApp", address:"Адрес", chev:"›",
@@ -833,16 +792,7 @@ ar: {
   no_more:"لا توجد مناوبات أخرى في الجدول المنشور", ics_all:"إضافة كل المناوبات إلى التقويم", past_n:"المناوبات السابقة ({n})",
   m_title:"ملخص الشهر", m_sub:"حسب الجدول، وليس حسب نظام الحضور", m_from:" · الجدول متاح من {d}",
   prev_month:"الشهر السابق", next_month:"الشهر التالي", st_shifts:"مناوبات", st_hours:"ساعات", st_nights:"ليالٍ", st_wknd:"جمعة-سبت",
-  ics_title:"مناوبة – {u}", ics_alarm:"المناوبة بعد نصف ساعة",
-  cal_title:"إضافة إلى التقويم", cal_n:{zero:"{n} مناوبة", one:"مناوبة واحدة", two:"مناوبتان", few:"{n} مناوبات", many:"{n} مناوبة", other:"{n} مناوبة"}, cal_sub:"{x} · تذكير قبل نصف ساعة من كل مناوبة",
-  cal_android:"إلى تقويم الهاتف", cal_h_android:"بعد الضغط ستظهر رسالة تنزيل. اضغط فيها على \"فتح\" ليُفتح التقويم.",
-  cal_apple:"إلى تقويم Apple", cal_h_apple:"يُفتح التقويم، وهناك تؤكد الإضافة.",
-  cal_safari:"المتابعة في Safari", cal_h_safari:"في iPhone يُفتح التقويم من Safari فقط. اضغط هناك مرة أخرى وأكّد.",
-  cal_copy:"لم يُفتح؟ نسخ الرابط إلى Safari", cal_copied:"تم نسخ الرابط. الصقه في Safari",
-  cal_pc:"إلى تقويم الكمبيوتر", cal_h_pc:"يتم تنزيل ملف. افتحه لإضافة المناوبات إلى Outlook أو تقويم Apple.",
-  cal_google:"تقويم Google، مناوبة تلو الأخرى", cal_h_google:"كل ضغطة تفتح تقويم Google مع مناوبة واحدة جاهزة للحفظ.",
-  cal_bad:"هذا الرابط غير صالح", cal_back:"بعد الإضافة يمكنك العودة إلى التطبيق من الشاشة الرئيسية.",
-  rem_btn:"تذكير الساعة {t}", rem_title:"تذكير بالمناوبة القادمة", rem_sub:"قبل المناوبة بنصف ساعة", rem_why:"لا يمكن للموقع ضبط المنبّه، لذلك يأتي التذكير من التقويم.",
+  ics_title:"مناوبة – {u}", ics_alarm:"المناوبة بعد ساعة ونصف", ics_saved:"تم حفظ ملف التقويم — افتحه لإضافة المناوبات",
   other:"أخرى", you_have_shift:" — لديك مناوبة", me_tag:" (أنا)", no_results:"لا توجد نتائج", no_shifts_day:"لا توجد مناوبات في هذا اليوم",
   tip_names:"نصيحة: اضغط على الاسم لعرض الهاتف والعنوان",
   phone:"الهاتف", not_listed:"غير مسجّل", call:"اتصال", whatsapp:"واتساب", address:"العنوان", chev:"‹",
@@ -947,11 +897,10 @@ function personFromShift(u){ return {name:trim(u.employee_name), me:!!u.is_me, p
 /* ================= BOOT ================= */
 function show(which){
   $("#setup").hidden = which !== "setup"; $("#loading").hidden = which !== "loading";
-  $("#app").hidden = which !== "app"; $("#tabs").hidden = which !== "app"; $("#calpage").hidden = which !== "calpage";
+  $("#app").hidden = which !== "app"; $("#tabs").hidden = which !== "app";
 }
 function readCache(){ try { const c = JSON.parse(store.get(K.cache)); return c && c.d ? c : null; } catch(e) { return null; } }
 async function boot(){
-  if (location.hash.startsWith("#cal=")){ calPage(); return; }
   const fromUrl = tokenFrom(location.hash) || tokenFrom(location.search);
   if (fromUrl){ token = fromUrl; store.set(K.tok, token); history.replaceState(null, "", location.pathname); }
   if (!token){ show("setup"); return; }
@@ -1041,7 +990,6 @@ function startRoute(){
   if (v !== "home"){ history.pushState({tab:v}, "", "#" + v); setView(v); }
 }
 addEventListener("popstate", () => {
-  if (location.hash.startsWith("#cal=")){ location.reload(); return; }
   if (sheetOpen){ closeSheetNow(); return; }
   setView(valid(location.hash.slice(1)));
 });
@@ -1083,7 +1031,7 @@ function renderHome(){
       <div class="rme ${n.per}"><div class="l2"><span>${DN[n.a.getDay()]} ${dm(n.date)}</span><span class="ltr">${esc(n.start_time)}–${esc(n.end_time)}</span></div>
       <div class="l3"><bdi>${esc(trim(n.shift_name))}</bdi> · ${PER[n.per]} · ${pl(n.h, "hours_n")}</div></div>
       ${relay ? hl(tx("after"), ho.next) : ""}</div>
-      <div class="acts">${live ? "<span></span>" : `<button class="tlink" data-rep="0">${I.swap}${tx("need_rep")}</button>`}<button class="tlink" data-day="${n.date}">${tx("who_else")}</button>${n.a - now > REMIND_MIN * 6e4 ? `<button class="tlink rem" data-rem>${I.bell}<span>${tx("rem_btn", {t:`<span dir="ltr">${hhmm(n.a - REMIND_MIN * 6e4)}</span>`})}</span></button>` : ""}</div></section>`;
+      <div class="acts">${live ? "<span></span>" : `<button class="tlink" data-rep="0">${I.swap}${tx("need_rep")}</button>`}<button class="tlink" data-day="${n.date}">${tx("who_else")}</button></div></section>`;
   } else {
     $("#nextBox").innerHTML = `<section class="next"><div class="l1"><span>${tx("no_upcoming")}</span></div><div class="l3" style="padding-bottom:8px">${tx("no_upcoming_sub")}</div></section>`;
   }
@@ -1099,7 +1047,7 @@ function renderHome(){
   $("#upcoming").innerHTML = (rest.length ? rest.map(row).join("") : `<div class="card empty">${n ? tx("no_more") : "—"}</div>`) +
     (up.length ? `<button class="rowbtn" id="icsAll">${I.cal}${tx("ics_all")} <small>(${up.length})</small></button>` : "");
   $("#pastWrap").innerHTML = past.length ? `<button class="rowbtn" id="pastBtn" style="color:var(--ink2)">${tx("past_n", {n:past.length})}</button><div id="past" hidden>${past.map(row).join("")}</div>` : "";
-  if (up.length) $("#icsAll").onclick = () => openCal(up);
+  if (up.length) $("#icsAll").onclick = () => ics(up);
   if (past.length) $("#pastBtn").onclick = () => { const p = $("#past"); p.hidden = !p.hidden; };
   renderMonth();
 }
@@ -1125,89 +1073,16 @@ function renderMonth(){
   $("#mPrev").onclick = () => { mMonth = months[i-1]; renderMonth(); };
   $("#mNext").onclick = () => { mMonth = months[i+1]; renderMonth(); };
 }
-/* ================= CALENDAR =================
-   What each device lets a web page do (checked against Chrome, Samsung Calendar and Safari behaviour):
-   - Android: a page can't push events into a calendar app; opening a downloaded calendar file starts the calendar's own import screen.
-     Google Calendar also has a link that opens the app with ONE event filled in.
-   - iPhone/iPad in Safari: tapping a link to an in-memory calendar file opens Apple's own "add to calendar" window.
-   - iPhone home-screen app or another iPhone browser: that window doesn't open, so the same shifts are handed to Safari inside the
-     link itself (after the #, which is never sent to a server).
-   - No browser may set the phone's alarm clock (Android asks for a permission browsers don't have), hence the 30-minute reminder. */
-const UA = navigator.userAgent;
-const IOS = /iPad|iPhone|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
-const IOS_SAFARI = IOS && /Version\/[\d.]+/.test(UA) && /Safari\//.test(UA) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo/.test(UA) && navigator.standalone !== true;
-const CAL = IOS ? (IOS_SAFARI ? "apple" : "safari") : /Android/i.test(UA) ? "android" : "pc";
-const REMIND_MIN = 30;
-const calEvents = list => list.map(s => ({a:s.a, b:s.b, t:trim(s.shift_name)}));
-const utc = d => d.toISOString().replace(/[-:]|\.\d+/g, "");
-const calText = e => tx("ics_title", {u:e.t});
-function icsText(evs){
-  const en = new TextEncoder(), clean = v => v.replace(/[\\;,]/g, "\\$&").replace(/\s+/g, " ");
-  const fold = l => { let out = "", n = 0; for (const ch of l){ const w = en.encode(ch).length; if (n + w > 73){ out += "\r\n "; n = 1; } out += ch; n += w; } return out; };
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//my-shifts//HE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
-  evs.forEach(e => lines.push("BEGIN:VEVENT", `UID:${ymd(e.a)}-${hhmm(e.a).replace(":", "")}@my-shifts`, `DTSTAMP:${utc(new Date())}`,
-    `DTSTART:${utc(e.a)}`, `DTEND:${utc(e.b)}`, `SUMMARY:${clean(calText(e))}`,
-    "BEGIN:VALARM", `TRIGGER:-PT${REMIND_MIN}M`, "ACTION:DISPLAY", `DESCRIPTION:${clean(tx("ics_alarm"))}`, "END:VALARM", "END:VEVENT"));
-  return [...lines, "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
-}
-function googleLink(e){
-  const u = `calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(calText(e))}&dates=${utc(e.a)}%2F${utc(e.b)}`;
-  return CAL === "android" ? `intent://${u}#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=${encodeURIComponent("https://" + u)};end` : "https://" + u;
-}
-function packCal(evs){
-  const j = JSON.stringify({l:LANG, e:evs.map(e => [Math.round(e.a / 6e4), Math.round((e.b - e.a) / 6e4), e.t])});
-  return btoa(String.fromCharCode(...new TextEncoder().encode(j))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-function unpackCal(s){
-  try {
-    const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))));
-    const e = o.e.slice(0, 80).map(([a, d, n]) => ({a:new Date(a * 6e4), b:new Date((a + d) * 6e4), t:String(n).slice(0, 80)}));
-    return e.length && e.every(x => x.a > 0 && x.b > x.a) ? {l:o.l, e} : null;
-  } catch(e) { return null; }
-}
-let calBlob = null, calUrl = "";
-function calMain(evs){
-  if (calBlob) URL.revokeObjectURL(calBlob);
-  calBlob = null;
-  let href, extra = "", attr = "";
-  if (CAL === "safari"){
-    calUrl = location.origin + location.pathname + "#cal=" + packCal(evs);
-    href = "x-safari-" + calUrl; extra = `<button class="cal-copy" data-calcopy>${tx("cal_copy")}</button>`;
-  } else {
-    const now = new Date();
-    href = calBlob = URL.createObjectURL(new Blob([icsText(evs)], {type: CAL === "apple" ? "text/calendar;charset=utf-8" : "text/calendar"}));
-    attr = ` download="shifts-${ymd(now).slice(5)}-${hhmm(now).replace(":", "")}.ics" rel="noopener"`;
-  }
-  return `<a class="btn cal-main" id="calMain" href="${esc(href)}"${attr}>${I.cal}${tx("cal_" + CAL)}</a><p class="cal-hint">${tx("cal_h_" + CAL)}</p>${extra}`;
-}
-const calRow = e => `<b>${DN[e.a.getDay()]} <span dir="ltr">${dm(ymd(e.a))}</span></b><span class="ltr">${hhmm(e.a)}–${hhmm(e.b)}</span><bdi>${esc(e.t)}</bdi>`;
-function openCal(list){
-  const evs = calEvents(list);
-  $("#sheetBody").innerHTML = `<div class="sh-name">${tx("cal_title")}</div><div class="sh-sub">${tx("cal_sub", {x:pl(evs.length, "cal_n")})}</div>${calMain(evs)}
-    <details class="cal-g"><summary>${tx("cal_google")}</summary><p class="cal-hint">${tx("cal_h_google")}</p>
-    ${evs.map(e => `<a class="cal-row" href="${esc(googleLink(e))}"${CAL === "android" ? "" : ` target="_blank" rel="noopener"`}>${calRow(e)}<i aria-hidden="true">+</i></a>`).join("")}</details>`;
-  showSheet();
-}
-function openReminder(s){
-  const at = new Date(s.a - REMIND_MIN * 6e4);
-  $("#sheetBody").innerHTML = `<div class="sh-name">${tx("rem_title")}</div><div class="rem-t"><span class="ltr">${hhmm(at)}</span></div>
-    <div class="sh-sub">${tx("rem_sub")} · ${DN[s.a.getDay()]} <span dir="ltr">${dm(s.date)}</span> <span class="ltr">${esc(s.start_time)}–${esc(s.end_time)}</span></div>
-    ${calMain(calEvents([s]))}<p class="cal-hint">${tx("rem_why")}</p>`;
-  showSheet();
-}
-document.addEventListener("click", async e => {
-  if (e.target.closest("[data-rem]")){ if (MYUP[0]) openReminder(MYUP[0]); return; }
-  if (!e.target.closest("[data-calcopy]")) return;
-  try { await navigator.clipboard.writeText(calUrl); toast(tx("cal_copied")); } catch(err) { prompt(tx("cal_copy"), calUrl); }
-});
-/* The hand-off page: opened in Safari from the iPhone home-screen app. Needs no login and stores nothing. */
-function calPage(){
-  const c = unpackCal(location.hash.slice(5));
-  if (c && LANGS[c.l]) setLang(c.l);
-  $("#calpage").innerHTML = `<div class="logo">${I.cal}</div><h1>${tx("cal_title")}</h1>` + (c
-    ? `<p>${tx("cal_sub", {x:pl(c.e.length, "cal_n")})}</p>${calMain(c.e)}<div class="card cal-list">${c.e.map(e => `<div class="cal-row">${calRow(e)}</div>`).join("")}</div>${CAL === "apple" ? `<p class="cal-hint">${tx("cal_back")}</p>` : ""}`
-    : `<p>${tx("cal_bad")}</p>`);
-  show("calpage");
+async function ics(list){
+  const st = d => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  const ev = list.map(s => ["BEGIN:VEVENT", `UID:${s.date}-${s.start_time.replace(":","")}@my-shifts`, `DTSTAMP:${st(new Date())}`,
+    `DTSTART:${st(s.a)}`, `DTEND:${st(s.b)}`, `SUMMARY:${tx("ics_title", {u:trim(s.shift_name)})}`,
+    "BEGIN:VALARM","TRIGGER:-PT90M","ACTION:DISPLAY","DESCRIPTION:" + tx("ics_alarm"),"END:VALARM","END:VEVENT"].join("\r\n"));
+  const text = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//my-shifts//HE\r\n" + ev.join("\r\n") + "\r\nEND:VCALENDAR\r\n";
+  const file = new File([text], "shifts.ics", {type:"text/calendar"});
+  try { if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:tx("shifts")}); return; } } catch(e) { if (e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = "shifts.ics"; document.body.appendChild(a); a.click(); a.remove();
+  toast(tx("ics_saved"));
 }
 
 /* ================= SCHEDULE ================= */
