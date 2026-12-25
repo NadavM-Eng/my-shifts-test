@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="משמרות">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json" id="mf">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>המשמרות שלי</title>
@@ -18,6 +18,8 @@
 if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
 document.documentElement.setAttribute("data-theme",t);
 var m=document.getElementById("tc");if(m)m.content=t==="dark"?"#181c21":"#ecf0f2";
+/* Android colours the bottom system bar of an installed app from the manifest, not from the page, so each look has its own manifest (same id = same app) */
+var f=document.getElementById("mf");if(f&&t==="dark")f.href="manifest-dark.json";
 var l=null;try{l=localStorage.getItem(p+"lang")}catch(e){}if(l!=="he"&&l!=="ru"&&l!=="ar"){l="he";var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<ls.length;i++){var c=String(ls[i]||"").toLowerCase().slice(0,2);if(c==="iw")c="he";if(c==="he"||c==="ru"||c==="ar"){l=c;break}}}
 document.documentElement.lang=l;document.documentElement.dir=l==="ru"?"ltr":"rtl";})();
 </script>
@@ -509,6 +511,12 @@ html[lang=ru] .types button{font-size:var(--t-xs);letter-spacing:-.1px}
 .dock .wk .t{min-width:96px}
 .dock .seg button{min-height:38px}
 html[lang=ru] .dock .seg svg{display:none}
+/* narrow phones: the next shift stays on one line, whatever the day */
+.next .l2{font-size:min(21px,5.2vw)}
+html[lang=ar] .next .l2{font-size:min(21px,4.9vw)}
+.status-line.warn{text-align:start}
+.status-line.warn .go{flex:none;white-space:nowrap}
+html[lang=ru] .types{grid-template-columns:repeat(4,auto)}
 @media(max-width:374px){.dock .seg svg{display:none}}
 @media(max-width:340px){.dock .seg button{padding:0 8px;font-size:var(--t-xs)}.dock .nb{width:38px}}
 .dock .days{margin:0 0 6px;padding:0;background:none;box-shadow:none;border-radius:0}
@@ -935,6 +943,7 @@ let theme = document.documentElement.getAttribute("data-theme") || "light";
 function applyTheme(t){
   theme = t; document.documentElement.setAttribute("data-theme", t);
   $("#tc").setAttribute("content", BAR[t]);
+  const mf = t === "dark" ? "manifest-dark.json" : "manifest.json"; if ($("#mf").getAttribute("href") !== mf) $("#mf").setAttribute("href", mf);
   $("#themeBtn").innerHTML = t === "dark" ? I.sun : I.moon;
   $("#themeBtn").setAttribute("aria-label", tx(t === "dark" ? "to_light" : "to_dark"));
 }
@@ -1097,7 +1106,7 @@ function renderHome(){
     $("#nextBox").innerHTML = `<section class="next">
       <div class="l1"><span>${live ? tx("on_shift_now") : tx("next_shift") + (rd ? " · " + rd : "")}</span><span class="left">${live ? tx("ends_in", {x:until(n.b - now)}) : tx("in_x", {x:until(n.a - now)})}</span></div>
       <div class="relay ${relay ? "" : "solo"}">${relay ? hl(tx("before"), ho.prev) : ""}
-      <div class="rme ${n.per}"><div class="l2"><span>${DN[n.a.getDay()]} ${dm(n.date)}</span><span class="ltr">${esc(n.start_time)}–${esc(n.end_time)}</span></div>
+      <div class="rme ${n.per}"><div class="l2"><span>${(LANG === "ru" ? DL : DN)[n.a.getDay()]} ${dm(n.date)}</span><span class="ltr">${esc(n.start_time)}–${esc(n.end_time)}</span></div>
       <div class="l3"><bdi>${esc(trim(n.shift_name))}</bdi> · ${PER[n.per]} · ${pl(n.h, "hours_n")}</div></div>
       ${relay ? hl(tx("after"), ho.next) : ""}</div>
       <div class="acts">${live ? "<span></span>" : `<button class="tlink" data-rep="0">${I.swap}${tx("need_rep")}</button>`}<button class="tlink" data-day="${n.date}" data-hrs="${esc(n.start_time)}-${esc(n.end_time)}">${tx("who_else")}</button></div></section>`;
