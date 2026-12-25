@@ -1248,9 +1248,9 @@ function fitGrid(){
   const g = $("#gridbox"); if (!g || $("#v-sched").hidden) return;
   g.style.height = Math.max(200, $("#v-sched .dock").getBoundingClientRect().top - g.getBoundingClientRect().top - window.scrollY) + "px";
 }
-/* Day view: swipe left = next day, swipe right = previous day (in Hebrew the day strip moves the same way as the finger). Past the edge of the week it continues into the next one. */
+/* Day view: pages turn like a book in the reading direction. Hebrew/Arabic: swipe right = next day; Russian: swipe left = next day. Past the edge of the week it continues into the next one. */
 function moveDay(dx){
-  const step = dx < 0 ? 1 : -1;
+  const step = (dx > 0) === (document.documentElement.dir === "rtl") ? 1 : -1;
   let d = sDay + step;
   if (d < 0 || d > 6){ const w = weeks[weeks.indexOf(sWeek) + step]; if (!w) return; sWeek = w; d = (d + 7) % 7; }
   sDay = d; renderSched();
