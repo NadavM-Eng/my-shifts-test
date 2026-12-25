@@ -490,6 +490,41 @@ textarea,input[type=date]{border:0;border-radius:12px;background:var(--soft)}
 html[lang=ru] .types button{font-size:var(--t-xs);letter-spacing:-.1px}
 /* hours are left-to-right islands, so "start" inside them means left: keep them under the name in Hebrew and Arabic */
 [dir=rtl] .g .p small.ltr,[dir=rtl] .g .side .ph{text-align:right}
+
+/* the dock: week, date, view and day pickers sit right above the navigation bar, within thumb reach.
+   --dock is its measured height (0 on screens without one), so content, toasts and the send button stay clear of it */
+.dock{position:fixed;inset:auto 0 calc(var(--nav) + var(--sb)) 0;z-index:25;background:var(--page);border-top:1px solid var(--line)}
+[data-theme=light] .dock{border-top-color:#dfe5e8}
+.dock>div{max-width:640px;margin:0 auto;padding:6px 16px}
+.dock .ctl{padding:0}
+.dock .nb{width:44px;height:44px}
+.dock .wk{margin-inline-start:-13px}
+.dock .wk .t{min-width:96px}
+.dock .seg button{min-height:38px}
+html[lang=ru] .dock .seg svg{display:none}
+@media(max-width:374px){.dock .seg svg{display:none}}
+@media(max-width:340px){.dock .seg button{padding:0 8px;font-size:var(--t-xs)}.dock .nb{width:38px}}
+.dock .days{margin:0 0 6px;padding:0;background:none;box-shadow:none;border-radius:0}
+.dock .days button{min-height:50px}
+body.docked nav.tabs{border-top-color:transparent}
+body.docked:not(.wide){touch-action:pan-y pinch-zoom} /* sideways swipes belong to the app, not to the browser's back gesture */
+body.docked .wrap{padding-bottom:calc(var(--nav) + var(--sb) + var(--dock,0px) + 16px)}
+body.docked .send.sticky{bottom:calc(var(--nav) + var(--sb) + var(--dock,0px))}
+body.docked .toast{bottom:calc(var(--nav) + var(--sb) + var(--dock,0px) + 14px)}
+#v-sched .search{margin-top:4px}
+#v-avail .ast{margin-top:4px}
+/* two shifts on one day = two dots */
+.days i{position:static;display:block}
+.days .dots{position:absolute;top:6px;inset-inline-end:6px;display:grid;gap:3px}
+.days button[aria-pressed=true] .dots{opacity:1}
+.days button[aria-pressed=true] i{background:#b5f2cf}
+.g thead th.mine span::before{content:none}
+.g thead th .dots{display:inline-flex;gap:3px;margin-inline-end:4px;vertical-align:middle}
+.g thead th .dots i{width:6px;height:6px;border-radius:50%;background:var(--me-line)}
+/* week table: edge to edge, from the search box down to the dock */
+body.wide .wrap{max-width:none}
+body.wide.docked .wrap{padding-bottom:0}
+.gridbox{margin:8px -16px 0;width:calc(100% + 32px);border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -528,6 +563,14 @@ html[lang=ru] .types button{font-size:var(--t-xs);letter-spacing:-.1px}
     </section>
 
     <section id="v-sched" hidden>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" data-t-ph="search_ph" placeholder="חיפוש עובד או ניידת" autocomplete="off" enterkeyhint="search">
+        <button class="x" id="qx" data-t-aria="clear_search" aria-label="ניקוי חיפוש" hidden>✕</button>
+      </div>
+      <div id="schedOut"></div>
+      <div class="dock"><div>
+      <div class="days" id="days"></div>
       <div class="ctl">
         <div class="wk">
           <button class="nb" id="wPrev" data-t-aria="prev_week" aria-label="שבוע קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -539,16 +582,13 @@ html[lang=ru] .types button{font-size:var(--t-xs);letter-spacing:-.1px}
           <button data-mode="week" aria-pressed="false" data-t="week">שבוע</button>
         </div>
       </div>
-      <div class="days" id="days"></div>
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" data-t-ph="search_ph" placeholder="חיפוש עובד או ניידת" autocomplete="off" enterkeyhint="search">
-        <button class="x" id="qx" data-t-aria="clear_search" aria-label="ניקוי חיפוש" hidden>✕</button>
-      </div>
-      <div id="schedOut"></div>
+      </div></div>
     </section>
 
     <section id="v-avail" hidden>
+      <div id="aStatus"></div>
+      <div id="aBody"></div>
+      <div class="dock"><div>
       <div class="ctl">
         <div class="wk">
           <button class="nb" id="aPrev" data-t-aria="prev_week" aria-label="שבוע קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -560,8 +600,7 @@ html[lang=ru] .types button{font-size:var(--t-xs);letter-spacing:-.1px}
           <button data-av="list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span data-t="list">רשימה</span></button>
         </div>
       </div>
-      <div id="aStatus"></div>
-      <div id="aBody"></div>
+      </div></div>
     </section>
 
     <section id="v-leave" hidden>
@@ -973,6 +1012,7 @@ function setView(v){
   window.scrollTo(0, 0);
   if (v === "sched") renderSched();
   if (v === "avail" && A) renderAvail();
+  fitDock();
 }
 function go(v){
   v = valid(v);
@@ -1151,11 +1191,13 @@ function renderSched(){
   const {dates, groups} = buildWeek(), today = ymd(new Date());
   $("#wTitle").innerHTML = dRange(dates[0], dates[6]);
   const wi = weeks.indexOf(sWeek); $("#wPrev").disabled = wi <= 0; $("#wNext").disabled = wi >= weeks.length-1;
-  const mine = new Set(); groups.forEach(g => g.rows.forEach(r => r.cells.forEach((c,i) => c.people.some(p => p.me) && mine.add(i))));
+  const mine = new Map(); groups.forEach(g => g.rows.forEach(r => r.cells.forEach((c,i) => c.people.forEach(p => { if (p.me) mine.set(i, (mine.get(i) || 0) + 1); }))));
+  const dots = i => mine.has(i) ? `<span class="dots">${"<i></i>".repeat(mine.get(i))}</span>` : "";
   $("#days").hidden = sMode !== "day";
-  $("#days").innerHTML = dates.map((d,i) => `<button data-i="${i}" aria-pressed="${i === sDay}" class="${d === today ? "today" : ""}" aria-label="${DN[i]} ${dm(d)}${mine.has(i) ? tx("you_have_shift") : ""}">${mine.has(i) ? "<i></i>" : ""}<span>${DL[i]}</span><b>${pd(d).getDate()}</b></button>`).join("");
+  $("#days").innerHTML = dates.map((d,i) => `<button data-i="${i}" aria-pressed="${i === sDay}" class="${d === today ? "today" : ""}" aria-label="${DN[i]} ${dm(d)}${mine.has(i) ? tx("you_have_shift") : ""}">${dots(i)}<span>${DL[i]}</span><b>${pd(d).getDate()}</b></button>`).join("");
   $$("#days button").forEach(b => b.onclick = () => { sDay = +b.dataset.i; renderSched(); });
   const qm = p => q && p.name.includes(q);
+  fitDock();
 
   if (sMode === "day"){
     const html = groups.map(g => {
@@ -1174,7 +1216,7 @@ function renderSched(){
     $("#schedOut").innerHTML = `<div class="units">${html || `<div class="card empty">${q ? tx("no_results") : tx("no_shifts_day")}</div>`}</div>`;
     if (focusMe){ focusMe = false; const m = $("#schedOut .slot.me"); if (m) setTimeout(() => m.scrollIntoView({block:"center", behavior:"smooth"}), 60); }
   } else {
-    let h = `<div class="gridbox" id="gridbox"><table class="g"><thead><tr><th class="side"></th>${dates.map((d,i) => `<th class="${d === today ? "today" : ""} ${mine.has(i) ? "mine" : ""}"><span>${DN[i]}</span><b>${dm(d)}</b></th>`).join("")}</tr></thead><tbody>`;
+    let h = `<div class="gridbox" id="gridbox"><table class="g"><thead><tr><th class="side"></th>${dates.map((d,i) => `<th class="${d === today ? "today" : ""} ${mine.has(i) ? "mine" : ""}"><span>${dots(i)}${DN[i]}</span><b>${dm(d)}</b></th>`).join("")}</tr></thead><tbody>`;
     groups.forEach(g => {
       let rows = g.rows.filter(r => r.cells.some(c => c.open));
       if (g.handover) rows = rows.filter(r => r.cells.some(c => c.people.length));
@@ -1196,12 +1238,39 @@ function renderSched(){
     if (!store.get(K.tip)){ store.set(K.tip, "1"); setTimeout(() => toast(tx("tip_names")), 400); }
   }
 }
+function fitDock(){
+  const d = $("main > section:not([hidden]) .dock");
+  document.body.classList.toggle("docked", !!d);
+  document.documentElement.style.setProperty("--dock", (d ? d.offsetHeight : 0) + "px");
+}
 function fitGrid(){
   const g = $("#gridbox"); if (!g || $("#v-sched").hidden) return;
-  const navH = $("#tabs").getBoundingClientRect().height;
-  g.style.height = Math.max(260, window.innerHeight - g.getBoundingClientRect().top - navH - 12) + "px";
+  g.style.height = Math.max(200, $("#v-sched .dock").getBoundingClientRect().top - g.getBoundingClientRect().top - window.scrollY) + "px";
 }
-addEventListener("resize", () => { if (view === "sched" && sMode === "week") fitGrid(); });
+/* Day view: swipe left = next day, swipe right = previous day (in Hebrew the day strip moves the same way as the finger). Past the edge of the week it continues into the next one. */
+function moveDay(dx){
+  const step = dx < 0 ? 1 : -1;
+  let d = sDay + step;
+  if (d < 0 || d > 6){ const w = weeks[weeks.indexOf(sWeek) + step]; if (!w) return; sWeek = w; d = (d + 7) % 7; }
+  sDay = d; renderSched();
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
+    $("#schedOut").animate([{transform:`translateX(${dx < 0 ? 48 : -48}px)`, opacity:.2}, {transform:"none", opacity:1}], {duration:180, easing:"ease-out"});
+}
+let swipe = null;
+addEventListener("touchstart", e => {
+  swipe = null;
+  if (view !== "sched" || sMode !== "day" || sheetOpen || !D || e.touches.length !== 1 || !e.target.closest || !e.target.closest("body") || e.target.closest(".top,.tabs,input,.sheet,.setup")) return;
+  swipe = {x:e.touches[0].clientX, y:e.touches[0].clientY, t:e.timeStamp};
+}, {passive:true});
+addEventListener("touchmove", e => { if (e.touches.length > 1) swipe = null; }, {passive:true});
+addEventListener("touchcancel", () => { swipe = null; }, {passive:true});
+addEventListener("touchend", e => {
+  if (!swipe) return;
+  const c = e.changedTouches[0], dx = c.clientX - swipe.x, dy = c.clientY - swipe.y, ms = e.timeStamp - swipe.t; swipe = null;
+  if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.6 || ms > 800) return;
+  moveDay(dx);
+}, {passive:true});
+addEventListener("resize", () => { fitDock(); if (view === "sched" && sMode === "week") fitGrid(); });
 
 /* ================= CONTACT SHEET ================= */
 let sheetOpen = false;
