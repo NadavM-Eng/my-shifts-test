@@ -426,9 +426,8 @@ nav.tabs .pip{box-shadow:0 0 0 2px var(--page)}
 .stats.prog{grid-template-columns:auto repeat(4,minmax(0,1fr));padding-bottom:8px;align-items:center}
 .stats.prog>div:nth-child(n+6){padding-block:5px;font-weight:600}
 .stats.prog>.k{text-align:start;padding-inline:12px 4px;font-size:var(--t-sm);color:var(--ink2);font-weight:500}
-.stats.prog>.k.tot{align-self:start;padding-top:16px}
-.stats.prog>div:nth-child(n+11){color:var(--pri-ink)}
-.wkleft{margin:12px 2px 0;font-size:var(--t-sm);font-weight:500}
+.stats.prog>.k1st{align-self:start;padding-top:16px}
+.stats.prog>div:nth-child(-n+5),.stats.prog>div:nth-child(-n+5) b{color:var(--pri-ink)}
 
 /* schedule */
 .seg{border:0;background:var(--bg);box-shadow:var(--lift);padding:3px}
@@ -749,8 +748,7 @@ he: {
   no_upcoming:"אין משמרות קרובות", no_upcoming_sub:"כשהסידור הבא יפורסם, המשמרות יופיעו כאן.",
   no_more:"אין עוד משמרות בסידור שפורסם", ics_all:"הוספת כל המשמרות ליומן", past_n:"משמרות קודמות ({n})",
   m_title:"סיכום חודשי", m_sub:"לפי הסידור, לא לפי שעון הנוכחות", m_from:" · הסידור זמין מ-{d}",
-  prev_month:"חודש קודם", next_month:"חודש הבא", st_shifts:"משמרות", st_hours:"שעות", st_nights:"לילות", st_total:"סה״כ", st_done:"בוצעו", st_left:"נותרו", wk_left:"השבוע נותרו: {s} · {h}", wk_none:"לא נותרו משמרות השבוע",
-  shifts_n:{one:"משמרת אחת", two:"שתי משמרות", other:"{n} משמרות"}, st_wknd:"שישי-שבת",
+  prev_month:"חודש קודם", next_month:"חודש הבא", st_shifts:"משמרות", st_hours:"שעות", st_nights:"לילות", st_total:"סה״כ", st_done:"בוצעו", st_left:"נותרו", st_wknd:"שישי-שבת",
   ics_title:"משמרת – {u}", ics_alarm:"משמרת בעוד שעה וחצי", ics_saved:"נשמר קובץ יומן – פתיחה שלו תוסיף את המשמרות",
   other:"אחר", you_have_shift:" – יש לך משמרת", me_tag:" (אני)", no_results:"לא נמצאו תוצאות", no_shifts_day:"אין משמרות ביום הזה",
   tip_names:"טיפ: הקשה על שם מציגה טלפון וכתובת",
@@ -804,8 +802,7 @@ ru: {
   no_upcoming:"Ближайших смен нет", no_upcoming_sub:"Смены появятся здесь, когда опубликуют следующий график.",
   no_more:"В опубликованном графике больше нет смен", ics_all:"Добавить все смены в календарь", past_n:"Прошлые смены ({n})",
   m_title:"Итоги месяца", m_sub:"По графику, а не по учёту рабочего времени", m_from:" · график доступен с {d}",
-  prev_month:"Предыдущий месяц", next_month:"Следующий месяц", st_shifts:"Смены", st_hours:"Часы", st_nights:"Ночи", st_total:"Всего", st_done:"Прошло", st_left:"Осталось", wk_left:"На этой неделе осталось: {s} · {h}", wk_none:"На этой неделе смен не осталось",
-  shifts_n:{one:"{n} смена", few:"{n} смены", many:"{n} смен", other:"{n} смены"}, st_wknd:"Пт–Сб",
+  prev_month:"Предыдущий месяц", next_month:"Следующий месяц", st_shifts:"Смены", st_hours:"Часы", st_nights:"Ночи", st_total:"Всего", st_done:"Прошло", st_left:"Осталось", st_wknd:"Пт–Сб",
   ics_title:"Смена – {u}", ics_alarm:"Смена через полтора часа", ics_saved:"Файл календаря сохранён — откройте его, чтобы добавить смены",
   other:"Другое", you_have_shift:" — у вас смена", me_tag:" (я)", no_results:"Ничего не найдено", no_shifts_day:"В этот день смен нет",
   tip_names:"Совет: нажмите на имя, чтобы увидеть телефон и адрес",
@@ -860,8 +857,7 @@ ar: {
   no_upcoming:"لا توجد مناوبات قريبة", no_upcoming_sub:"ستظهر المناوبات هنا عند نشر الجدول القادم.",
   no_more:"لا توجد مناوبات أخرى في الجدول المنشور", ics_all:"إضافة كل المناوبات إلى التقويم", past_n:"المناوبات السابقة ({n})",
   m_title:"ملخص الشهر", m_sub:"حسب الجدول، وليس حسب نظام الحضور", m_from:" · الجدول متاح من {d}",
-  prev_month:"الشهر السابق", next_month:"الشهر التالي", st_shifts:"مناوبات", st_hours:"ساعات", st_nights:"ليالٍ", st_total:"المجموع", st_done:"انتهت", st_left:"المتبقي", wk_left:"المتبقي هذا الأسبوع: {s} · {h}", wk_none:"لا مناوبات متبقية هذا الأسبوع",
-  shifts_n:{zero:"{n} مناوبة", one:"مناوبة واحدة", two:"مناوبتان", few:"{n} مناوبات", many:"{n} مناوبة", other:"{n} مناوبة"}, st_wknd:"جمعة-سبت",
+  prev_month:"الشهر السابق", next_month:"الشهر التالي", st_shifts:"مناوبات", st_hours:"ساعات", st_nights:"ليالٍ", st_total:"المجموع", st_done:"انتهت", st_left:"المتبقي", st_wknd:"جمعة-سبت",
   ics_title:"مناوبة – {u}", ics_alarm:"المناوبة بعد ساعة ونصف", ics_saved:"تم حفظ ملف التقويم — افتحه لإضافة المناوبات",
   other:"أخرى", you_have_shift:" — لديك مناوبة", me_tag:" (أنا)", no_results:"لا توجد نتائج", no_shifts_day:"لا توجد مناوبات في هذا اليوم",
   tip_names:"نصيحة: اضغط على الاسم لعرض الهاتف والعنوان",
@@ -1135,18 +1131,16 @@ function renderMonth(){
   const list = all.filter(s => s.date.slice(0,7) === mMonth);
   const sum = a => a.reduce((t,s) => t + s.h, 0);
   const count = l => [l.length, fmtH(sum(l)), l.filter(s => s.per === "night").length, l.filter(s => s.a.getDay() >= 5).length];
-  const heads = ["st_shifts", "st_hours", "st_nights", "st_wknd"].map(k => tx(k)), total = count(list);
+  const heads = ["st_shifts", "st_hours", "st_nights", "st_wknd"].map(k => tx(k)), left = list.filter(s => s.b > now);
   /* This month only: what has ended and what is still ahead. A shift counts as done once it ends, so the one you're on is still "left". */
   const isCur = mMonth === cur, row = (k, l) => `<div class="k">${tx(k)}</div>` + count(l).map(v => `<div>${v}</div>`).join("");
-  const ws = sunday(now), wkLeft = all.filter(s => s.b > now && s.date >= ws && s.date <= addDays(ws, 6));
   const first = weeks[0];
   const partial = first && first > `${mMonth}-01`;
   box.innerHTML = `<div class="card"><div class="mhead"><div class="mt"><b>${tx("m_title")}</b><span>${tx("m_sub")}${partial ? tx("m_from", {d:dm(first)}) : ""}</span></div><div class="mnav">
       <button class="nb" id="mPrev" aria-label="${tx("prev_month")}" ${i <= 0 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
       <span>${MONTHS[m-1]} ${y}</span>
       <button class="nb" id="mNext" aria-label="${tx("next_month")}" ${i >= months.length-1 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div></div>
-    <div class="stats ${isCur ? "prog" : ""}">${isCur ? `<div class="k tot">${tx("st_total")}</div>` : ""}${total.map((v, j) => `<div><b>${v}</b><span>${heads[j]}</span></div>`).join("")}${isCur ? row("st_done", list.filter(s => s.b <= now)) + row("st_left", list.filter(s => s.b > now)) : ""}</div>
-    ${isCur ? `<p class="wkleft">${wkLeft.length ? tx("wk_left", {s:pl(wkLeft.length, "shifts_n"), h:pl(Math.round(sum(wkLeft) * 10) / 10, "hours_n")}) : tx("wk_none")}</p>` : ""}</div>`;
+    <div class="stats ${isCur ? "prog" : ""}">${isCur ? `<div class="k k1st">${tx("st_left")}</div>` : ""}${count(isCur ? left : list).map((v, j) => `<div><b>${v}</b><span>${heads[j]}</span></div>`).join("")}${isCur ? row("st_done", list.filter(s => s.b <= now)) + row("st_total", list) : ""}</div></div>`;
   $("#mPrev").onclick = () => { mMonth = months[i-1]; renderMonth(); };
   $("#mNext").onclick = () => { mMonth = months[i+1]; renderMonth(); };
 }
