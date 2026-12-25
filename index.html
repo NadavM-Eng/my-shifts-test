@@ -498,7 +498,8 @@ html[lang=ru] .types button{font-size:var(--t-xs);letter-spacing:-.1px}
 .dock>div{max-width:640px;margin:0 auto;padding:6px 16px}
 .dock .ctl{padding:0}
 .dock .nb{width:44px;height:44px}
-.dock .wk{margin-inline-start:-13px}
+.dock .wk{margin-inline:auto -13px}
+.dock .seg{margin-inline-start:0}
 .dock .wk .t{min-width:96px}
 .dock .seg button{min-height:38px}
 html[lang=ru] .dock .seg svg{display:none}
@@ -572,14 +573,14 @@ body.wide.docked .wrap{padding-bottom:0}
       <div class="dock"><div>
       <div class="days" id="days"></div>
       <div class="ctl">
+        <div class="seg" role="group" data-t-aria="view" aria-label="תצוגה">
+          <button data-mode="day" aria-pressed="true" data-t="day">יום</button>
+          <button data-mode="week" aria-pressed="false" data-t="week">שבוע</button>
+        </div>
         <div class="wk">
           <button class="nb" id="wPrev" data-t-aria="prev_week" aria-label="שבוע קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="t" id="wTitle"></div>
           <button class="nb" id="wNext" data-t-aria="next_week" aria-label="שבוע הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-        </div>
-        <div class="seg" role="group" data-t-aria="view" aria-label="תצוגה">
-          <button data-mode="day" aria-pressed="true" data-t="day">יום</button>
-          <button data-mode="week" aria-pressed="false" data-t="week">שבוע</button>
         </div>
       </div>
       </div></div>
@@ -590,14 +591,14 @@ body.wide.docked .wrap{padding-bottom:0}
       <div id="aBody"></div>
       <div class="dock"><div>
       <div class="ctl">
+        <div class="seg" role="group" data-t-aria="view" aria-label="תצוגה">
+          <button data-av="grid" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17M3.5 15h17M9.5 3.5v17M15 3.5v17"/></svg><span data-t="table">טבלה</span></button>
+          <button data-av="list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span data-t="list">רשימה</span></button>
+        </div>
         <div class="wk">
           <button class="nb" id="aPrev" data-t-aria="prev_week" aria-label="שבוע קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="t" id="aTitle"></div>
           <button class="nb" id="aNext" data-t-aria="next_week" aria-label="שבוע הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-        </div>
-        <div class="seg" role="group" data-t-aria="view" aria-label="תצוגה">
-          <button data-av="grid" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17M3.5 15h17M9.5 3.5v17M15 3.5v17"/></svg><span data-t="table">טבלה</span></button>
-          <button data-av="list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span data-t="list">רשימה</span></button>
         </div>
       </div>
       </div></div>
