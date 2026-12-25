@@ -517,6 +517,22 @@ body.docked .send.sticky{bottom:calc(var(--nav) + var(--sb) + var(--dock,0px))}
 body.docked .toast{bottom:calc(var(--nav) + var(--sb) + var(--dock,0px) + 14px)}
 #v-sched .search{margin-top:4px}
 #v-avail .ast{margin-top:4px}
+/* availability: each shift has its own row, and the whole form sinks to the thumb */
+#v-avail{display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:-16px;min-height:calc(100vh - var(--top) - var(--st) - var(--nav) - var(--sb) - var(--dock,0px));min-height:calc(100dvh - var(--top) - var(--st) - var(--nav) - var(--sb) - var(--dock,0px))}
+#aBody>:last-child:not(.send){margin-bottom:16px}
+#aBody>.card{padding:12px 8px 8px;margin-top:8px}
+#aBody .ahint{padding-inline:4px}
+table.ag{margin:0;width:100%;border-spacing:4px 0}
+.ag thead th:first-child{width:auto}
+.ag .dh{height:52px}
+.ag .dh b{font-size:var(--t-lg)}
+.ag .rh{height:36px;margin:10px 0 5px;padding-inline:12px;border-radius:10px;font-size:var(--t-md);background:var(--soft)}
+.ag .rh.morning{background:var(--m-t);color:var(--m-i)}
+.ag .rh.afternoon,.ag .rh.mid{background:var(--a-t);color:var(--a-i)}
+.ag .rh.night{background:var(--n-t);color:var(--n-i)}
+.ag .ac,.ag .na{height:clamp(46px,calc((100vh - 625px)/3),64px)}
+.ag .ac{font-size:22px}
+.ag button:disabled{opacity:.6}
 /* two shifts on one day = two dots */
 .days i{position:static;display:block}
 .days .dots{position:absolute;top:6px;inset-inline-end:6px;display:grid;gap:3px}
@@ -1195,16 +1211,18 @@ function buildWeek(){
   });
   return {dates, groups:[...groups.values()].map(g => ({...g, rows:[...g.rows.values()].sort((a,b) => PER_ORDER.indexOf(a.per) - PER_ORDER.indexOf(b.per) || a.start.localeCompare(b.start))}))};
 }
+/* Rewrites an element only when its content really changed, so moving between days leaves the bottom bars untouched */
+function setHTML(el, html){ if (el._html === html) return false; el._html = html; el.innerHTML = html; return true; }
 function renderSched(){
   if (!D) return;
   const {dates, groups} = buildWeek(), today = ymd(new Date());
-  $("#wTitle").innerHTML = dRange(dates[0], dates[6]);
+  setHTML($("#wTitle"), dRange(dates[0], dates[6]));
   const wi = weeks.indexOf(sWeek); $("#wPrev").disabled = wi <= 0; $("#wNext").disabled = wi >= weeks.length-1;
   const mine = new Map(); groups.forEach(g => g.rows.forEach(r => r.cells.forEach((c,i) => c.people.forEach(p => { if (p.me) mine.set(i, (mine.get(i) || 0) + 1); }))));
   const dots = i => mine.has(i) ? `<span class="dots">${"<i></i>".repeat(mine.get(i))}</span>` : "";
   $("#days").hidden = sMode !== "day";
-  $("#days").innerHTML = dates.map((d,i) => `<button data-i="${i}" aria-pressed="${i === sDay}" class="${d === today ? "today" : ""}" aria-label="${DN[i]} ${dm(d)}${mine.has(i) ? tx("you_have_shift") : ""}">${dots(i)}<span>${DL[i]}</span><b>${pd(d).getDate()}</b></button>`).join("");
-  $$("#days button").forEach(b => b.onclick = () => { sDay = +b.dataset.i; renderSched(); });
+  const fresh = setHTML($("#days"), dates.map((d,i) => `<button data-i="${i}" class="${d === today ? "today" : ""}" aria-label="${DN[i]} ${dm(d)}${mine.has(i) ? tx("you_have_shift") : ""}">${dots(i)}<span>${DL[i]}</span><b>${pd(d).getDate()}</b></button>`).join(""));
+  $$("#days button").forEach((b,i) => { b.setAttribute("aria-pressed", i === sDay); if (fresh) b.onclick = () => { sDay = i; renderSched(); }; });
   const qm = p => q && p.name.includes(q);
   fitDock();
 
@@ -1261,7 +1279,8 @@ function centerShift(key){
 function fitDock(){
   const d = $("main > section:not([hidden]) .dock");
   document.body.classList.toggle("docked", !!d);
-  document.documentElement.style.setProperty("--dock", (d ? d.offsetHeight : 0) + "px");
+  const h = (d ? d.offsetHeight : 0) + "px", s = document.documentElement.style;
+  if (s.getPropertyValue("--dock") !== h) s.setProperty("--dock", h);
 }
 function fitGrid(){
   const g = $("#gridbox"); if (!g || $("#v-sched").hidden) return;
@@ -1437,8 +1456,8 @@ function renderAvail(){
     lines.sort((a,b) => PER_ORDER.indexOf(a.per) - PER_ORDER.indexOf(b.per));
     const days = weekDates(aWeek);
     body = `<div class="card">` + (open ? `<p class="ahint">${tx("av_hint")}</p>` : "") +
-      `<table class="ag"><thead><tr><th></th>${days.map(d => { const w = pd(d).getDay(); return `<th><button class="dh ${w >= 5 ? "we" : ""}" data-d="${d}" ${dis} aria-label="${tx("all_day", {d:DN[w]})}">${DL[w]}<b>${pd(d).getDate()}</b></button></th>`; }).join("")}</tr></thead><tbody>` +
-      lines.map(l => `<tr><th><button class="rh" data-line="${esc(l.id)}" ${dis}><span class="dot ${l.per}"></span>${esc(l.label)}</button></th>` + days.map(d => {
+      `<table class="ag"><thead><tr>${days.map(d => { const w = pd(d).getDay(); return `<th><button class="dh ${w >= 5 ? "we" : ""}" data-d="${d}" ${dis} aria-label="${tx("all_day", {d:DN[w]})}">${DL[w]}<b>${pd(d).getDate()}</b></button></th>`; }).join("")}</tr></thead><tbody>` +
+      lines.map(l => `<tr><th colspan="7" scope="rowgroup"><button class="rh ${l.per}" data-line="${esc(l.id)}" ${dis}><span class="dot ${l.per}"></span>${esc(l.label)}</button></th></tr><tr>` + days.map(d => {
         const r = rows.find(x => x.d === d), o = r && r.opts.find(x => x.per + "|" + x.label === l.id);
         if (!o) return `<td><span class="na">–</span></td>`;
         return `<td><button class="ac" data-k="${esc(d + "|" + o.key)}" data-line="${esc(l.id)}" ${dis} aria-label="${DN[pd(d).getDay()]} ${esc(l.label)}"></button></td>`;
@@ -1452,7 +1471,7 @@ function renderAvail(){
   const showNote = noteOpen || aNote;
   body += showNote ? `<label class="l" for="aNote">${tx("note_mgr")}</label><textarea id="aNote" ${dis} placeholder="${tx("note_ph")}"></textarea>`
     : open ? `<button class="tlink" id="noteBtn" style="margin-top:6px">${tx("note_add")}</button>` : "";
-  if (open && rows.length) body += `<div class="send ${aView === "list" ? "sticky" : ""}"><div class="st" id="aSt"></div><button class="btn" id="aSend">${submitted ? tx("av_update") : tx("av_send")}</button></div>`;
+  if (open && rows.length) body += `<div class="send sticky"><div class="st" id="aSt"></div><button class="btn" id="aSend">${submitted ? tx("av_update") : tx("av_send")}</button></div>`;
   $("#aBody").innerHTML = body;
 
   if ($("#aNote")){ $("#aNote").value = aNote; $("#aNote").oninput = e => aNote = e.target.value; }
