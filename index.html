@@ -423,11 +423,12 @@ nav.tabs .pip{box-shadow:0 0 0 2px var(--page)}
 .stats{margin:14px 0 0;border:0;background:var(--soft);border-radius:14px}
 .stats div{padding:12px 2px 10px}
 .stats div+div{border:0}
-.stats.prog{grid-template-columns:auto repeat(4,minmax(0,1fr));padding-bottom:8px;align-items:center}
-.stats.prog>div:nth-child(n+6){padding-block:5px;font-weight:600}
-.stats.prog>.k{text-align:start;padding-inline:12px 4px;font-size:var(--t-sm);color:var(--ink2);font-weight:500}
+.stats.prog{grid-template-columns:min-content minmax(0,1fr) minmax(0,1.45fr) minmax(0,.85fr) minmax(0,1.1fr);align-items:center}
+.stats.prog>.k{text-align:start;padding-inline:12px 4px;font-size:var(--t-sm);line-height:1.35;color:var(--ink2);font-weight:500}
 .stats.prog>.k1st{align-self:start;padding-top:16px}
-.stats.prog>div:nth-child(-n+5),.stats.prog>div:nth-child(-n+5) b{color:var(--pri-ink)}
+.stats.prog>.pr{padding-inline:0;font-size:var(--t-sm);font-weight:600;white-space:nowrap}
+.stats.prog i{font-style:normal;color:var(--ink3);margin:0 2px}
+.stats.prog .lf{color:var(--pri-ink);font-weight:600}
 
 /* schedule */
 .seg{border:0;background:var(--bg);box-shadow:var(--lift);padding:3px}
@@ -1131,16 +1132,18 @@ function renderMonth(){
   const list = all.filter(s => s.date.slice(0,7) === mMonth);
   const sum = a => a.reduce((t,s) => t + s.h, 0);
   const count = l => [l.length, fmtH(sum(l)), l.filter(s => s.per === "night").length, l.filter(s => s.a.getDay() >= 5).length];
-  const heads = ["st_shifts", "st_hours", "st_nights", "st_wknd"].map(k => tx(k)), left = list.filter(s => s.b > now);
+  const heads = ["st_shifts", "st_hours", "st_nights", "st_wknd"].map(k => tx(k));
   /* This month only: what has ended and what is still ahead. A shift counts as done once it ends, so the one you're on is still "left". */
-  const isCur = mMonth === cur, row = (k, l) => `<div class="k">${tx(k)}</div>` + count(l).map(v => `<div>${v}</div>`).join("");
+  const isCur = mMonth === cur, left = count(list.filter(s => s.b > now)), done = count(list.filter(s => s.b <= now));
+  /* "left / done": each side is isolated, so in Hebrew and Arabic the numbers follow the same order as the words */
+  const pair = (l, d, gap = "") => `<bdi class="lf">${l}</bdi><i>/</i>${gap}<bdi>${d}</bdi>`;
   const first = weeks[0];
   const partial = first && first > `${mMonth}-01`;
   box.innerHTML = `<div class="card"><div class="mhead"><div class="mt"><b>${tx("m_title")}</b><span>${tx("m_sub")}${partial ? tx("m_from", {d:dm(first)}) : ""}</span></div><div class="mnav">
       <button class="nb" id="mPrev" aria-label="${tx("prev_month")}" ${i <= 0 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
       <span>${MONTHS[m-1]} ${y}</span>
       <button class="nb" id="mNext" aria-label="${tx("next_month")}" ${i >= months.length-1 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div></div>
-    <div class="stats ${isCur ? "prog" : ""}">${isCur ? `<div class="k k1st">${tx("st_left")}</div>` : ""}${count(isCur ? left : list).map((v, j) => `<div><b>${v}</b><span>${heads[j]}</span></div>`).join("")}${isCur ? row("st_done", list.filter(s => s.b <= now)) + row("st_total", list) : ""}</div></div>`;
+    <div class="stats ${isCur ? "prog" : ""}">${isCur ? `<div class="k">${pair(tx("st_left"), tx("st_done"), " ")}</div>` + left.map((v, j) => `<div class="pr">${pair(v, done[j])}</div>`).join("") + `<div class="k k1st">${tx("st_total")}</div>` : ""}${count(list).map((v, j) => `<div><b>${v}</b><span>${heads[j]}</span></div>`).join("")}</div></div>`;
   $("#mPrev").onclick = () => { mMonth = months[i-1]; renderMonth(); };
   $("#mNext").onclick = () => { mMonth = months[i+1]; renderMonth(); };
 }
