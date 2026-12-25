@@ -508,6 +508,9 @@ html[lang=ru] .dock .seg svg{display:none}
 .dock .days{margin:0 0 6px;padding:0;background:none;box-shadow:none;border-radius:0}
 .dock .days button{min-height:50px}
 body.docked nav.tabs{border-top-color:transparent}
+/* a page sliding in must never widen the document: phones would zoom out and push the fixed bars off the screen */
+main{overflow-x:clip;margin-inline:-16px;padding-inline:16px}
+.dock,nav.tabs{will-change:transform} /* own layers, so they aren't redrawn while the page slides */
 body.docked:not(.wide){touch-action:pan-y pinch-zoom} /* sideways swipes belong to the app, not to the browser's back gesture */
 body.docked .wrap{padding-bottom:calc(var(--nav) + var(--sb) + var(--dock,0px) + 16px)}
 body.docked .send.sticky{bottom:calc(var(--nav) + var(--sb) + var(--dock,0px))}
