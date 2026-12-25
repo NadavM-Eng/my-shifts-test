@@ -1324,11 +1324,11 @@ function moveDay(dx){
   sDay = d; renderSched();
   if (!old) return;
   /* the old day leaves as the new one arrives, side by side and at full colour: fading made the screen flash */
-  const w = (out.offsetWidth + 32) * (dx < 0 ? 1 : -1), how = {duration:240, easing:"cubic-bezier(.2,.7,.2,1)"};
+  const w = (out.offsetWidth + 32) * (dx < 0 ? 1 : -1), how = {duration:450, easing:"cubic-bezier(.4,0,.2,1)"};
   out.after(old);
   const a = out.animate([{transform:`translateX(${w}px)`}, {transform:"none"}], how), b = old.animate([{transform:"none"}, {transform:`translateX(${-w}px)`}], {...how, fill:"forwards"});
   const end = slide = () => { a.cancel(); b.cancel(); old.remove(); if (slide === end) slide = null; };
-  a.onfinish = end; setTimeout(end, 500);
+  a.onfinish = end; setTimeout(end, 900);
 }
 let slide = null;
 function endSlide(){ if (slide) slide(); }
