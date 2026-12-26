@@ -107,10 +107,6 @@ body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
 .tlink svg{width:17px;height:17px;flex:none}
 .rep-btn{align-self:center;flex:none;font-size:var(--t-xs);gap:4px}
 
-.status-line{display:flex;align-items:center;gap:6px;margin:0 -16px;padding:9px 16px;font-size:var(--t-sm);border-bottom:1px solid var(--line);width:calc(100% + 32px)}
-.status-line.ok{color:var(--ok)}
-.status-line.warn{color:var(--warn);background:var(--warn-soft);font-weight:500}
-.status-line.warn .go{margin-inline-start:auto}
 
 .srow{display:flex;gap:12px;align-items:flex-start;margin:0 -16px;padding:11px 16px 9px;border-bottom:1px solid var(--line)}
 .srow .dt{width:38px;flex:none;text-align:center;line-height:1.15}
@@ -400,8 +396,6 @@ nav.tabs .pip{box-shadow:0 0 0 2px var(--page)}
 .srow .tm{flex-wrap:wrap}
 .srow .tm .ltr{white-space:nowrap}
 
-.status-line{margin:12px 0 0;width:100%;border:0;border-radius:14px;padding:11px 16px;background:var(--bg);box-shadow:var(--lift)}
-.status-line.ok{background:var(--ok-soft);box-shadow:none}
 
 /* upcoming shifts */
 .srow{align-items:center;padding:12px;gap:12px}
@@ -493,7 +487,6 @@ textarea,input[type=date]{border:0;border-radius:12px;background:var(--soft)}
 .ra{border-radius:12px}
 .setup input{background:var(--bg);border:0;box-shadow:var(--lift)}
 .next .l1 .left{flex:none}
-.status-line.ok{display:block}
 .mnav,.mnav .nb{flex:none}
 html[lang=ru] .types button{font-size:var(--t-xs);letter-spacing:-.1px}
 /* hours are left-to-right islands, so "start" inside them means left: keep them under the name in Hebrew and Arabic */
@@ -514,8 +507,6 @@ html[lang=ru] .dock .seg svg{display:none}
 /* narrow phones: the next shift stays on one line, whatever the day */
 .next .l2{font-size:min(21px,5.2vw)}
 html[lang=ar] .next .l2{font-size:min(21px,4.9vw)}
-.status-line.warn{text-align:start}
-.status-line.warn .go{flex:none;white-space:nowrap}
 html[lang=ru] .types{grid-template-columns:repeat(4,auto)}
 @media(max-width:374px){.dock .seg svg{display:none}}
 @media(max-width:340px){.dock .seg button{padding:0 8px;font-size:var(--t-xs)}.dock .nb{width:38px}}
@@ -560,6 +551,33 @@ table.ag{margin:0;width:100%;border-spacing:4px 0}
 .g thead th .dots i{width:6px;height:6px;border-radius:50%;background:var(--me-line)}
 /* week table: edge to edge, from the search box down to the dock */
 body.wide .wrap{max-width:none}
+/* no fresh data for over an hour: the refresh arrow turns into a red "!" in a circle of the same size */
+.ib .al{display:none}
+.ib.stale:not(.spin){color:#d32f2f}
+[data-theme=dark] .ib.stale:not(.spin){color:#ff5c54}
+.ib.stale:not(.spin) svg{display:none}
+.ib.stale:not(.spin) .al{display:block}
+/* the people before and after you: dot in the colour of their shift */
+.rr.morning::before{background:var(--m);border-color:var(--m)}
+.rr.afternoon::before,.rr.mid::before{background:var(--a);border-color:var(--a)}
+.rr.night::before{background:var(--n);border-color:var(--n)}
+/* availability state next to "upcoming shifts"; the height is fixed so nothing jumps when it arrives */
+.sh.up{min-height:64px;padding-block:10px 6px;gap:12px}
+.sh.up>span{flex:none}
+.avc{font-size:var(--t-xs);font-weight:500;line-height:1.35;text-align:center}
+.avc.ok{color:var(--ok)}
+button.avc{min-height:44px;padding:5px 14px;border-radius:14px;background:var(--warn-soft);color:var(--warn)}
+button.avc b{display:block;font-weight:600}
+.alinks{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;margin-top:6px}
+/* default availability */
+#sheetBody .ag{margin-top:12px}
+#sheetBody .ag .ac,#sheetBody .ag .na{height:46px}
+#sheetBody .ag .dh{height:40px;font-size:var(--t-md)}
+#sheetBody .df-st{font-size:var(--t-xs);color:var(--ok);text-align:center;margin-top:12px}
+#sheetBody .df-st.bad{color:var(--bad)}
+/* pulling a sheet down closes it; its headings and lists aren't selectable, so holding a finger there doesn't start selecting text */
+.sheet-in.drag{transition:none}
+.grab,.sh-name,.sh-sub,.rep-row,.rep-cap,.rep-foot,.set-k,#sheetBody .ag{-webkit-user-select:none;user-select:none}
 body.wide.docked .wrap{padding-bottom:0}
 .g .p.found{animation:found .6s ease-in-out 3 alternate}
 @keyframes found{to{box-shadow:inset 0 0 0 1.5px var(--me-line),0 0 0 5px color-mix(in srgb,var(--me-line) 45%,transparent)}}
@@ -586,7 +604,7 @@ body.wide.docked .wrap{padding-bottom:0}
   <header class="top">
     <div class="me-line" id="meLine"></div>
     <button class="ib" id="themeBtn"></button>
-    <button class="ib" id="refresh" data-t-aria="refresh" aria-label="רענון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg></button>
+    <button class="ib" id="refresh" data-t-aria="refresh" aria-label="רענון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg><svg class="al" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.6M12 15.9v.01"/></svg></button>
     <button class="ib" id="settingsBtn" data-t-aria="settings" aria-label="הגדרות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
   </header>
   <div class="offline" id="offline" hidden></div>
@@ -594,8 +612,7 @@ body.wide.docked .wrap{padding-bottom:0}
   <main>
     <section id="v-home">
       <div id="nextBox"></div>
-      <div id="availLine"></div>
-      <div class="sh" data-t="upcoming">המשמרות הבאות</div>
+      <div class="sh up"><span data-t="upcoming">המשמרות הבאות</span><div id="availLine"></div></div>
       <div id="upcoming"></div>
       <div id="monthBox"></div>
       <div id="pastWrap"></div>
@@ -681,7 +698,7 @@ const API = "https://g1-smartshift.base44.app/api/apps/6aa314da3d5aafbe1d0a4f0b/
    it keeps its own settings and cache, and only borrows the production link so testers needn't paste it again. */
 const TEST = location.pathname.indexOf("/my-shifts/") !== 0;
 const KP = TEST ? "sst_" : "ss_";
-const K = {tok:KP+"link_token", cache:KP+"cache", theme:KP+"theme", aview:KP+"aview", tip:KP+"tip_names", lang:KP+"lang"};
+const K = {tok:KP+"link_token", cache:KP+"cache", theme:KP+"theme", aview:KP+"aview", tip:KP+"tip_names", lang:KP+"lang", def:KP+"avail_default"};
 const PER_ORDER = ["morning","mid","afternoon","night"];
 const BAR = {light:"#ecf0f2", dark:"#181c21"};
 const I = {
@@ -689,6 +706,7 @@ const I = {
   sun:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>`,
   cal:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3M12 12.5v5M9.5 15h5"/></svg>`,
   phone:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>`,
+  rep:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V9.5A3.5 3.5 0 017.5 6H20M17 3l3 3-3 3M20 13v1.5a3.5 3.5 0 01-3.5 3.5H4M7 21l-3-3 3-3"/></svg>`,
   swap:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h13M17 20l4-4-4-4M21 16H8"/></svg>`,
   wa:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/></svg>`,
   nav:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>`,
@@ -772,7 +790,10 @@ he: {
   week_load:{one:"משמרת אחת השבוע", other:"{n} משמרות השבוע"}, no_shifts_week:"אין משמרות השבוע", next_unpub:" · השבוע הבא לא פורסם",
   call_to:"התקשרות ל{n}", wa_to:"וואטסאפ ל{n}",
   load_fail_short:"לא הצלחתי לטעון: {e}",
-  av_sent_line:"✓ הזמינות לשבוע {r} הוגשה", av_missing:"עדיין לא הוגשה זמינות לשבוע {r}", av_go:"להגשה ‹",
+  av_no1:"לא שלחת זמינות עדיין", av_no2:"לחיצה כאן לשליחה ‹", av_yes:"✓ הזמינות נשלחה", stale:"לא עודכן יותר משעה. לחיצה לרענון",
+  df_btn:"הזמינות הקבועה שלי", df_title:"הזמינות הקבועה שלי", df_note:"הערה קבועה למנהל", df_saved:"נשמר אוטומטית במכשיר הזה",
+  df_sub:"כל שבוע שעוד לא נשלח מתחיל מהסימון הזה, ואפשר לשנות כל שבוע בנפרד. שום דבר לא נשלח מכאן.",
+  df_used:"מולא לפי הזמינות הקבועה · עוד לא נשלח",
   can:"יכול", cannot:"לא יכול", av_min_err:"צריך לסמן \"יכול\" לפחות ב-{n} ימים שונים",
   av_ok:"✓ הוגש · אפשר לעדכן עד סגירת ההגשה", av_open:"ההגשה לשבוע הזה פתוחה", av_closed:"ההגשה לשבוע הזה סגורה",
   av_window:"אפשר להגיש זמינות עד חודשיים מראש", av_none:"אין משמרות להגשה בשבוע הזה",
@@ -827,7 +848,10 @@ ru: {
   no_shifts_week:"Нет смен на этой неделе", next_unpub:" · следующая неделя ещё не опубликована",
   call_to:"Позвонить: {n}", wa_to:"WhatsApp: {n}",
   load_fail_short:"Не удалось загрузить: {e}",
-  av_sent_line:"✓ Доступность на неделю {r} отправлена", av_missing:"Доступность на неделю {r} ещё не отправлена", av_go:"Отправить ›",
+  av_no1:"Доступность не отправлена", av_no2:"Отправить ›", av_yes:"✓ Доступность отправлена", stale:"Не обновлялось больше часа. Нажмите, чтобы обновить",
+  df_btn:"Моя постоянная доступность", df_title:"Моя постоянная доступность", df_note:"Постоянный комментарий для руководителя", df_saved:"Сохраняется автоматически на этом устройстве",
+  df_sub:"Каждая ещё не отправленная неделя начинается с этих отметок, и любую неделю можно изменить отдельно. Отсюда ничего не отправляется.",
+  df_used:"Заполнено по постоянной доступности · ещё не отправлено",
   can:"Могу", cannot:"Не могу", av_min_err:"Отметьте «Могу» как минимум в {n} разных днях",
   av_ok:"✓ Отправлено · можно изменить до закрытия приёма", av_open:"Приём на эту неделю открыт", av_closed:"Приём на эту неделю закрыт",
   av_window:"Доступность можно подать не раньше чем за два месяца", av_none:"На этой неделе нет смен для подачи",
@@ -882,7 +906,10 @@ ar: {
   no_shifts_week:"لا مناوبات هذا الأسبوع", next_unpub:" · الأسبوع القادم لم يُنشر بعد",
   call_to:"اتصال بـ{n}", wa_to:"واتساب إلى {n}",
   load_fail_short:"تعذّر التحميل: {e}",
-  av_sent_line:"✓ تم تقديم التوفّر لأسبوع {r}", av_missing:"لم يتم تقديم التوفّر لأسبوع {r} بعد", av_go:"للتقديم ‹",
+  av_no1:"لم ترسل توفّرك بعد", av_no2:"اضغط هنا للإرسال ‹", av_yes:"✓ تم إرسال التوفّر", stale:"لم يتم التحديث منذ أكثر من ساعة. اضغط للتحديث",
+  df_btn:"توفّري الثابت", df_title:"توفّري الثابت", df_note:"ملاحظة ثابتة للمدير", df_saved:"يُحفظ تلقائيًا على هذا الجهاز",
+  df_sub:"كل أسبوع لم يُرسل بعد يبدأ من هذا التحديد، ويمكن تغيير كل أسبوع على حدة. لا يُرسل أي شيء من هنا.",
+  df_used:"تمت التعبئة حسب التوفّر الثابت · لم يُرسل بعد",
   can:"متاح", cannot:"غير متاح", av_min_err:"يجب تحديد \"متاح\" في عدد {n} من الأيام المختلفة على الأقل",
   av_ok:"✓ تم التقديم · يمكن التعديل حتى إغلاق التقديم", av_open:"التقديم لهذا الأسبوع مفتوح", av_closed:"التقديم لهذا الأسبوع مغلق",
   av_window:"يمكن تقديم التوفّر قبل شهرين كحد أقصى", av_none:"لا توجد مناوبات للتقديم هذا الأسبوع",
@@ -938,7 +965,7 @@ function setLang(l, save){
   document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir;
   loadFont(l); applyStatic();
   if ($("#themeBtn")) applyTheme(theme);
-  if (D){ renderAll(); if (view === "sched") renderSched(); if (A){ renderAvail(); if (aWeek === nextWeekStart()) homeAvailLine(); } }
+  if (D){ renderAll(); if (view === "sched") renderSched(); paintStale(); homeAvailLine(); if (A) renderAvail(); }
 }
 
 /* ================= THEME ================= */
@@ -988,6 +1015,11 @@ async function boot(){
   else show("loading");
   await refresh();
 }
+const STALE = 36e5;
+function paintStale(){
+  const old = !!D && Date.now() - lastFetch > STALE;
+  $("#refresh").classList.toggle("stale", old); $("#refresh").setAttribute("aria-label", tx(old ? "stale" : "refresh"));
+}
 function enterApp(){ show("app"); renderAll(); if (!routed){ routed = true; startRoute(); } }
 async function refresh(){
   $("#refresh").classList.add("spin");
@@ -996,7 +1028,7 @@ async function refresh(){
     D = d; lastFetch = Date.now(); store.set(K.cache, JSON.stringify({t:lastFetch, d}));
     $("#offline").hidden = true;
     if ($("#app").hidden) enterApp(); else renderAll();
-    loadAvail(aWeek || nextWeekStart(), true);
+    syncAvail();
   } catch(e){
     if (e.status && e.status >= 400 && e.status < 500 || !D){
       store.del(K.cache); D = null; show("setup");
@@ -1005,7 +1037,7 @@ async function refresh(){
       $("#offline").hidden = false; $("#offline").textContent = tx("offline", {t:hhmm(lastFetch)});
     }
   }
-  $("#refresh").classList.remove("spin");
+  $("#refresh").classList.remove("spin"); paintStale();
 }
 function renderAll(){
   const first = trim(D.full_name).split(/\s+/)[0] || "";
@@ -1052,7 +1084,7 @@ function setView(v){
   document.body.classList.toggle("wide", v === "sched" && sMode === "week");
   window.scrollTo(0, 0);
   if (v === "sched") renderSched();
-  if (v === "avail" && A) renderAvail();
+  if (v === "avail"){ if (A) renderAvail(); else if (!aWeek) $("#aBody").innerHTML = `<div class="loader" style="margin:60px auto"></div>`; }
   fitDock();
 }
 function go(v){
@@ -1078,7 +1110,7 @@ $$("#tabs button").forEach(b => b.onclick = () => go(b.dataset.v));
 document.addEventListener("click", e => {
   const p = e.target.closest("[data-pi]"); if (p){ openPerson(PEOPLE[+p.dataset.pi]); return; }
   const d = e.target.closest("[data-day]"); if (d){ openShift(d.dataset.day, d.dataset.hrs); return; }
-  const g = e.target.closest("[data-go]"); if (g){ go(g.dataset.go); return; }
+  const g = e.target.closest("[data-go]"); if (g){ if (g.dataset.ws && g.dataset.ws !== aWeek) loadAvail(g.dataset.ws); go(g.dataset.go); return; }
   const rp = e.target.closest("[data-rep]"); if (rp){ openReplace(MYUP[+rp.dataset.rep]); }
 });
 
@@ -1104,7 +1136,7 @@ function renderHome(){
   MYUP = up;
   if (n){
     const live = n.a <= now, rd = relDay(n.date), ho = handover(n);
-    const hl = (k, u) => `<div class="rr"><span class="k">${k}</span>${u ? `${nameBtn(u)}<span class="h ltr">${esc(u.start_time)}–${esc(u.end_time)}</span>` : `<span class="muted">${tx("unknown")}</span>`}</div>`;
+    const hl = (k, u) => `<div class="rr ${u ? shiftPeriod(u) : ""}"><span class="k">${k}</span>${u ? `${nameBtn(u)}<span class="h ltr">${esc(u.start_time)}–${esc(u.end_time)}</span>` : `<span class="muted">${tx("unknown")}</span>`}</div>`;
     const relay = ho.prev || ho.next;
     $("#nextBox").innerHTML = `<section class="next">
       <div class="l1"><span>${live ? tx("on_shift_now") : tx("next_shift") + (rd ? " · " + rd : "")}</span><span class="left">${live ? tx("ends_in", {x:until(n.b - now)}) : tx("in_x", {x:until(n.a - now)})}</span></div>
@@ -1349,7 +1381,7 @@ addEventListener("touchend", e => {
 addEventListener("resize", () => { fitDock(); if (view === "sched" && sMode === "week") fitGrid(); });
 
 /* ================= CONTACT SHEET ================= */
-let sheetOpen = false;
+let sheetOpen = false, onSheetClose = null;
 function intlPhone(ph){ const d = String(ph||"").replace(/[^\d+]/g, ""); return d.startsWith("+") ? d.slice(1) : d.startsWith("0") ? "972" + d.slice(1) : d; }
 function openPerson(p){
   if (!p) return;
@@ -1363,7 +1395,7 @@ function openPerson(p){
   showSheet();
 }
 function showSheet(){
-  const s = $("#sheet"); s.hidden = false; $(".sheet-in").scrollTop = 0; requestAnimationFrame(() => s.classList.add("on"));
+  const s = $("#sheet"), p = $(".sheet-in"); s.hidden = false; p.scrollTop = 0; p.style.transform = ""; p.classList.remove("drag"); requestAnimationFrame(() => s.classList.add("on"));
   if (!sheetOpen){ sheetOpen = true; history.pushState({tab: view === "home" ? null : view, sheet:1}, "", location.hash); }
 }
 
@@ -1421,33 +1453,102 @@ function openReplace(s){
     ${hidden ? `<div class="rep-foot">${tx("rep_hidden", {n:hidden})}</div>` : ""}`;
   showSheet();
 }
-function closeSheetNow(){ sheetOpen = false; const s = $("#sheet"); s.classList.remove("on"); setTimeout(() => { if (!sheetOpen) s.hidden = true; }, 220); }
-function closeSheet(){ if (sheetOpen) history.back(); }
+let closing = false; // a second tap or swipe before the first one finished must not go back twice
+function closeSheetNow(){ sheetOpen = closing = false; onSheetClose && onSheetClose(); onSheetClose = null; const s = $("#sheet"); s.classList.remove("on"); setTimeout(() => { if (!sheetOpen){ s.hidden = true; $(".sheet-in").style.transform = ""; } }, 220); }
+function closeSheet(){ if (sheetOpen && !closing){ closing = true; history.back(); } }
 $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeSheet(); });
 $("#sheetClose").onclick = closeSheet;
 addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+/* Pull down to close. Only a one-finger downward pull that starts while the list is at its top counts;
+   anything else (scrolling, sideways, two fingers, typing in a field) behaves as usual. A short pull springs back. */
+{
+  const p = $(".sheet-in"); let g = null;
+  const back = () => { p.classList.remove("drag"); p.style.transform = ""; };
+  p.addEventListener("touchstart", e => {
+    if (g && g.on) back();
+    g = e.touches.length === 1 && !closing && p.scrollTop <= 0 && !e.target.closest("textarea,input") ? {x:e.touches[0].clientX, y:e.touches[0].clientY, dy:0, on:false, pts:[]} : null;
+  }, {passive:true});
+  p.addEventListener("touchmove", e => {
+    if (!g) return;
+    const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
+    if (e.touches.length > 1 || !e.cancelable){ if (g.on) back(); g = null; return; }
+    if (!g.on){
+      if (!dx && !dy) return;
+      if (dy <= 0 || Math.abs(dx) > dy){ g = null; return; }
+      g.on = true; p.classList.add("drag");
+    }
+    e.preventDefault();
+    g.dy = Math.max(0, dy); g.pts.push([e.timeStamp, g.dy]); if (g.pts.length > 5) g.pts.shift();
+    p.style.transform = `translateY(${g.dy}px)`;
+  }, {passive:false});
+  p.addEventListener("touchend", e => {
+    if (!g || !g.on){ g = null; return; }
+    const a = g.pts[0], b = g.pts[g.pts.length - 1], v = b[0] > a[0] && e.timeStamp - b[0] < 80 ? (b[1] - a[1]) / (b[0] - a[0]) : 0, dy = g.dy; g = null;
+    if (v > -.1 && (dy > Math.min(120, p.offsetHeight * .3) || (dy > 30 && v > .5))){ p.classList.remove("drag"); p.style.transform = "translateY(100%)"; closeSheet(); }
+    else back();
+  }, {passive:true});
+  p.addEventListener("touchcancel", () => { if (g && g.on) back(); g = null; }, {passive:true});
+}
 
 /* ================= AVAILABILITY ================= */
 let aWeek = null, A = null, aSel = {}, aNote = "", aBusy = false, noteOpen = false;
+let aDirty = false;      // changes in this week that weren't sent yet
+let aFromDef = false;    // this week was filled in from the default
+let AV = null, avSeq = 0; // the nearest week that is open for submission: {ws, sent}
 let aView = store.get(K.aview) === "list" ? "list" : "grid";
 const nextWeekStart = () => sunday(pd(addDays(ymd(new Date()), 7)));
-$("#aPrev").onclick = () => loadAvail(addDays(aWeek, -7));
-$("#aNext").onclick = () => loadAvail(addDays(aWeek, 7));
+$("#aPrev").onclick = () => aWeek && loadAvail(addDays(aWeek, -7));
+$("#aNext").onclick = () => aWeek && loadAvail(addDays(aWeek, 7));
+/* Default availability: "can" marks by weekday + shift, and a note. SmartShift has nowhere to keep it, so it stays on this device.
+   It only fills in the form of an open week that wasn't sent; nothing goes out until the user presses send. */
+const defOwner = () => `${trim(D.full_name)}|${D.primary_unit_id}`;
+function readDef(){
+  let d = null; try { d = JSON.parse(store.get(K.def)); } catch(e) {}
+  return d && d.who === defOwner() && d.can ? {can:d.can, note:d.note || ""} : {can:{}, note:""};
+}
+function saveDef(d){
+  if (Object.keys(d.can).length || trim(d.note)) store.set(K.def, JSON.stringify({who:defOwner(), can:d.can, note:d.note})); else store.del(K.def);
+}
+function fillWeek(){
+  const sent = (A.slots || []).length > 0, def = A.submission_open && !sent ? readDef() : {can:{}, note:""};
+  aSel = {}; aDirty = false; aFromDef = false;
+  (A.slots || []).forEach(s => { aSel[`${s.date}|${s.shift_template_id}`] = s.status === "unavailable" ? "unavailable" : "available"; });
+  availRows().forEach(r => r.opts.forEach(o => {
+    const k = `${r.d}|${o.key}`; if (aSel[k]) return;
+    const can = !!def.can[`${pd(r.d).getDay()}|${o.key}`]; if (can) aFromDef = true;
+    aSel[k] = can ? "available" : "unavailable";
+  }));
+  aNote = A.note || def.note; if (!A.note && trim(def.note)) aFromDef = true;
+}
+/* Finds the nearest open week (next week is often closed already) for the home screen, and refreshes the week on the form. */
+async function syncAvail(){
+  const seq = ++avSeq, got = {}; let found = null;
+  try {
+    for (let i = 0; i < 4 && !found; i++){
+      const ws = addDays(nextWeekStart(), 7 * i), r = got[ws] = await call("getPublicSchedule", {week_start:ws});
+      if (seq !== avSeq) return;
+      if (r.submission_open) found = {ws, sent:(r.slots || []).some(s => s.submitted)};
+    }
+    AV = found; homeAvailLine();
+  } catch(e){ if (seq !== avSeq) return; }
+  if (aWeek && aWeek < nextWeekStart()){ aWeek = null; aDirty = false; }
+  if (aDirty || aBusy) return; // never wipe marks that weren't sent yet
+  const ws = aWeek || (AV ? AV.ws : nextWeekStart());
+  loadAvail(ws, true, got[ws]);
+}
 $$("#v-avail .seg button").forEach(b => b.onclick = () => { aView = b.dataset.av; store.set(K.aview, aView); if (A) renderAvail(); });
-async function loadAvail(ws, silent){
-  aWeek = ws; aBusy = false; noteOpen = false;
+async function loadAvail(ws, silent, ready){
+  if (ws !== aWeek || !silent) noteOpen = false;
+  aWeek = ws; aBusy = false; aDirty = false;
   const ds = weekDates(ws); $("#aTitle").innerHTML = dRange(ds[0], ds[6]);
   const i = Math.round((pd(ws) - pd(nextWeekStart()))/6048e5);
   $("#aPrev").disabled = i <= 0; $("#aNext").disabled = i >= 8;
   if (!silent){ A = null; $("#aBody").innerHTML = `<div class="loader" style="margin:60px auto"></div>`; $("#aStatus").innerHTML = ""; }
   try {
-    const res = await call("getPublicSchedule", {week_start:ws});
-    if (aWeek !== ws) return;
-    A = res; aSel = {};
-    (A.slots || []).forEach(s => { aSel[`${s.date}|${s.shift_template_id}`] = s.status === "unavailable" ? "unavailable" : "available"; });
-    availRows().forEach(r => r.opts.forEach(o => { const k = `${r.d}|${o.key}`; if (!aSel[k]) aSel[k] = "unavailable"; }));
-    aNote = A.note || "";
-    if (ws === nextWeekStart()) homeAvailLine();
+    const res = ready || await call("getPublicSchedule", {week_start:ws});
+    if (aWeek !== ws || aDirty) return;
+    A = res; fillWeek();
+    if (AV && AV.ws === ws){ AV.sent = (A.slots || []).some(s => s.submitted); homeAvailLine(); }
     renderAvail();
   } catch(e){
     if (aWeek !== ws) return;
@@ -1455,12 +1556,11 @@ async function loadAvail(ws, silent){
   }
 }
 function homeAvailLine(){
-  const submitted = (A.slots || []).some(s => s.submitted), open = !!A.submission_open, ds = weekDates(aWeek);
-  const range = dRange(ds[0], ds[6]);
-  $("#availPip").hidden = !(open && !submitted);
-  $("#availLine").innerHTML = !open ? "" : submitted
-    ? `<div class="status-line ok">${tx("av_sent_line", {r:range})}</div>`
-    : `<button class="status-line warn" data-go="avail">${tx("av_missing", {r:range})}<span class="go">${tx("av_go")}</span></button>`;
+  $("#availPip").hidden = !(AV && !AV.sent);
+  if (!AV){ $("#availLine").innerHTML = ""; return; }
+  const range = dRange(AV.ws, addDays(AV.ws, 6));
+  $("#availLine").innerHTML = AV.sent ? `<div class="avc ok">${tx("av_yes")}<br>${range}</div>`
+    : `<button class="avc" data-go="avail" data-ws="${AV.ws}"><b>${tx("av_no1")}</b>${tx("av_no2")}</button>`;
 }
 function availRows(){
   const tp = A.templates || [], patrol = !!A.is_patrol_unit;
@@ -1472,33 +1572,71 @@ function availRows(){
     return {d, opts};
   }).filter(x => x.opts.length);
 }
-function checkAvail(){
+function checkAvail(rows = availRows(), sel = aSel){
   const days = new Set();
-  availRows().forEach(r => r.opts.forEach(o => { if (aSel[`${r.d}|${o.key}`] === "available") days.add(r.d); }));
+  rows.forEach(r => r.opts.forEach(o => { if (sel[`${r.d}|${o.key}`] === "available") days.add(r.d); }));
   const min = A.min_weekly_shifts || 0;
   return {days: days.size, err: days.size < min ? tx("av_min_err", {n:min}) : ""};
+}
+/* The table for one week, and for the default one (weekdays without dates). cols: [{id, w: weekday, n: date number}] */
+function availTable(cols, rows, dis){
+  const lines = [];
+  rows.forEach(r => r.opts.forEach(o => { const id = o.per + "|" + o.label; if (!lines.find(l => l.id === id)) lines.push({id, per:o.per, label:o.label}); }));
+  lines.sort((a,b) => PER_ORDER.indexOf(a.per) - PER_ORDER.indexOf(b.per));
+  return `<table class="ag"><thead><tr>${cols.map(c => `<th><button class="dh ${c.w >= 5 ? "we" : ""}" data-d="${c.id}" ${dis} aria-label="${tx("all_day", {d:DN[c.w]})}">${DL[c.w]}${c.n ? `<b>${c.n}</b>` : ""}</button></th>`).join("")}</tr></thead><tbody>` +
+    lines.map(l => `<tr><th colspan="7" scope="rowgroup"><button class="rh ${l.per}" data-line="${esc(l.id)}" ${dis}><span class="dot ${l.per}"></span>${esc(l.label)}</button></th></tr><tr>` + cols.map(c => {
+      const r = rows.find(x => x.d === c.id), o = r && r.opts.find(x => x.per + "|" + x.label === l.id);
+      if (!o) return `<td><span class="na">–</span></td>`;
+      return `<td><button class="ac" data-k="${esc(c.id + "|" + o.key)}" data-line="${esc(l.id)}" ${dis} aria-label="${DN[c.w]} ${esc(l.label)}"></button></td>`;
+    }).join("") + `</tr>`).join("") + `</tbody></table>`;
+}
+/* Taps on cells, day headers and shift headers change sel, then changed() redraws and saves what is needed */
+function wireTable(root, sel, changed){
+  const all = q => [...root.querySelectorAll(q)], cells = all(".ac[data-k]");
+  const setMany = keys => { if (!keys.length) return; const yes = keys.every(k => sel[k] === "available"); keys.forEach(k => sel[k] = yes ? "unavailable" : "available"); changed(); };
+  cells.forEach(b => b.onclick = () => setMany([b.dataset.k]));
+  all(".dh").forEach(b => b.onclick = () => setMany(cells.filter(x => x.dataset.k.startsWith(b.dataset.d + "|")).map(x => x.dataset.k)));
+  all(".rh").forEach(b => b.onclick = () => setMany(cells.filter(x => x.dataset.line === b.dataset.line).map(x => x.dataset.k)));
+}
+function paintCells(root, sel){
+  root.querySelectorAll(".ac[data-k]").forEach(b => { const v = sel[b.dataset.k] || ""; b.dataset.s = v; b.textContent = v === "available" ? "✓" : v === "unavailable" ? "✕" : ""; b.setAttribute("aria-pressed", v === "available"); });
+}
+function openDefault(){
+  if (!A) return;
+  const def = readDef(), sel = {}, body = $("#sheetBody");
+  const rows = availRows().map(r => ({d:String(pd(r.d).getDay()), opts:r.opts}));
+  rows.forEach(r => r.opts.forEach(o => { const k = `${r.d}|${o.key}`; sel[k] = def.can[k] ? "available" : "unavailable"; }));
+  body.innerHTML = `<div class="sh-name">${tx("df_title")}</div><div class="sh-sub">${tx("df_sub")}</div>
+    ${availTable([0,1,2,3,4,5,6].map(w => ({id:String(w), w})), rows, "")}
+    <label class="l" for="dNote">${tx("df_note")}</label><textarea id="dNote" placeholder="${tx("note_ph")}"></textarea>
+    <div class="df-st" id="dSt"></div>`;
+  const paint = () => {
+    paintCells(body, sel);
+    const c = checkAvail(rows, sel), bad = c.days > 0 && c.err;
+    $("#dSt").className = "df-st" + (bad ? " bad" : ""); $("#dSt").textContent = bad || tx("df_saved");
+  };
+  const save = () => {
+    /* marks for shifts that this week doesn't offer are kept as they were */
+    Object.keys(sel).forEach(k => { if (sel[k] === "available") def.can[k] = 1; else delete def.can[k]; });
+    saveDef(def);
+  };
+  $("#dNote").value = def.note; $("#dNote").oninput = e => { def.note = e.target.value; save(); };
+  wireTable(body, sel, () => { save(); paint(); });
+  paint(); showSheet();
+  onSheetClose = () => { if (A && !aDirty && !aBusy){ fillWeek(); renderAvail(); } };
 }
 function renderAvail(){
   $$("#v-avail .seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.av === aView));
   const open = !!A.submission_open, submitted = (A.slots || []).some(s => s.submitted), dis = open ? "" : "disabled";
   $("#aStatus").innerHTML = open && submitted ? `<div class="ast ok">${tx("av_ok")}</div>`
-    : open ? `<div class="ast info">${tx("av_open")}</div>`
+    : open ? `<div class="ast info">${tx(aFromDef ? "df_used" : "av_open")}</div>`
     : `<div class="ast closed">${A.within_window ? tx("av_closed") : tx("av_window")}</div>`;
   const rows = availRows();
   let body = "";
   if (!rows.length) body = `<div class="empty">${tx("av_none")}</div>`;
   else if (aView === "grid"){
-    const lines = [];
-    rows.forEach(r => r.opts.forEach(o => { const id = o.per + "|" + o.label; if (!lines.find(l => l.id === id)) lines.push({id, per:o.per, label:o.label}); }));
-    lines.sort((a,b) => PER_ORDER.indexOf(a.per) - PER_ORDER.indexOf(b.per));
-    const days = weekDates(aWeek);
     body = `<div class="card">` + (open ? `<p class="ahint">${tx("av_hint")}</p>` : "") +
-      `<table class="ag"><thead><tr>${days.map(d => { const w = pd(d).getDay(); return `<th><button class="dh ${w >= 5 ? "we" : ""}" data-d="${d}" ${dis} aria-label="${tx("all_day", {d:DN[w]})}">${DL[w]}<b>${pd(d).getDate()}</b></button></th>`; }).join("")}</tr></thead><tbody>` +
-      lines.map(l => `<tr><th colspan="7" scope="rowgroup"><button class="rh ${l.per}" data-line="${esc(l.id)}" ${dis}><span class="dot ${l.per}"></span>${esc(l.label)}</button></th></tr><tr>` + days.map(d => {
-        const r = rows.find(x => x.d === d), o = r && r.opts.find(x => x.per + "|" + x.label === l.id);
-        if (!o) return `<td><span class="na">–</span></td>`;
-        return `<td><button class="ac" data-k="${esc(d + "|" + o.key)}" data-line="${esc(l.id)}" ${dis} aria-label="${DN[pd(d).getDay()]} ${esc(l.label)}"></button></td>`;
-      }).join("") + `</tr>`).join("") + `</tbody></table></div>`;
+      availTable(weekDates(aWeek).map(d => ({id:d, w:pd(d).getDay(), n:pd(d).getDate()})), rows, dis) + `</div>`;
   } else {
     body = rows.map(r => { const w = pd(r.d).getDay();
       return `<div class="aday"><div class="h">${tx("day_hdr", {d:DN[w]})} <span>${dm(r.d)}</span>${w >= 5 ? `<em>${tx("weekend")}</em>` : ""}</div>` + r.opts.map(o => { const k = `${r.d}|${o.key}`;
@@ -1506,23 +1644,21 @@ function renderAvail(){
           <div class="tog"><button class="y" data-k="${esc(k)}" data-v="available" ${dis}>${tx("can")}</button><button class="n" data-k="${esc(k)}" data-v="unavailable" ${dis}>${tx("cannot")}</button></div></div>`; }).join("") + `</div>`; }).join("");
   }
   const showNote = noteOpen || aNote;
-  body += showNote ? `<label class="l" for="aNote">${tx("note_mgr")}</label><textarea id="aNote" ${dis} placeholder="${tx("note_ph")}"></textarea>`
-    : open ? `<button class="tlink" id="noteBtn" style="margin-top:6px">${tx("note_add")}</button>` : "";
+  if (showNote) body += `<label class="l" for="aNote">${tx("note_mgr")}</label><textarea id="aNote" ${dis} placeholder="${tx("note_ph")}"></textarea>`;
+  body += `<div class="alinks">${!showNote && open ? `<button class="tlink" id="noteBtn">${tx("note_add")}</button>` : ""}${rows.length ? `<button class="tlink" id="defBtn">${I.rep}${tx("df_btn")}</button>` : ""}</div>`;
   if (open && rows.length) body += `<div class="send sticky"><div class="st" id="aSt"></div><button class="btn" id="aSend">${submitted ? tx("av_update") : tx("av_send")}</button></div>`;
   $("#aBody").innerHTML = body;
 
-  if ($("#aNote")){ $("#aNote").value = aNote; $("#aNote").oninput = e => aNote = e.target.value; }
+  if ($("#aNote")){ $("#aNote").value = aNote; $("#aNote").oninput = e => { aNote = e.target.value; aDirty = true; }; }
+  if ($("#defBtn")) $("#defBtn").onclick = openDefault;
   if ($("#noteBtn")) $("#noteBtn").onclick = () => { noteOpen = true; renderAvail(); $("#aNote").focus(); };
-  $$("#aBody .ac[data-k]").forEach(b => b.onclick = () => { const k = b.dataset.k; aSel[k] = aSel[k] === "available" ? "unavailable" : "available"; paintAvail(); });
-  $$("#aBody .tog button").forEach(b => b.onclick = () => { aSel[b.dataset.k] = b.dataset.v; paintAvail(); });
-  const setMany = keys => { if (!keys.length) return; const allYes = keys.every(k => aSel[k] === "available"); keys.forEach(k => aSel[k] = allYes ? "unavailable" : "available"); paintAvail(); };
-  $$("#aBody .dh").forEach(b => b.onclick = () => setMany($$("#aBody .ac[data-k]").filter(x => x.dataset.k.startsWith(b.dataset.d + "|")).map(x => x.dataset.k)));
-  $$("#aBody .rh").forEach(b => b.onclick = () => setMany($$("#aBody .ac[data-k]").filter(x => x.dataset.line === b.dataset.line).map(x => x.dataset.k)));
+  wireTable($("#aBody"), aSel, () => { aDirty = true; paintAvail(); });
+  $$("#aBody .tog button").forEach(b => b.onclick = () => { aSel[b.dataset.k] = b.dataset.v; aDirty = true; paintAvail(); });
   if ($("#aSend")) $("#aSend").onclick = sendAvail;
   paintAvail();
 }
 function paintAvail(){
-  $$("#aBody .ac[data-k]").forEach(b => { const v = aSel[b.dataset.k] || ""; b.dataset.s = v; b.textContent = v === "available" ? "✓" : v === "unavailable" ? "✕" : ""; b.setAttribute("aria-pressed", v === "available"); });
+  paintCells($("#aBody"), aSel);
   $$("#aBody .tog button").forEach(b => b.setAttribute("aria-pressed", aSel[b.dataset.k] === b.dataset.v));
   const st = $("#aSt"); if (!st) return;
   const c = checkAvail();
@@ -1567,7 +1703,7 @@ $("#lSend").onclick = async () => {
 };
 
 /* ================= START ================= */
-setInterval(() => { if (D && view === "home" && document.visibilityState === "visible") renderHome(); }, 60000);
+setInterval(() => { if (!D || document.visibilityState !== "visible") return; paintStale(); if (view === "home") renderHome(); }, 60000);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 setLang(LANG);
 boot();
