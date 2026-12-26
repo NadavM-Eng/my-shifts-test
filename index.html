@@ -87,7 +87,7 @@ body.wide .wrap{max-width:1280px;padding-bottom:calc(var(--nav) + var(--sb))}
 .ib svg{width:19px;height:19px}
 .ib:active{background:var(--soft)}
 .ib.spin svg{animation:rot .7s linear infinite}
-@keyframes rot{to{transform:rotate(-360deg)}}
+@keyframes rot{to{transform:rotate(360deg)}}
 .offline{margin:0 -16px;padding:6px 16px;background:var(--warn-soft);color:var(--warn);font-size:var(--t-xs)}
 
 /* ================= SECTIONS ================= */
@@ -484,6 +484,7 @@ textarea,input[type=date]{border:0;border-radius:12px;background:var(--soft)}
 .langs button{border:0;background:var(--soft)}
 .langs button[aria-pressed=true]{background:var(--pri);color:#fff}
 .set-logout{border:0;background:var(--bad-soft)}
+.set-test{width:100%;min-height:46px;border-radius:10px;background:var(--soft);font-weight:500;font-size:var(--t-sm);text-align:center}
 .ra{border-radius:12px}
 .setup input{background:var(--bg);border:0;box-shadow:var(--lift)}
 .next .l1 .left{flex:none}
@@ -575,6 +576,9 @@ button.avc b{display:block;font-weight:600}
 #sheetBody .ag .dh{height:40px;font-size:var(--t-md)}
 #sheetBody .df-st{font-size:var(--t-xs);color:var(--ok);text-align:center;margin-top:12px}
 #sheetBody .df-st.bad{color:var(--bad)}
+#sheetBody .df-st:empty{display:none}
+#dSave{margin-top:12px}
+#dSave:disabled{opacity:.5}
 /* pulling a sheet down closes it; its headings and lists aren't selectable, so holding a finger there doesn't start selecting text */
 .sheet-in.drag{transition:none}
 .grab,.sh-name,.sh-sub,.rep-row,.rep-cap,.rep-foot,.set-k,#sheetBody .ag{-webkit-user-select:none;user-select:none}
@@ -698,7 +702,7 @@ const API = "https://g1-smartshift.base44.app/api/apps/6aa314da3d5aafbe1d0a4f0b/
    it keeps its own settings and cache, and only borrows the production link so testers needn't paste it again. */
 const TEST = location.pathname.indexOf("/my-shifts/") !== 0;
 const KP = TEST ? "sst_" : "ss_";
-const K = {tok:KP+"link_token", cache:KP+"cache", theme:KP+"theme", aview:KP+"aview", tip:KP+"tip_names", lang:KP+"lang", def:KP+"avail_default"};
+const K = {tok:KP+"link_token", cache:KP+"cache", theme:KP+"theme", aview:KP+"aview", tip:KP+"tip_names", lang:KP+"lang", def:KP+"avail_default", defLog:KP+"avail_default_weeks"};
 const PER_ORDER = ["morning","mid","afternoon","night"];
 const BAR = {light:"#ecf0f2", dark:"#181c21"};
 const I = {
@@ -791,9 +795,14 @@ he: {
   call_to:"התקשרות ל{n}", wa_to:"וואטסאפ ל{n}",
   load_fail_short:"לא הצלחתי לטעון: {e}",
   av_no1:"לא שלחת זמינות עדיין", av_no2:"לחיצה כאן לשליחה ‹", av_yes:"✓ הזמינות נשלחה", stale:"לא עודכן יותר משעה. לחיצה לרענון",
-  df_btn:"הזמינות הקבועה שלי", df_title:"הזמינות הקבועה שלי", df_note:"הערה קבועה למנהל", df_saved:"נשמר אוטומטית במכשיר הזה",
-  df_sub:"כל שבוע שעוד לא נשלח מתחיל מהסימון הזה, ואפשר לשנות כל שבוע בנפרד. שום דבר לא נשלח מכאן.",
-  df_used:"מולא לפי הזמינות הקבועה · עוד לא נשלח",
+  df_btn:"הזמינות הקבועה שלי", df_title:"הזמינות הקבועה שלי", df_note:"הערה קבועה למנהל",
+  df_sub:"נשלחת לבד לכל שבוע פתוח, עד חודשיים מראש, ומתעדכנת בכולם כשמשנים אותה כאן. שבוע ששינית בנפרד נשאר כמו שהוא.",
+  df_used:"מולא לפי הזמינות הקבועה · עוד לא נשלח", df_auto:"✓ נשלח לבד לפי הזמינות הקבועה",
+  df_save:"שמירה ושליחה לכל השבועות", df_stop:"ביטול הזמינות הקבועה", df_busy:"שולח… {n}", df_on:"✓ הזמינות הקבועה פעילה",
+  df_unsaved:"השינויים בזמינות הקבועה לא נשמרו", weeks_n:{one:"שבוע אחד", two:"שבועיים", other:"{n} שבועות"},
+  df_done:"✓ נשמר · נשלח: {w}", df_same:"✓ נשמר · כל השבועות כבר מעודכנים", df_kept:" · ללא שינוי, כי נשלחו בנפרד: {w}",
+  df_toast:"הזמינות הקבועה נשלחה: {w}", df_err:"נשמר, אבל לא הכול נשלח ({e}). ננסה שוב כשהאפליקציה תיפתח.",
+  df_off:"הזמינות הקבועה בוטלה", df_stuck:"הזמינות הקבועה בוטלה ולא תישלח יותר. שימו לב: SmartShift לא מקבל פחות מ-{n} ימי \"יכול\", ולכן אלה שכבר נשלחו נשארו כמו שהיו: {w}. אפשר לשנות כל שבוע בנפרד.",
   can:"יכול", cannot:"לא יכול", av_min_err:"צריך לסמן \"יכול\" לפחות ב-{n} ימים שונים",
   av_ok:"✓ הוגש · אפשר לעדכן עד סגירת ההגשה", av_open:"ההגשה לשבוע הזה פתוחה", av_closed:"ההגשה לשבוע הזה סגורה",
   av_window:"אפשר להגיש זמינות עד חודשיים מראש", av_none:"אין משמרות להגשה בשבוע הזה",
@@ -849,9 +858,14 @@ ru: {
   call_to:"Позвонить: {n}", wa_to:"WhatsApp: {n}",
   load_fail_short:"Не удалось загрузить: {e}",
   av_no1:"Доступность не отправлена", av_no2:"Отправить ›", av_yes:"✓ Доступность отправлена", stale:"Не обновлялось больше часа. Нажмите, чтобы обновить",
-  df_btn:"Моя постоянная доступность", df_title:"Моя постоянная доступность", df_note:"Постоянный комментарий для руководителя", df_saved:"Сохраняется автоматически на этом устройстве",
-  df_sub:"Каждая ещё не отправленная неделя начинается с этих отметок, и любую неделю можно изменить отдельно. Отсюда ничего не отправляется.",
-  df_used:"Заполнено по постоянной доступности · ещё не отправлено",
+  df_btn:"Моя постоянная доступность", df_title:"Моя постоянная доступность", df_note:"Постоянный комментарий для руководителя",
+  df_sub:"Сама отправляется на каждую открытую неделю, до двух месяцев вперёд, и обновляется везде, когда вы меняете её здесь. Недели, изменённые отдельно, не меняются.",
+  df_used:"Заполнено по постоянной доступности · ещё не отправлено", df_auto:"✓ Отправлено по постоянной доступности",
+  df_save:"Сохранить и отправить на все недели", df_stop:"Отменить постоянную доступность", df_busy:"Отправка… {n}", df_on:"✓ Постоянная доступность включена",
+  df_unsaved:"Изменения постоянной доступности не сохранены", weeks_n:{one:"{n} неделя", few:"{n} недели", many:"{n} недель", other:"{n} недели"},
+  df_done:"✓ Сохранено · отправлено: {w}", df_same:"✓ Сохранено · все недели уже обновлены", df_kept:" · без изменений (отправлены отдельно): {w}",
+  df_toast:"Постоянная доступность отправлена: {w}", df_err:"Сохранено, но отправлено не всё ({e}). Повторим при следующем открытии.",
+  df_off:"Постоянная доступность отменена", df_stuck:"Постоянная доступность отменена и больше не отправляется. Внимание: SmartShift не принимает меньше {n} дней с «Могу», поэтому уже отправленные недели остались прежними: {w}. Их можно изменить по отдельности.",
   can:"Могу", cannot:"Не могу", av_min_err:"Отметьте «Могу» как минимум в {n} разных днях",
   av_ok:"✓ Отправлено · можно изменить до закрытия приёма", av_open:"Приём на эту неделю открыт", av_closed:"Приём на эту неделю закрыт",
   av_window:"Доступность можно подать не раньше чем за два месяца", av_none:"На этой неделе нет смен для подачи",
@@ -907,9 +921,14 @@ ar: {
   call_to:"اتصال بـ{n}", wa_to:"واتساب إلى {n}",
   load_fail_short:"تعذّر التحميل: {e}",
   av_no1:"لم ترسل توفّرك بعد", av_no2:"اضغط هنا للإرسال ‹", av_yes:"✓ تم إرسال التوفّر", stale:"لم يتم التحديث منذ أكثر من ساعة. اضغط للتحديث",
-  df_btn:"توفّري الثابت", df_title:"توفّري الثابت", df_note:"ملاحظة ثابتة للمدير", df_saved:"يُحفظ تلقائيًا على هذا الجهاز",
-  df_sub:"كل أسبوع لم يُرسل بعد يبدأ من هذا التحديد، ويمكن تغيير كل أسبوع على حدة. لا يُرسل أي شيء من هنا.",
-  df_used:"تمت التعبئة حسب التوفّر الثابت · لم يُرسل بعد",
+  df_btn:"توفّري الثابت", df_title:"توفّري الثابت", df_note:"ملاحظة ثابتة للمدير",
+  df_sub:"يُرسل تلقائيًا لكل أسبوع مفتوح، حتى شهرين مسبقًا، ويتحدّث فيها كلها عند تغييره هنا. الأسبوع الذي غيّرته على حدة يبقى كما هو.",
+  df_used:"تمت التعبئة حسب التوفّر الثابت · لم يُرسل بعد", df_auto:"✓ أُرسل تلقائيًا حسب التوفّر الثابت",
+  df_save:"حفظ وإرسال لكل الأسابيع", df_stop:"إلغاء التوفّر الثابت", df_busy:"جارٍ الإرسال… {n}", df_on:"✓ التوفّر الثابت مفعّل",
+  df_unsaved:"لم تُحفظ تغييرات التوفّر الثابت", weeks_n:{zero:"{n} أسبوع", one:"أسبوع واحد", two:"أسبوعان", few:"{n} أسابيع", many:"{n} أسبوعًا", other:"{n} أسبوع"},
+  df_done:"✓ تم الحفظ · أُرسل: {w}", df_same:"✓ تم الحفظ · كل الأسابيع محدّثة", df_kept:" · بلا تغيير لأنها أُرسلت على حدة: {w}",
+  df_toast:"تم إرسال التوفّر الثابت: {w}", df_err:"تم الحفظ، لكن لم يُرسل كل شيء ({e}). سنحاول مجددًا عند فتح التطبيق.",
+  df_off:"تم إلغاء التوفّر الثابت", df_stuck:"تم إلغاء التوفّر الثابت ولن يُرسل بعد الآن. انتبه: لا يقبل SmartShift أقل من {n} أيام \"متاح\"، لذلك بقيت الأسابيع المُرسلة كما هي: {w}. يمكن تغيير كل أسبوع على حدة.",
   can:"متاح", cannot:"غير متاح", av_min_err:"يجب تحديد \"متاح\" في عدد {n} من الأيام المختلفة على الأقل",
   av_ok:"✓ تم التقديم · يمكن التعديل حتى إغلاق التقديم", av_open:"التقديم لهذا الأسبوع مفتوح", av_closed:"التقديم لهذا الأسبوع مغلق",
   av_window:"يمكن تقديم التوفّر قبل شهرين كحد أقصى", av_none:"لا توجد مناوبات للتقديم هذا الأسبوع",
@@ -1016,8 +1035,9 @@ async function boot(){
   await refresh();
 }
 const STALE = 36e5;
+let staleDemo = false; // test site only: shows the red icon until the next refresh
 function paintStale(){
-  const old = !!D && Date.now() - lastFetch > STALE;
+  const old = !!D && (staleDemo || Date.now() - lastFetch > STALE);
   $("#refresh").classList.toggle("stale", old); $("#refresh").setAttribute("aria-label", tx(old ? "stale" : "refresh"));
 }
 function enterApp(){ show("app"); renderAll(); if (!routed){ routed = true; startRoute(); } }
@@ -1025,10 +1045,10 @@ async function refresh(){
   $("#refresh").classList.add("spin");
   try {
     const d = await call("getPublicSchedule");
-    D = d; lastFetch = Date.now(); store.set(K.cache, JSON.stringify({t:lastFetch, d}));
+    D = d; lastFetch = Date.now(); staleDemo = false; store.set(K.cache, JSON.stringify({t:lastFetch, d}));
     $("#offline").hidden = true;
     if ($("#app").hidden) enterApp(); else renderAll();
-    syncAvail();
+    syncAvail().then(autoDefault);
   } catch(e){
     if (e.status && e.status >= 400 && e.status < 500 || !D){
       store.del(K.cache); D = null; show("setup");
@@ -1059,7 +1079,9 @@ function openSettings(){
   $("#sheetBody").innerHTML = `<div class="sh-name">${tx("settings")}</div>
     <div class="set-k">${tx("appearance")}</div><div class="langs">${["auto","light","dark"].map(m => `<button data-mode-opt="${m}" aria-pressed="${themeMode() === m}">${tx("mode_" + m)}</button>`).join("")}</div>
     <div class="set-k">${tx("language")}</div><div class="langs">${langButtons()}</div>
+    ${TEST ? `<div class="set-k">בדיקה</div><button class="set-test" id="staleBtn">הצגת הסימן האדום (כאילו לא עודכן שעה)</button>` : ""}
     <button class="set-logout" id="logoutBtn">${tx("logout")}</button>`;
+  if (TEST) $("#staleBtn").onclick = () => { staleDemo = true; paintStale(); closeSheet(); };
   $("#logoutBtn").onclick = logout;
   showSheet();
 }
@@ -1500,14 +1522,71 @@ const nextWeekStart = () => sunday(pd(addDays(ymd(new Date()), 7)));
 $("#aPrev").onclick = () => aWeek && loadAvail(addDays(aWeek, -7));
 $("#aNext").onclick = () => aWeek && loadAvail(addDays(aWeek, 7));
 /* Default availability: "can" marks by weekday + shift, and a note. SmartShift has nowhere to keep it, so it stays on this device.
-   It only fills in the form of an open week that wasn't sent; nothing goes out until the user presses send. */
+   Saving it sends it to every open week, and each time the app opens it is sent to weeks that opened since (see runDefault).
+   auto is set only by the save button, so marks kept by an older version never start sending by themselves. */
 const defOwner = () => `${trim(D.full_name)}|${D.primary_unit_id}`;
 function readDef(){
   let d = null; try { d = JSON.parse(store.get(K.def)); } catch(e) {}
-  return d && d.who === defOwner() && d.can ? {can:d.can, note:d.note || ""} : {can:{}, note:""};
+  return d && d.who === defOwner() && d.can ? {can:d.can, note:d.note || "", auto:!!d.auto} : {can:{}, note:"", auto:false};
 }
 function saveDef(d){
-  if (Object.keys(d.can).length || trim(d.note)) store.set(K.def, JSON.stringify({who:defOwner(), can:d.can, note:d.note})); else store.del(K.def);
+  if (Object.keys(d.can).length) store.set(K.def, JSON.stringify({who:defOwner(), can:d.can, note:d.note, auto:true})); else store.del(K.def);
+}
+/* What the default last put in each week. A week whose content on the server still equals this follows the default;
+   once it differs, someone changed that week on its own and the default leaves it alone. */
+function readLog(){
+  let l = null; try { l = JSON.parse(store.get(K.defLog)); } catch(e) {}
+  return l && l.who === defOwner() && l.weeks ? l : {who:defOwner(), weeks:{}, ran:0};
+}
+const saveLog = l => store.set(K.defLog, JSON.stringify(l));
+const weekSig = (slots, note) => slots.filter(s => s.status !== "unavailable").map(s => `${s.date}|${s.shift_template_id}|${s.status}`).sort().join(";") + "#" + trim(note);
+const isSent = r => (r.slots || []).some(s => s.submitted);
+const slotsOf = (rows, sel) => rows.flatMap(r => r.opts.map(o => ({date:r.d, shift_template_id:o.key, status:sel[`${r.d}|${o.key}`] || "unavailable"})));
+function defSel(def, rows){
+  const sel = {}; rows.forEach(r => r.opts.forEach(o => { sel[`${r.d}|${o.key}`] = def.can[`${pd(r.d).getDay()}|${o.key}`] ? "available" : "unavailable"; })); return sel;
+}
+const AUTO_WEEKS = 9, AUTO_EVERY = 12 * 36e5;
+let autoRun = null;
+/* Sends the default to every open week that is empty or still follows it. Weeks sent or changed on their own are never touched.
+   force = the user just saved; otherwise at most twice a day, or when the nearest open week is still missing. */
+function runDefault(force, onStep){
+  if (autoRun) return force ? autoRun.then(() => runDefault(true, onStep)) : autoRun;
+  if (!force && (!readDef().auto || Date.now() - readLog().ran < AUTO_EVERY && !(AV && !AV.sent))) return Promise.resolve(null);
+  return autoRun = sendDefault(onStep).finally(() => { autoRun = null; });
+}
+async function sendDefault(onStep){
+  const def = readDef(), log = readLog(), who = token, res = {sent:0, kept:0, stuck:0, min:0, err:""};
+  const first = nextWeekStart(), all = Array.from({length:AUTO_WEEKS}, (_, i) => addDays(first, 7 * i));
+  Object.keys(log.weeks).forEach(w => { if (w < first) delete log.weeks[w]; });
+  try {
+    const weeksNow = await Promise.all(all.map(ws => call("getPublicSchedule", {week_start:ws})));
+    for (let i = 0; i < all.length; i++){
+      const ws = all[i], r = weeksNow[i], has = (r.slots || []).length > 0;
+      if (!r.submission_open) continue;
+      const rows = availRows(r, ws), slots = slotsOf(rows, defSel(def, rows)), want = weekSig(slots, def.note), now = weekSig(r.slots || [], r.note);
+      if (has && isSent(r) && now === want && def.auto){ log.weeks[ws] = now; continue; }
+      if (has && log.weeks[ws] !== now){ delete log.weeks[ws]; res.kept++; continue; }
+      if (!has && !def.auto || !rows.length) continue;
+      if (aWeek === ws && aBusy) continue; // being sent by hand right now; unsent marks on the form stay as they are
+      const c = checkAvail(rows, defSel(def, rows), r);
+      if (c.err){ if (has){ res.stuck++; res.min = r.min_weekly_shifts; } else res.err = c.err; continue; }
+      if (token !== who) return res;
+      try {
+        await call("submitPublicAvailability", {week_start:ws, slots, note:def.note});
+        /* read it back: only what SmartShift really saved counts as sent */
+        const b = await call("getPublicSchedule", {week_start:ws});
+        if (!isSent(b) || weekSig(b.slots || [], "") !== weekSig(slots, "")) throw new Error(dm(ws));
+        log.weeks[ws] = weekSig(b.slots, b.note); saveLog(log); res.sent++;
+        if (onStep) onStep(res.sent);
+        if (AV && AV.ws === ws){ AV.sent = true; homeAvailLine(); }
+        if (aWeek === ws && !aDirty && !aBusy) loadAvail(ws, true, b);
+      } catch(e){ res.err = e.message; }
+    }
+  } catch(e){ res.err = e.message; }
+  if (token !== who) return res;
+  if (!res.err) log.ran = Date.now(); else log.ran = 0;
+  saveLog(log);
+  return res;
 }
 function fillWeek(){
   const sent = (A.slots || []).length > 0, def = A.submission_open && !sent ? readDef() : {can:{}, note:""};
@@ -1534,7 +1613,10 @@ async function syncAvail(){
   if (aWeek && aWeek < nextWeekStart()){ aWeek = null; aDirty = false; }
   if (aDirty || aBusy) return; // never wipe marks that weren't sent yet
   const ws = aWeek || (AV ? AV.ws : nextWeekStart());
-  loadAvail(ws, true, got[ws]);
+  await loadAvail(ws, true, got[ws]);
+}
+async function autoDefault(){
+  const r = await runDefault(false); if (r && r.sent) toast(tx("df_toast", {w:pl(r.sent, "weeks_n")}));
 }
 $$("#v-avail .seg button").forEach(b => b.onclick = () => { aView = b.dataset.av; store.set(K.aview, aView); if (A) renderAvail(); });
 async function loadAvail(ws, silent, ready){
@@ -1562,9 +1644,9 @@ function homeAvailLine(){
   $("#availLine").innerHTML = AV.sent ? `<div class="avc ok">${tx("av_yes")}<br>${range}</div>`
     : `<button class="avc" data-go="avail" data-ws="${AV.ws}"><b>${tx("av_no1")}</b>${tx("av_no2")}</button>`;
 }
-function availRows(){
-  const tp = A.templates || [], patrol = !!A.is_patrol_unit;
-  return weekDates(aWeek).map(d => {
+function availRows(a = A, ws = aWeek){
+  const tp = a.templates || [], patrol = !!a.is_patrol_unit;
+  return weekDates(ws).map(d => {
     const act = tp.filter(t => activeOn(t, d));
     const opts = patrol
       ? PER_ORDER.filter(p => act.some(t => period(t) === p)).map(p => ({key:`period:${p}`, label:PER[p], per:p}))
@@ -1572,10 +1654,10 @@ function availRows(){
     return {d, opts};
   }).filter(x => x.opts.length);
 }
-function checkAvail(rows = availRows(), sel = aSel){
+function checkAvail(rows = availRows(), sel = aSel, a = A){
   const days = new Set();
   rows.forEach(r => r.opts.forEach(o => { if (sel[`${r.d}|${o.key}`] === "available") days.add(r.d); }));
-  const min = A.min_weekly_shifts || 0;
+  const min = a.min_weekly_shifts || 0;
   return {days: days.size, err: days.size < min ? tx("av_min_err", {n:min}) : ""};
 }
 /* The table for one week, and for the default one (weekdays without dates). cols: [{id, w: weekday, n: date number}] */
@@ -1609,26 +1691,43 @@ function openDefault(){
   body.innerHTML = `<div class="sh-name">${tx("df_title")}</div><div class="sh-sub">${tx("df_sub")}</div>
     ${availTable([0,1,2,3,4,5,6].map(w => ({id:String(w), w})), rows, "")}
     <label class="l" for="dNote">${tx("df_note")}</label><textarea id="dNote" placeholder="${tx("note_ph")}"></textarea>
-    <div class="df-st" id="dSt"></div>`;
+    <div class="df-st" id="dSt"></div><button class="btn" id="dSave"></button>`;
+  const picked = () => Object.keys(sel).filter(k => sel[k] === "available"), snap = () => picked().sort().join() + "#" + trim(def.note);
+  let had = Object.keys(def.can).length > 0, saved = def.auto || !had ? snap() : null, busy = false, active = def.auto;
+  const say = (t, bad) => { if (!$("#dSt")) return; $("#dSt").className = "df-st" + (bad ? " bad" : ""); $("#dSt").textContent = t; };
   const paint = () => {
     paintCells(body, sel);
-    const c = checkAvail(rows, sel), bad = c.days > 0 && c.err;
-    $("#dSt").className = "df-st" + (bad ? " bad" : ""); $("#dSt").textContent = bad || tx("df_saved");
+    const c = checkAvail(rows, sel), none = !c.days, same = snap() === saved, b = $("#dSave");
+    say(same ? (active ? tx("df_on") : "") : none ? "" : c.err, !same);
+    b.textContent = none && had ? tx("df_stop") : tx("df_save"); b.disabled = busy || same || !!(c.err && !none) || none && !active && !had;
   };
-  const save = () => {
-    /* marks for shifts that this week doesn't offer are kept as they were */
-    Object.keys(sel).forEach(k => { if (sel[k] === "available") def.can[k] = 1; else delete def.can[k]; });
-    saveDef(def);
+  const save = async () => {
+    /* marks for shifts that this week doesn't offer are kept, unless everything was cleared */
+    if (picked().length) Object.keys(sel).forEach(k => { if (sel[k] === "available") def.can[k] = 1; else delete def.can[k]; }); else def.can = {};
+    const on = picked().length > 0, mine = $("#dSave"); saveDef(def); active = had = on; saved = snap(); busy = true;
+    body.querySelectorAll("button,textarea").forEach(x => x.disabled = true); say(""); mine.textContent = tx("sending");
+    const r = await runDefault(true, n => { if (mine.isConnected) mine.textContent = tx("df_busy", {n}); }) || {sent:0, kept:0, stuck:0, err:""};
+    const w = n => pl(n, "weeks_n"), bad = !!(r.err || r.stuck);
+    const msg = r.stuck ? tx("df_stuck", {n:r.min, w:w(r.stuck)}) : r.err ? tx("df_err", {e:r.err}) : !on && !r.sent ? tx("df_off")
+      : (r.sent ? tx("df_done", {w:w(r.sent)}) : tx("df_same")) + (r.kept ? tx("df_kept", {w:w(r.kept)}) : "");
+    busy = false;
+    if (!mine.isConnected || !sheetOpen){ if (r.stuck) alert(msg); else toast(msg); return; } // closed meanwhile
+    body.querySelectorAll("button,textarea").forEach(x => x.disabled = false); paint(); say(msg, bad);
   };
-  $("#dNote").value = def.note; $("#dNote").oninput = e => { def.note = e.target.value; save(); };
-  wireTable(body, sel, () => { save(); paint(); });
+  $("#dNote").value = def.note; $("#dNote").oninput = e => { def.note = e.target.value; paint(); };
+  wireTable(body, sel, paint);
+  $("#dSave").onclick = save;
   paint(); showSheet();
-  onSheetClose = () => { if (A && !aDirty && !aBusy){ fillWeek(); renderAvail(); } };
+  onSheetClose = () => {
+    if (!busy && snap() !== saved && (picked().length || had)) toast(tx("df_unsaved"));
+    if (A && !aDirty && !aBusy){ if (!(A.slots || []).length) fillWeek(); renderAvail(); }
+  };
 }
 function renderAvail(){
   $$("#v-avail .seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.av === aView));
   const open = !!A.submission_open, submitted = (A.slots || []).some(s => s.submitted), dis = open ? "" : "disabled";
-  $("#aStatus").innerHTML = open && submitted ? `<div class="ast ok">${tx("av_ok")}</div>`
+  const follows = submitted && readDef().auto && readLog().weeks[aWeek] === weekSig(A.slots, A.note);
+  $("#aStatus").innerHTML = open && submitted ? `<div class="ast ok">${tx(follows ? "df_auto" : "av_ok")}</div>`
     : open ? `<div class="ast info">${tx(aFromDef ? "df_used" : "av_open")}</div>`
     : `<div class="ast closed">${A.within_window ? tx("av_closed") : tx("av_window")}</div>`;
   const rows = availRows();
@@ -1668,9 +1767,16 @@ function paintAvail(){
 async function sendAvail(){
   if (aBusy || checkAvail().err) return;
   aBusy = true; $("#aSend").disabled = true; $("#aSend").textContent = tx("sending");
-  const slots = [];
-  availRows().forEach(r => r.opts.forEach(o => { const k = `${r.d}|${o.key}`; slots.push({date:r.d, shift_template_id:o.key, status:aSel[k] || "unavailable"}); }));
-  try { await call("submitPublicAvailability", {week_start:aWeek, slots, note:aNote}); toast(tx("av_sent")); await loadAvail(aWeek, true); }
+  if (autoRun) await autoRun.catch(() => {}); // never two submissions at once
+  const ws = aWeek, slots = slotsOf(availRows(), aSel);
+  try {
+    await call("submitPublicAvailability", {week_start:ws, slots, note:aNote});
+    /* sent by hand: it follows the default only if it says exactly the same */
+    const def = readDef(), log = readLog(), rows = availRows(), same = def.auto && weekSig(slotsOf(rows, defSel(def, rows)), def.note) === weekSig(slots, aNote);
+    delete log.weeks[ws]; saveLog(log);
+    toast(tx("av_sent")); await loadAvail(ws, true);
+    if (same && A && aWeek === ws && isSent(A)){ log.weeks[ws] = weekSig(A.slots, A.note); saveLog(log); renderAvail(); }
+  }
   catch(e){ toast(tx("send_fail", {e:e.message})); aBusy = false; if ($("#aSend")){ $("#aSend").textContent = tx("av_send"); paintAvail(); } }
 }
 
