@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ecf0f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181c21" media="(prefers-color-scheme: dark)">
+<title>הדגמה · הצטרפות לאפליקציה</title>
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#ecf0f2;--bg:#fff;--soft:#f3f6f7;--line:#dfe5e8;--ink:#2a3640;--ink2:#5d6a75;--ink3:#687580;--pri:#33718f;--pri-ink:#2a6380;--pri-soft:#e6f0f4;
+  --m:#dd9f3f;--a:#4a9dc0;--n:#7d7fc6;--m-t:#fcf3e3;--a-t:#e6f3f8;--m-i:#80560f;--a-i:#1d6280;--ok:#35785a;--ok-soft:#e6f3ec;--wa:#2c7d59;--chat:#e9e4dc;--bub:#fff;--ring:#c9821a;--scrim:rgba(20,30,38,.45)}
+@media(prefers-color-scheme:dark){:root{--page:#181c21;--bg:#22282f;--soft:#2a3139;--line:#3a434d;--ink:#dde3e8;--ink2:#a3aeb8;--ink3:#8d99a4;--pri:#4c8dac;--pri-ink:#93c3da;--pri-soft:#273a45;
+  --m-t:#383021;--a-t:#223640;--m-i:#e7bf7e;--a-i:#92c9e2;--ok:#86cba8;--ok-soft:#223830;--chat:#141a1e;--bub:#2a3139;--ring:#f0b04e;--scrim:rgba(0,0,0,.6)}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--page)}
+body{font:400 15px/1.45 "IBM Plex Sans Hebrew",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);display:flex;flex-direction:column;height:100dvh;max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 10px);gap:8px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+svg{display:block;flex:none}
+.ltr{direction:ltr;unicode-bidi:isolate}
+/* who is it for */
+.tabs{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:4px;background:var(--bg);border-radius:14px;padding:4px;flex:none}
+.tabs button{min-height:44px;border-radius:10px;text-align:center;font-weight:500;font-size:14px;line-height:1.2;color:var(--ink2)}
+.tabs button[aria-pressed=true]{background:var(--pri);color:#fff;font-weight:600}
+/* the phone */
+.phone{position:relative;flex:1;min-height:0;border:2px solid var(--line);border-radius:28px;overflow:hidden;background:var(--page);display:flex;flex-direction:column}
+.scr{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.url{flex:none;display:flex;align-items:center;gap:10px;background:var(--bg);padding:8px 14px;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--line)}
+.url .ltr{background:var(--soft);border-radius:99px;padding:5px 12px;flex:1;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.card{background:var(--bg);border-radius:18px;padding:16px}
+h1{font-size:21px;line-height:1.25;font-weight:600}
+h2{font-size:17px;font-weight:600}
+.sub{color:var(--ink2);font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border-radius:14px;background:var(--pri);color:#fff;font-weight:600;font-size:16px;text-align:center}
+.btn.wa{background:var(--wa)}
+.btn.quiet{background:var(--soft);color:var(--ink2);font-weight:500;font-size:14px;min-height:46px}
+.hit{outline:3px solid var(--ring);outline-offset:3px;position:relative;z-index:3}
+.center{text-align:center;align-items:center}
+.logo{width:64px;height:64px;border-radius:16px;display:block}
+/* chat */
+.chat{background:var(--chat)}
+.chat .who{flex:none;display:flex;align-items:center;gap:10px;background:var(--bg);padding:10px 14px;font-weight:600}
+.chat .who i{width:34px;height:34px;border-radius:50%;background:var(--pri-soft);color:var(--pri-ink);display:grid;place-items:center;font-style:normal}
+.bub{background:var(--bub);border-radius:4px 16px 16px 16px;padding:10px 14px;max-width:88%;white-space:pre-line;align-self:flex-start}
+.bub.me{border-radius:16px 4px 16px 16px;align-self:flex-end}
+.link{color:var(--pri-ink);text-decoration:underline;font-weight:500;overflow-wrap:anywhere;display:block;margin-top:8px;font-size:13px;text-align:left;border-radius:4px}
+/* steps */
+ol{list-style:none;padding:0;display:grid;gap:10px}
+ol li{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:12px}
+ol li b{font-weight:600}
+.num{width:26px;height:26px;border-radius:50%;background:var(--pri-soft);color:var(--pri-ink);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.key{width:38px;height:38px;border-radius:11px;background:var(--soft);display:grid;place-items:center;margin-inline-start:auto;flex:none;color:var(--ink)}
+/* phone system parts */
+.safari{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px 14px;background:var(--bg);border-top:1px solid var(--line);direction:ltr}
+.safari .u{flex:1;background:var(--soft);border-radius:99px;padding:11px;text-align:center;font-size:13px;color:var(--ink2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rnd{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.over{position:absolute;inset:0;background:var(--scrim);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;z-index:2}
+.over.mid{justify-content:center;padding:22px}
+.sys{background:var(--bg);border-radius:20px;padding:16px;display:grid;gap:12px}
+.menu{background:var(--bg);border-radius:18px;overflow:visible;padding:6px;display:grid;gap:2px}
+.menu>*{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:12px;width:100%}
+.menu .off{color:var(--ink3)}
+.menu .hit{background:var(--soft);font-weight:600}
+.acts{display:flex;justify-content:flex-end;gap:10px;align-items:center}
+.acts span{color:var(--ink3);padding:0 12px}
+.pill{min-height:44px;padding:0 22px;border-radius:99px;background:var(--pri);color:#fff;font-weight:600}
+.row{display:flex;align-items:center;gap:12px}
+.sw{width:46px;height:28px;border-radius:99px;background:#45906b;position:relative;margin-inline-start:auto;flex:none}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-end:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.home{background:linear-gradient(160deg,#48718a,#2d4358 55%,#39345c);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px;padding:26px 6px;font-size:12px;text-align:center}
+.grid i{display:block;width:54px;height:54px;border-radius:15px;background:rgba(255,255,255,.22);margin:0 auto 5px}
+.grid button{border-radius:14px;padding:6px 0;margin:-6px 0;text-align:center;font-weight:600}
+.grid img{width:54px;height:54px;border-radius:15px;display:block;margin:0 auto 5px}
+/* the app itself */
+.shift{background:var(--m-t);color:var(--m-i);border-radius:14px;padding:12px;font-weight:500}
+.shift strong{display:flex;justify-content:space-between;color:var(--ink);font-size:18px;font-weight:600}
+.srow{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:18px;padding:12px 14px}
+.dt{background:var(--a-t);color:var(--a-i);border-radius:12px;padding:6px 14px;text-align:center;line-height:1.2;font-size:13px}
+.dt b{display:block;font-size:19px}
+.inst{background:var(--pri-soft);border-radius:18px;padding:14px;display:grid;gap:10px}
+.done{background:var(--ok-soft);color:var(--ok);border-radius:14px;padding:10px 14px;font-weight:500}
+/* what is happening now */
+.cap{flex:none;display:grid;gap:8px}
+.cap p{min-height:44px;font-size:15px;line-height:1.4}
+.cap p b{font-weight:600}
+.nav{display:flex;align-items:center;gap:8px}
+.nav button{min-height:44px;padding:0 18px;border-radius:12px;background:var(--bg);font-weight:600;color:var(--pri-ink)}
+.nav button:disabled{opacity:.4;cursor:default}
+.nav span{flex:1;text-align:center;color:var(--ink2);font-size:13px}
+@media(max-height:620px){h1{font-size:18px}.scr{padding:10px;gap:8px}ol{gap:6px}ol li{padding:8px 10px}.cap p{font-size:14px;min-height:40px}}
+</style>
+</head>
+<body>
+<div class="tabs" role="group" aria-label="סוג הטלפון">
+  <button data-p="android">אנדרואיד</button><button data-p="iphone">אייפון</button><button data-p="inapp">נפתח בתוך אפליקציה אחרת</button>
+</div>
+<div class="phone" id="phone" aria-label="הדמיה של טלפון"></div>
+<div class="cap">
+  <p id="cap" aria-live="polite"></p>
+  <div class="nav"><button id="prev">הקודם</button><span id="cnt"></span><button id="next">הבא</button></div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const ic = d => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {
+  dots: ic('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/>'),
+  share: ic('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'),
+  add: ic('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),
+  paste: ic('<rect x="5" y="5" width="14" height="16" rx="2.5"/><path d="M9 5V3h6v2M9 12h6M9 16h4"/>'),
+  down: ic('<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>'),
+  book: ic('<path d="M6 4h12v16l-6-4-6 4z"/>'), copy: ic('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V4H4v12h4"/>'),
+  out: ic('<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>')
+};
+const ADDR = "nadavm-eng.github.io/my-shifts", LOGO = `<img class="logo" src="icon-192.png" alt="">`;
+const MSG = "היי, ככה אני רואה את המשמרות שלנו בטלפון.\nלוחצים על הקישור ועושים מה שכתוב על המסך, לוקח דקה:";
+const url = `<div class="url"><span class="ltr">${ADDR}</span></div>`;
+const safari = hit => `<div class="safari"><span class="u">${ADDR}</span>${hit ? `<button class="rnd hit" data-next aria-label="עוד">${I.dots}</button>` : `<span class="rnd">${I.dots}</span>`}</div>`;
+
+const chat = () => `<div class="scr chat" style="padding:0"><div class="who"><i>נ</i>חבר מהעבודה</div>
+  <div style="padding:4px 14px;display:grid"><div class="bub">${MSG}
+<button class="link ltr hit" data-next>https://${ADDR}/</button></div></div></div>`;
+const connect = (n, hit = true) => `<div class="scr center" style="justify-content:center">${LOGO}<h1>${n}חיבור המשמרות שלך</h1>
+  <p class="sub">מעתיקים את הקישור האישי שקיבלת מ-SmartShift, וחוזרים לכאן.</p>
+  ${hit ? `<button class="btn hit" data-next>${I.paste}הדבקת הקישור שלי</button>` : `<div class="btn">${I.paste}הדבקת הקישור שלי</div>`}
+  <div class="btn quiet">איפה הקישור שלי?</div><p class="sub">הקישור נשמר רק בטלפון הזה.</p></div>`;
+const shifts = extra => `<div class="scr"><div><b>שלום ישראל</b> <span class="sub">· סיור</span><div class="sub">לא אפליקציה רשמית</div></div>${extra}
+  <div class="card" style="display:grid;gap:10px"><div class="row" style="justify-content:space-between"><h2>המשמרת הבאה · מחר</h2></div>
+  <div class="shift"><strong><span>ראשון</span><span class="ltr">07:00–15:00</span></strong>ניידת 5 · בוקר · 8 שעות</div></div>
+  <div class="srow"><div class="dt"><b>12</b>שלישי</div><div><b class="ltr">15:00–23:00</b><div class="sub">ניידת 5 · צהריים</div></div></div></div>`;
+const phoneHome = `<div class="scr home"><div class="grid"><div><i></i>טלפון</div><div><i></i>הודעות</div><div><i></i>מצלמה</div><div><i></i>גלריה</div><div><i></i>יומן</div><div><i></i>מפות</div>
+  <button class="hit" data-next><img src="icon-192.png" alt="">משמרות</button></div></div>`;
+const guide = hit => `<div class="scr"><h1>שמים את האפליקציה במסך הבית</h1><p class="sub">ארבע הקשות, רק פעם אחת.</p><ol>
+  <li><span class="num">1</span><span>מקישים על <b>שלוש הנקודות</b> למטה</span><span class="key">${I.dots}</span></li>
+  <li><span class="num">2</span><span>בוחרים <b>שיתוף</b></span><span class="key">${I.share}</span></li>
+  <li><span class="num">3</span><span>גוללים ובוחרים <b>הוספה למסך הבית</b></span><span class="key">${I.add}</span></li>
+  <li><span class="num">4</span><span>מקישים <b>הוסף</b></span></li></ol></div>${safari(hit)}`;
+const share = { h: () => shifts(`<div class="done">✓ מחוברים, והאפליקציה במסך הבית</div><button class="btn hit" data-next>${I.share}שיתוף האפליקציה</button>`),
+  c: "<b>זהו, סיימנו.</b> ומכאן גם משתפים הלאה: הכפתור הזה יהיה בהגדרות." };
+const sent = { h: () => `<div class="scr chat" style="padding:0"><div class="who"><i>ד</i>דנה מהעבודה</div><div style="padding:4px 14px;display:grid;gap:12px"><div class="bub me">${MSG}
+<span class="link ltr">https://${ADDR}/</span></div></div></div>`,
+  c: "ההודעה מוכנה מראש, רק בוחרים למי לשלוח. היא כוללת <b>רק את כתובת האפליקציה</b>, אף פעם לא את הקישור האישי שלך." };
+const icon = { h: () => phoneHome, c: "האייקון במסך הבית, כמו כל אפליקציה. מקישים עליו." };
+const android = [
+  { h: () => url + connect("", true), c: "<b>קודם מתחברים.</b> במקום לחפש איפה להדביק, כפתור אחד לוקח את הקישור שהועתק." },
+  { h: () => url + connect("", false) + `<div class="over mid"><div class="sys"><h2>האתר מבקש לראות מה שהעתקת</h2><p class="sub">חלון של Chrome, מופיע רק בפעם הראשונה.</p><div class="acts"><span>חסימה</span><button class="pill hit" data-next>אישור</button></div></div></div>`, c: "Chrome מבקש אישור פעם אחת. את החלון הזה אי אפשר לבטל." },
+  { h: () => url + shifts(`<div class="inst"><b>רוצה את זה במסך הבית?</b><button class="btn hit" data-next>${I.down}התקנת האפליקציה</button></div>`), c: "המשמרות כבר מופיעות, ועכשיו <b>כפתור אחד להתקנה</b>. בלי לחפש בתפריטים." },
+  { h: () => url + shifts(`<div class="inst"><b>רוצה את זה במסך הבית?</b><div class="btn">${I.down}התקנת האפליקציה</div></div>`) + `<div class="over"><div class="sys"><h2>התקנת האפליקציה</h2><div class="row"><img class="logo" style="width:48px;height:48px;border-radius:12px" src="icon-192.png" alt=""><div><b>המשמרות שלי</b><div class="sub ltr">nadavm-eng.github.io</div></div></div><div class="acts"><span>ביטול</span><button class="pill hit" data-next>התקנה</button></div></div></div>`, c: "החלון של אנדרואיד. מקישים על התקנה." },
+  icon, share, sent ];
+const FLOWS = {
+  android: [{ h: chat, c: "<b>ככה זה מתחיל:</b> מקבלים הודעה ולוחצים על הקישור." }, ...android],
+  iphone: [{ h: chat, c: "<b>ככה זה מתחיל:</b> מקבלים הודעה ולוחצים על הקישור." },
+    { h: () => guide(true), c: "Apple לא מאפשרת כפתור התקנה, לכן מוצג <b>בדיוק איפה ללחוץ</b>. מתחילים בשלוש הנקודות." },
+    { h: () => guide(false) + `<div class="over"><div class="menu"><button class="hit" data-next>${I.share}שיתוף</button><div class="off">${I.book}סימניות</div><div class="off">${I.add}כרטיסייה חדשה</div></div></div>`, c: "בתפריט שנפתח בוחרים <b>שיתוף</b>." },
+    { h: () => guide(false) + `<div class="over"><div class="menu"><div class="off">${I.copy}העתקה</div><div class="off">${I.book}הוספה לסימניות</div><button class="hit" data-next>${I.add}הוספה למסך הבית</button></div></div>`, c: "גוללים קצת ובוחרים <b>הוספה למסך הבית</b>." },
+    { h: () => guide(false) + `<div class="over mid"><div class="sys"><div class="row"><h2>הוספה למסך הבית</h2><button class="pill hit" data-next style="margin-inline-start:auto">הוסף</button></div><div class="row"><img class="logo" style="width:48px;height:48px;border-radius:12px" src="icon-192.png" alt=""><b>משמרות</b></div><div class="row">פתיחה ביישום רשת<span class="sw"></span></div></div></div>`, c: "משאירים את המתג דלוק ומקישים <b>הוסף</b>." },
+    icon,
+    { h: () => connect("", true), c: "באייפון מתחברים <b>אחרי</b> ההתקנה, מתוך האפליקציה עצמה." },
+    { h: () => connect("", false) + `<div class="over mid" style="align-items:center"><button class="pill hit" data-next style="background:var(--bg);color:var(--ink)">הדבקה</button></div>`, c: "האייפון מציג בועה קטנה. מקישים <b>הדבקה</b>." },
+    share, sent],
+  inapp: [{ h: () => url + `<div class="scr center" style="justify-content:center">${LOGO}<h1>עוד הקשה אחת</h1><p class="sub">הקישור נפתח בתוך אפליקציה אחרת, ומשם אי אפשר להתקין.</p><button class="btn hit" data-next>${I.out}פתיחה ב-Chrome</button><div class="btn quiet">${I.copy}העתקת הכתובת</div></div>`, c: "לפעמים הקישור נפתח בתוך אפליקציה אחרת, כמו פייסבוק. האפליקציה תזהה את זה ותציע לעבור לדפדפן." }, ...android]
+};
+let P = /iPhone|iPad/.test(navigator.userAgent) ? "iphone" : "android", i = 0;
+function draw(){
+  const f = FLOWS[P], s = f[i], last = i === f.length - 1;
+  $("#phone").innerHTML = s.h(); $("#cap").innerHTML = s.c;
+  $("#cnt").textContent = `הדגמה · ${i + 1} מתוך ${f.length}`;
+  $("#prev").disabled = i === 0; $("#next").textContent = last ? "מההתחלה" : "הבא";
+  document.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === P));
+}
+const step = () => { i = (i + 1) % FLOWS[P].length; draw(); };
+$("#phone").onclick = e => { if (e.target.closest("[data-next]")) step(); };
+$("#next").onclick = step;
+$("#prev").onclick = () => { if (i) { i--; draw(); } };
+document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { P = b.dataset.p; i = 0; draw(); });
+draw();
+</script>
+</body>
+</html>
